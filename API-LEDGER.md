@@ -97,7 +97,7 @@ result files stay in the Gear-Generator repository.
 | `GetOpenDocSpec` | Document spec before opening. On a `.step` returns `DocumentType = -1`, `Error = 1024` | Verified, SW 2026 SP1.1 |
 | `CloseDoc(title)` | Close one document, discarding changes silently. Unlike `CloseAllDocuments`, raises no save prompt | Verified, SW 2026 SP1.1 |
 | `SetUserPreferenceToggle` / `SetUserPreferenceIntegerValue` | Set import and other options from code | Verified, SW 2026 SP1.1 |
-| `GetUserPreferenceIntegerValue` | Read an integer option before changing it, so it can be restored. Used by the `convert-step` script | Unverified |
+| `GetUserPreferenceIntegerValue(pref)` | Read an integer option before changing it, so it can be restored. Used by the `convert-step` script. Read `75` `swStepAP` as **203** (AP203) and `142` `swStepExportPreference` as **0** on the installation tested | Verified, SW 2026 (34.1.1), 2026-11-27 |
 | `GetConfigurationNames(path)` | Configuration names of a **closed** file. The `IModelDoc2` member of the same name reads an open one | Verified, SW 2026 SP1.1 |
 | `VersionHistory(path)` | Saved-version list of a **closed** file, `11000[2018/134] \| 14000[2021/85]` | Verified, SW 2026 SP1.1 |
 | `GetLatestSupportedFileVersion` | File version this instance writes. Not the `RevisionNumber` major | Verified, SW 2026 SP1.1 |
@@ -113,6 +113,7 @@ result files stay in the Gear-Generator repository.
 | `CloseDoc(title)` on an **assembly**, SW 2024 | Closing an assembly whose saved component parts had been changed through it (its full rebuild) opened a modal "Save Modified Documents" and the script hung; 2026 did not ask. One run, the dialog's title from notes, not reproduced since; with the changed parts open in their own windows instead, neither `CloseDoc` nor `QuitDoc` asked (below; the cause is a reading, see [documents/02](entries/documents/02-save-as-and-close.md)). After `ModifyDefinition` on a gear mate, **raised `0x80010105`** and left the assembly open (GOTCHAS §97, §100) | Observed once (the dialog), SW 2024 SP5 (32.5.0), 2026-11-02; the `0x80010105` verified, tier 7/8 2026-11-13/14 |
 | `OpenDoc6(path, type, 1, "", out errors, out warnings)` on a native file | `1` = `swOpenDocOptions_Silent`. Returned the document (not a tuple), errors 0, and made a closed part active. On a part **already open**, including one loaded only as a component, the same document with warning **128** (`swFileLoadWarning_AlreadyOpen`) and **not** brought forward: follow with `ActivateDoc3`. Another folder's file of the same name: nothing, error **65536** (`swFileWithSameTitleAlreadyOpen`) | Verified, SW 2026 (34.0.0, 34.1.1) and SW 2024 SP5 (32.5.0), tier 7/8 2026-11-13/14 |
 | `OpenDoc6(path, 2, 1 + 128 + 64, "", out, out)` | `swOpenDocOptions_LoadLightweight` (128) alone left every component fully resolved; with `swOpenDocOptions_OverrideDefaultLoadLightweight` (64) every component read lightweight, and the SOLIDWORKS CAM add-in raised a modal error box that blocked the call until closed. Lightweight, a train's first drive read one gear at −24.17° where 2.5° was right (possibly a stale transform read); require `GetSuppression2` 2 first (GOTCHAS §102) | Verified, SW 2026 (34.1.1) and SW 2024 SP5 (32.5.0), tier 7/8 2026-11-13/14 |
+| `OpenDoc6(path, 1, 1 + 2, "", out errors, out warnings)` on a closed part | `2` = `swOpenDocOptions_ReadOnly`, with `1` silent: returned the document, and `IsOpenedReadOnly` then read `True`; its error and warning outs were not read. For a part someone is to look at without changing it | Verified, SW 2026 (34.1.1), 2026-11-27 |
 | `CloseDoc(title)` / `QuitDoc(title)` on an assembly with unsaved changes, its changed parts open in their own windows | Neither asked: the assembly closed in 0.3 s with no window, the parts stayed open and modified and then closed silently one by one; nothing written to disk. On 2024 too | Verified, SW 2026 (34.1.1) and SW 2024 SP5 (32.5.0), tier 7/8 2026-11-13/14 |
 | `CommandInProgress = True` around mating | 18 `AddMate5` calls under it all answered status 1, mate codes 0, nothing moved; a conflicting mate still answered status 5; it read back `True`, then `False` once set back | Verified, SW 2026 (34.1.1) and SW 2024 SP5 (32.5.0), tier 7/8 2026-11-13/14 |
 
@@ -156,9 +157,9 @@ result files stay in the Gear-Generator repository.
 | `GetEquationMgr` | The Equation Manager, below | Verified, SW 2026 (34.0.0) |
 | `SketchAddConstraints(constant)` | Add a relation to the selected sketch entities, e.g. `"sgTANGENT"` | Verified, SW 2026 (34.0.0) |
 | `AddDimension2(x, y, z)` | Dimension the selection, text at a point in metres; returns an `IDisplayDimension`. On the Top plane an angle placed at a **model-space** point read the angle (GOTCHAS §43) | Verified, SW 2026 (34.0.0) |
-| `AddDimension2(x, y, z)` on a **hidden** part in sketch edit | Crashed SolidWorks in `slduiu.dll` (0xc0000005); the caller got `com_error` -2147417851 after ~12 s. Never run it on an invisible document, nor on a part an open assembly uses (GOTCHAS §118) | Fails: crashed SolidWorks, SW 2024 SP5 (32.5.0), 2026-11-26 |
-| `EditSketch` with the sketch feature selected (`Select2(False, 0)`), on a hidden part | Entered the sketch: `GetActiveSketch2` returned it. On a part an open assembly uses this rolls the part back and can lock the assembly (GOTCHAS §118) | Verified, SW 2024 SP5 (32.5.0), 2026-11-26 |
-| `GetActiveSketch2` | The sketch being edited, or `None`. Check it is `None` on every part you touched before handing back (GOTCHAS §118) | Verified, SW 2024 SP5 (32.5.0), 2026-11-26 |
+| `AddDimension2(x, y, z)` on a **hidden** part in sketch edit | Crashed SolidWorks in `slduiu.dll` (0xc0000005); the caller got `com_error` -2147417851 after ~12 s. Never run it on an invisible document, nor on a part an open assembly uses (GOTCHAS §120) | Fails: crashed SolidWorks, SW 2024 SP5 (32.5.0), 2026-11-26 |
+| `EditSketch` with the sketch feature selected (`Select2(False, 0)`), on a hidden part | Entered the sketch: `GetActiveSketch2` returned it. On a part an open assembly uses this rolls the part back and can lock the assembly (GOTCHAS §120) | Verified, SW 2024 SP5 (32.5.0), 2026-11-26 |
+| `GetActiveSketch2` | The sketch being edited, or `None`. Check it is `None` on every part you touched before handing back (GOTCHAS §120) | Verified, SW 2024 SP5 (32.5.0), 2026-11-26 |
 | `GetFeatureCount` | How many features; half of a cheap change key. Its **change** across an insert says how many features the insert made (552 → 553 for one curve, rolled back or not); a different count from a full listing's, which includes sub-features (552 against 559) | Verified, SW 2026, Airfoil Converter 2026-09-16 and 2026-09-23 |
 | `GetUpdateStamp` | A number that moves when the model changes and stood still while it was only orbited; with `GetFeatureCount`, under a millisecond | Verified, SW 2026, Airfoil Converter 2026-09-16 |
 | `InsertLoftRefSurface2(False, keepTangency, False, 1.0, 0, 0)` | Surface loft through the curves at mark 1 along those at mark 2; returns nothing useful, so judge by the tree. A fallback where a solid was refused; that such a surface was made was observed, the arguments' meanings were not examined | Partly verified, SW 2026, Airfoil Converter 2026-09-16 |
@@ -174,6 +175,8 @@ result files stay in the Gear-Generator repository.
 | `GetSaveFlag` (what sets it) | `False` on every document straight after an open from file, a 2024-saved file opened in 2026 included. A `Transform2` put alone did not set it; an interference check set it on the assembly; reading component frames did not | Verified, SW 2026 (34.1.1) and SW 2024 SP5 (32.5.0), tier 7/8 2026-11-13/14 |
 | `EditDelete()` on a mate | After `IFeature.Select2(False, 0)` on the mate, deleted it. **Call it with parentheses** (GOTCHAS §31) | Verified, SW 2026 (34.0.0, 34.1.1) and SW 2024 SP5 (32.5.0), tier 7/8 2026-11-13/14 |
 | `FeatureByName(name)` on an assembly | Found a renamed mate by its new name after a reopen | Verified, SW 2026 (34.1.1) and SW 2024 SP5 (32.5.0), tier 7/8 2026-11-13/14 |
+| `IsOpenedReadOnly` | Whether the document was opened read-only; `True` after `OpenDoc6` with option `2`. Read through a helper that calls the member only if it is callable, so whether late binding exposes it as a property get was not checked (GOTCHAS §5 predicts one) | Verified, SW 2026 (34.1.1), 2026-11-27 |
+| `ShowNamedView2("*Isometric", 7)` then `ViewZoomtofit2()` | Turn the active part's window to the isometric view and fit the model to it; `7` = `swIsometricView`. Neither raised; the view was not read back | Verified, SW 2026 (34.1.1), 2026-11-27 |
 
 ## IModelDocExtension
 
@@ -379,7 +382,7 @@ The interface name was not recorded in the source; see [curves/06](entries/curve
 | Member | Purpose | Status |
 |---|---|---|
 | `InsertSketch(rebuild)` | Open a 2D sketch on the current selection; call again to close | Verified, SW 2026 (34.0.0) |
-| `InsertSketch(True)` to leave a sketch on a **hidden** part | Did not leave it: `GetActiveSketch2` still returned the sketch. `IModelDoc2.EditRebuild3` did clear it (GOTCHAS §118) | Fails on a hidden part, SW 2024 SP5 (32.5.0), 2026-11-26 |
+| `InsertSketch(True)` to leave a sketch on a **hidden** part | Did not leave it: `GetActiveSketch2` still returned the sketch. `IModelDoc2.EditRebuild3` did clear it (GOTCHAS §120) | Fails on a hidden part, SW 2024 SP5 (32.5.0), 2026-11-26 |
 | `Insert3DSketch(True)` | Open a 3D sketch; call again to close it (a toggle). `ActiveSketch` read a sketch after the first call and `None` after the second; the new feature's type is `3DProfileFeature` ([sketches/02](entries/sketches/02-3d-sketch-as-vba.md)) | Verified, SW 2026 (34.1.1) step by step; SW 2024 SP5 (32.5.0) inside an application build, 2026-11-14 |
 | `Insert3DSketch2(rebuild)` | **Not a member of `ISketchManager`**: a late-bound call raised `AttributeError: <unknown>.Insert3DSketch2`. This ledger first listed it here as the way to open a 3D sketch; use `Insert3DSketch` | Verified absent, SW 2026 (34.1.1), 2026-11-14 |
 | `ActiveSketch` | The sketch being edited, or `Nothing` after closing. The Airfoil Converter refuses to select anything while it is not `None` (GOTCHAS §51) | Verified, SW 2026 (34.0.0) |
@@ -436,7 +439,7 @@ The interface name was not recorded in the source; see [curves/06](entries/curve
 |---|---|---|---|
 | `GetPoint` | IVertex, IRefPoint | A point's coordinates, in metres | Verified |
 | `GetCurve` | IEdge, ISketchSegment | The underlying curve | Verified |
-| `IsLine` | ICurve | Whether it is straight | Verified |
+| `IsLine` | ICurve | Whether the curve is a line curve. Recorded before as "whether it is straight": **a straight two-pole edge held as a degree-1 B-spline read `False`** ([reading/17](entries/reading/17-read-exact-b-spline-geometry.md)), so `False` does not mean curved | Read `False` on a straight B-spline edge, SW 2026 (34.1.1), 2026-11-28; the earlier claim had no version recorded |
 | `GetStartVertex` / `GetEndVertex` | IEdge | An edge's ends | Verified |
 | `GetSurface` | IFace2 | The underlying surface | Verified |
 | `IsPlane` | ISurface | Whether it is planar | Verified |
@@ -771,6 +774,38 @@ The interface name was not recorded in the source; see [curves/06](entries/curve
 | `IFace2.GetBox` | The face's box, metres; **a property get** (`f.GetBox()` raised `'tuple' object is not callable`) | Verified, SW 2024 SP5 (32.5.0), 2026-10-30 |
 | `ISurface.PlaneParams` | Normal (0–2), a point (3–5), metres; an axis-aligned face's offset is item `3 + axis` ([reading/15](entries/reading/15-measure-a-part-that-has-no-dimensions.md)) | Verified, SW 2024 SP5 (32.5.0), 2026-10-30 |
 | `ISurface.Identity` | 4004 and 4005 on fillet corner blends | Verified, SW 2024 SP5 (32.5.0), 2026-10-30 |
+| `IBody2.GetFaces` | The body's faces: 4 on a one-solid loft (two planar ends, two lofted skin faces), through `call` ([connect/02](entries/connect/02-attach-from-python.md)) | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `IFace2.GetEdges` | The face's edges: 2 on a planar loft end bounded by a section curve and a trailing-edge line, through `call` | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `IFace2.GetUVBounds` | Four numbers: `[0, 1, 0, 1]` on two lofted skin faces whose knots also ran 0 to 1, so which number is which was not settled | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `IFace2.FaceInSurfaceSense` | `True` on a planar loft end, `False` on both lofted skin faces | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `IFace2.IsSame(other)` | Whether two face objects are the same face: picked the planar end out of each `IEdge.GetTwoAdjacentFaces2` pair, and matched each skin face to one of the body's `GetFaces` | Verified, SW 2026 (34.1.1), 2026-11-28 |
+
+## Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)
+
+| Member | Purpose | Status |
+|---|---|---|
+| `IEdge.GetTwoAdjacentFaces2` | The edge's two faces: on each edge of a planar loft end, that end and one skin face | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `IEdge.EdgeInFaceSense(face)` | `False` against the planar end and `True` against the skin face, on both edges read | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `IEdge.GetCurveParams3` | The edge on its curve, as an `ICurveParamData`; zero-argument, reached through `call` ([reading/17](entries/reading/17-read-exact-b-spline-geometry.md)) | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `ICurveParamData.UMinValue` / `UMaxValue` | The edge's range on its curve's parameter: 0 to 1 on two spline edges, as `ICurve.GetEndParams` read | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `ICurveParamData.StartPoint` / `EndPoint` | The edge's ends, three numbers each, **metres**; `StartPoint` was the curve's `Evaluate2` point at `UMinValue` | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `ICurveParamData.Sense` | `True` on both edges read, each of whose `StartPoint` was its curve at `UMinValue` | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `ICurveParamData.CurveType` / `CurveTag` | `CurveType` 3005 on two spline edges, as `ICurve.Identity`; `CurveTag` an integer, not interpreted | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `ICurve.IsBcurve` / `IsTrimmedCurve` | `IsBcurve` `True` on both edges read, a straight two-pole (degree-1) one and a cubic; `IsTrimmedCurve` `True` on both. The straight one read `IsLine` `False` (see `IsLine` under Geometry interrogation) | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `ICurve.GetEndParams(out start, out end, out isClosed, out isPeriodic)` | Returned `True`, start 0, end 1, `isClosed` and `isPeriodic` `False`, on two open spline edges; the outs as by-reference `VARIANT`s | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `ICurve.GetBCurveParams5(False, False, False, isClosed)` | The curve's B-spline as SolidWorks holds it, as an `ISplineParamData`, `isClosed` from `GetEndParams`: a degree-1 curve of 2 poles and a cubic of 505, both identical to SolidWorks' own STEP of the part (knots, poles 0.0 mm) ([reading/17](entries/reading/17-read-exact-b-spline-geometry.md)) | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `ISplineParamData.Dimension` / `Order` / `Periodic` / `ControlPointsCount` / `KnotPointsCount` | `Dimension` 3 (non-rational); `Order` degree + 1 (2 and 4); `Periodic` an integer, 0; `ControlPointsCount` 2 and 505; `KnotPointsCount` 4 and 509, count + order | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `ISplineParamData.GetControlPoints(out points)` / `GetKnotPoints(out knots)` | Returned `True` and filled the out: the control points flat, `Dimension` numbers a point, **metres**; the full knot vector, end knots repeated | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `ISurface.Parameterization2` | An `ISurfaceParameterizationData` for `GetBSurfParams3`'s `VP0`, which the help says must come from here (GOTCHAS §118); zero-argument, reached through `call`, returned an object on both lofted faces | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `ISurface.GetBSurfParams3(False, False, vp0, 0.01, out sense)` | The surface's B-spline as SolidWorks holds it, as an `IBSurfParamData`; `vp0` from `Parameterization2`, `Tolerance` in metres. Two bicubic non-rational faces came back identical to SolidWorks' own STEP of the part (knots, poles 0.0 mm), about 0.012 s each; `sense` read `True`, not interpreted ([reading/17](entries/reading/17-read-exact-b-spline-geometry.md)) | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `ISurface.GetBSurfParams3(False, False, Nothing, 1e-10, out sense)` | **SolidWorks ended inside the call** after 19.2 s: `0x800706BE`, "The remote procedure call failed". Confounded: `Tolerance` was also 1e-10, the part was a copy already open with unsaved changes, and the machine was reported short of memory. Take `VP0` from `Parameterization2` (GOTCHAS §118) | Observed once, SW 2026 (34.1.1), 2026-11-28 |
+| `IBSurfParamData.UOrder` / `VOrder` | Orders, degree + 1: 4 and 4 on two bicubic faces | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `IBSurfParamData.UKnots` / `VKnots` | The full knot vectors, end knots repeated (8 and 102, 183 and 102 values on two faces). The pole counts are `len(UKnots) - UOrder` and `len(VKnots) - VOrder` | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `IBSurfParamData.ControlPointRowCount` / `ControlPointColumnCount` | **`ControlPointColumnCount` held the u pole count and `ControlPointRowCount` the v count** (4 and 98; 179 and 98), the reverse of how the help bounds `GetControlPoints` (GOTCHAS §119) | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `IBSurfParamData.ControlPointDimension` | 3 on two non-rational faces; the help gives 4, with a weight, when rational (not seen) | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `IBSurfParamData.UPeriodicity` / `VPeriodicity` | `False` on two open faces; a periodic surface was not tried | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `IBSurfParamData.GetControlPoints(row, column)` | **One control point a call, 1-based**, three numbers, **metres**: `row` the u pole 1..n_u, `column` the v pole 1..n_v, counted from the knots. **Out of range, `(0, 0)` included, an empty array and no error** (GOTCHAS §119). 17,542 calls took 28 s | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `ISurface.Evaluate(u, v, 0, 0)` | Six numbers; the first three the point at `(u, v)`, **metres**: a surface rebuilt from `GetBSurfParams3` matched it to 2.4e-13 mm. The other three were not identified | Verified, SW 2026 (34.1.1), 2026-11-28 |
 
 ## Constants used
 
