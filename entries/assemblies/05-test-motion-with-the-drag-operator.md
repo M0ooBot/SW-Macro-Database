@@ -339,7 +339,7 @@ about its own axis. Afterwards every recorded frame is put back.
 
 **A bevel differential: the drag carried through the gear mates, but not by
 the amount asked.** A carrier freed to turn about Z
-([assemblies/15](15-free-a-rotation-without-moving-anything.md)), two side
+([assemblies/16](16-free-a-rotation-without-moving-anything.md)), two side
 gears and two spiders joined by three gear mates made in the user interface,
 and a lock collar that couples one side gear to the carrier in one
 configuration. `TransformType` 0, `DragMode` 2, two `Drag` calls of +5° each,
@@ -354,7 +354,7 @@ every call `True`:
   warning flag `True`**: eleven (the coincident and gear mates) without the
   lock, twenty with it. Putting every recorded frame back and `EditRebuild3`
   cleared them all (largest difference from the record 2.2e-16 and 6.7e-16).
-  See [GOTCHAS §118](../../GOTCHAS.md).
+  See [GOTCHAS §124](../../GOTCHAS.md).
 
 **A planetary gearbox: the drag carried nothing.** Its gears were mated by a
 program (axis mates, gear mates, locks), four configurations. Dragging an
@@ -363,7 +363,7 @@ output dog ring 2 × 5° under every combination of `TransformType` 0, 1, 2 and
 component, with no warning; dragging the sun gear, gear-mated to three planets,
 the same. `EditRebuild3` and then `ForceRebuild3(False)` after a drag left the
 dog at 10.0°. A temporary drive mate on the same dog turned everything coupled
-to it ([assemblies/16](16-turn-a-mechanism-with-a-temporary-drive.md)), so the
+to it ([assemblies/17](17-turn-a-mechanism-with-a-temporary-drive.md)), so the
 gear mates were solving.
 
 So within one session on one version, a drag carried through one assembly's
@@ -372,8 +372,8 @@ differential's gear mates were made by hand and the gearbox's by a program, and
 its gears were held differently; none of this was varied. Restoring after a
 drag by putting frames back worked in the active configuration, but the drags
 in the planetary also changed its **other** configurations
-([assemblies/16](16-turn-a-mechanism-with-a-temporary-drive.md#putting-every-configuration-back),
-[GOTCHAS §119](../../GOTCHAS.md)): record every configuration before dragging.
+([assemblies/17](17-turn-a-mechanism-with-a-temporary-drive.md#putting-every-configuration-back),
+[GOTCHAS §125](../../GOTCHAS.md)): record every configuration before dragging.
 
 ## Evidence
 
@@ -442,6 +442,6 @@ component in the unmoved list, `warnings/errors after drag: none`.
 - [assemblies/10 — Mate a gear train that turns](10-mate-a-gear-train-that-turns.md) — the third assembly, and proving a train by a driven mate
 - [assemblies/11 — Change a mated gear train](11-change-a-mated-gear-train.md) — what a `Transform2` put does to a mated train
 - [GOTCHAS §101](../../GOTCHAS.md) — the drag that did not carry through a gear train
-- [assemblies/16 — Turn a mechanism with a temporary drive](16-turn-a-mechanism-with-a-temporary-drive.md) — what to use where a drag does not carry, and restoring every configuration
-- [assemblies/15 — Free a rotation without moving anything](15-free-a-rotation-without-moving-anything.md) — the differential carrier dragged above
-- [GOTCHAS §118, §119](../../GOTCHAS.md) — warnings 51 after a drag on 2024, and positions that reach other configurations
+- [assemblies/17 — Turn a mechanism with a temporary drive](17-turn-a-mechanism-with-a-temporary-drive.md) — what to use where a drag does not carry, and restoring every configuration
+- [assemblies/16 — Free a rotation without moving anything](16-free-a-rotation-without-moving-anything.md) — the differential carrier dragged above
+- [GOTCHAS §124, §125](../../GOTCHAS.md) — warnings 51 after a drag on 2024, and positions that reach other configurations

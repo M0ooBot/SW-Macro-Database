@@ -1,5 +1,5 @@
 ---
-id: assemblies-16-turn-a-mechanism-with-a-temporary-drive
+id: assemblies-17-turn-a-mechanism-with-a-temporary-drive
 title: Turn a mechanism in an existing assembly with a temporary drive mate, and put every configuration back
 status: verified
 verified_on: SolidWorks 2024 SP5 (32.5.0)
@@ -34,7 +34,7 @@ Angles at the API are **radians**, lengths **metres**.
 ## The drive
 
 From the script that ran, component names replaced by placeholders. `comps`, `mates`, `errors`, `xf` and `put_xf` are the helpers in
-[assemblies/15](15-free-a-rotation-without-moving-anything.md#the-calls);
+[assemblies/16](16-free-a-rotation-without-moving-anything.md#the-calls);
 `mat`, `mm` and `tr` build 3×3 rotation matrices from `ArrayData` (rotation by
 columns), multiply and transpose them.
 
@@ -202,7 +202,7 @@ puts in that configuration, had left the dragged parts
 matching that configuration in **every** configuration: a relative angle
 between two parts that had read 236.57°, 287.86°, 236.57° and 91.74° in the
 four configurations read 287.86° in all four. One round of the restore fixed
-it. See [GOTCHAS §119](../../GOTCHAS.md).
+it. See [GOTCHAS §125](../../GOTCHAS.md).
 
 ## Why it is not obvious
 
@@ -277,6 +277,6 @@ drags are from the record script, before and after them: `236.572769`,
 - [assemblies/05 — Test motion with the drag operator](05-test-motion-with-the-drag-operator.md) — the drag on this assembly, and on a differential where it did carry
 - [assemblies/10 — Mate a gear train that turns](10-mate-a-gear-train-that-turns.md#one-degree-of-freedom-and-a-drive) — a permanent drive linked to a global
 - [assemblies/13 — Assembly configurations from code](13-assembly-configurations-from-code.md) — values per configuration, and where components stand in each
-- [assemblies/15 — Free a rotation without moving anything](15-free-a-rotation-without-moving-anything.md) — the "at its current angle" mate, kept
+- [assemblies/16 — Free a rotation without moving anything](16-free-a-rotation-without-moving-anything.md) — the "at its current angle" mate, kept
 - [assemblies/04 — Mates between non-parallel axes](04-mates-between-non-parallel-axes.md#setting-a-components-frame) — the `Transform2` put behind `put_xf`
-- [GOTCHAS §83, §98, §108, §119](../../GOTCHAS.md)
+- [GOTCHAS §83, §98, §108, §125](../../GOTCHAS.md)

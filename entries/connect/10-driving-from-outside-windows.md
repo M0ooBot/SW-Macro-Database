@@ -183,7 +183,7 @@ subprocess.run(["powershell.exe", "-NoProfile", "-Command", ps],
 
 It started the worker with no console window and no dialog (tried first on a
 harmless `python.exe -c pass`), and the WSL call returned. See
-[GOTCHAS §120](../../GOTCHAS.md).
+[GOTCHAS §126](../../GOTCHAS.md).
 
 ## A persistent worker on the Windows side, and why it is a file queue
 
@@ -277,4 +277,4 @@ is the point of keeping the automation textual.
 - [connect/12 — Read the API help offline](12-read-the-api-help-offline.md) — `hh.exe` from WSL
 - [appearance/01 — Read and remove a part's appearance](../appearance/01-read-and-remove-a-part-appearance.md) — another run launched this way, on SolidWorks 2024
 - [connect/06 — One apartment thread](06-one-apartment-thread.md) — why the worker keeps every call on one thread
-- [GOTCHAS §120](../../GOTCHAS.md) — `cmd.exe start "title"` from WSL
+- [GOTCHAS §126](../../GOTCHAS.md) — `cmd.exe start "title"` from WSL

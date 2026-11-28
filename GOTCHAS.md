@@ -1104,7 +1104,7 @@ Two later readings on 2024 SP5: a put made with the gear mate suppressed in
 the active configuration only, then unsuppressed, held in that configuration
 ([assemblies/13](entries/assemblies/13-assembly-configurations-from-code.md#teeth-in-phase-in-every-configuration));
 and with gear mates on in every configuration, a drive or a drag in one
-configuration moved components in the others (§119).
+configuration moved components in the others (§125).
 
 ## 84. Deleted smart-explode-line segments come back
 
@@ -1495,7 +1495,7 @@ removed the equation for good. Close without saving to get it back. Never delete
 before an add has worked on that document. SolidWorks 2024 SP5 (32.5.0). See
 [equations/01](entries/equations/01-global-variables-from-code.md#on-a-virtual-in-context-part).
 
-## 117. `SetSystemValue3(v, 2, [name])` does not set that configuration
+## 123. `SetSystemValue3(v, 2, [name])` does not set that configuration
 
 `IDimension.SetSystemValue3`'s second argument `2` is
 `swSetValue_InAllConfigurations`; the name list does not narrow it. A distance
@@ -1507,7 +1507,7 @@ with `None`, which put 55.5, 55.5, 48.0 and 40.5 mm where they belonged.
 SolidWorks 2024 SP5 (32.5.0). See
 [assemblies/13](entries/assemblies/13-assembly-configurations-from-code.md#a-dimensions-value-in-this-configuration-or-in-all).
 
-## 118. On SolidWorks 2024, mates read warning 51 after a drag, and a flexible sub-assembly can keep one
+## 124. On SolidWorks 2024, mates read warning 51 after a drag, and a flexible sub-assembly can keep one
 
 A drag with the drag operator that did carry through a differential's gear
 mates left every mate of the parts it moved at `GetErrorCode2` 51 with the
@@ -1521,9 +1521,9 @@ frames were put back. As in §95, 51 is the number 2024 gives for many mate
 states; read the warning flag, and record frames before anything that solves.
 SolidWorks 2024 SP5 (32.5.0). See
 [assemblies/05](entries/assemblies/05-test-motion-with-the-drag-operator.md#a-bevel-differential-and-a-planetary-on-2024)
-and [assemblies/17](entries/assemblies/17-flexible-sub-assemblies.md).
+and [assemblies/18](entries/assemblies/18-flexible-sub-assemblies.md).
 
-## 119. A drive or a drag in one configuration moved components in the others
+## 125. A drive or a drag in one configuration moved components in the others
 
 In an assembly with four configurations and gear mates on in all of them, a
 temporary drive mate turned in one configuration and deleted, and drags undone
@@ -1536,9 +1536,9 @@ first round's puts in later configurations disturbed earlier ones once. Which
 step moved the other configurations was not separated. Record every
 configuration's frames before driving or dragging, restore in a loop until a
 verify pass is clean. SolidWorks 2024 SP5 (32.5.0). See
-[assemblies/16](entries/assemblies/16-turn-a-mechanism-with-a-temporary-drive.md#putting-every-configuration-back).
+[assemblies/17](entries/assemblies/17-turn-a-mechanism-with-a-temporary-drive.md#putting-every-configuration-back).
 
-## 120. `cmd.exe /c start "title" …` from WSL puts a "Windows cannot find" box on the screen
+## 126. `cmd.exe /c start "title" …` from WSL puts a "Windows cannot find" box on the screen
 
 The quotes round `start`'s window title did not survive the trip from a WSL
 shell, so `start` took the title for the program, failed, and showed a modal
@@ -1549,7 +1549,7 @@ the same process hidden, with no box. `cmd.exe /c start "" <exe>` (an empty
 title) started SolidWorks but did not return to WSL within 450 s. See
 [connect/10](entries/connect/10-driving-from-outside-windows.md#launching-a-hidden-helper-from-wsl-not-cmdexe-start-title).
 
-## 121. A Toolbox part's own mate reference fails once its face changes, and the component shows error 51
+## 127. A Toolbox part's own mate reference fails once its face changes, and the component shows error 51
 
 A Toolbox part carries a `MateReference` feature (`GetTypeName2`
 `PosGroupFolder`, in a `MateReferences` folder). After a copy's bore was

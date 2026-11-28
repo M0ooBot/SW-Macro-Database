@@ -85,9 +85,9 @@ late binding launched from WSL, editing and checking assemblies a person had
 built: a planetary gearbox with sliding dog-clutch sleeves in four
 configurations, a bevel differential with a locking collar in three, and a top
 assembly holding such sub-assemblies, flexible. The evidence is in
-[assemblies/15](entries/assemblies/15-free-a-rotation-without-moving-anything.md),
-[assemblies/16](entries/assemblies/16-turn-a-mechanism-with-a-temporary-drive.md),
-[assemblies/17](entries/assemblies/17-flexible-sub-assemblies.md) and the
+[assemblies/16](entries/assemblies/16-free-a-rotation-without-moving-anything.md),
+[assemblies/17](entries/assemblies/17-turn-a-mechanism-with-a-temporary-drive.md),
+[assemblies/18](entries/assemblies/18-flexible-sub-assemblies.md) and the
 additions to assemblies/01, 02, 03, 05, 09, 10, 12 and 13, features/02 and
 connect/10. Its scripts and their output are not kept in this repo; the
 entries quote them.
@@ -228,7 +228,7 @@ entries quote them.
 | `NeedsRebuild` / `NeedsRebuild2` | Read only (the only zero-argument rebuild-status members `sldworks.tlb` lists). `True` / 1 after an assembly global changed, `False` / 0 after every rebuild route. After a change made in a component's own document: `False` / 0 before any rebuild, so it does not report that ([assemblies/12](entries/assemblies/12-rebuild-scope-and-the-save-flag.md)) | Verified, SW 2026 (34.1.1) and SW 2024 SP5 (32.5.0), tier 7/8 2026-11-13/14 |
 | `GetVersionHistory` | Raised `<unknown>.GetVersionHistory` through late binding; not pursued | Verified not to work that way, SW 2026 (34.1.1), tier 7/8 2026-11-13/14 |
 | `SaveAs3(path, 0, 1 \| 2, null, null, out, out)` | Silent **copy**: wrote the file; the open source stayed open and unmodified; the copy then opened with `OpenDoc7` | Verified, SW 2024 (32.5.0), 2026-11-16 |
-| `GetWhatsWrong(out, out, out)` on a top assembly | Listed a sub-assembly **component** (`GetTypeName2` `"Reference"`, or a flexible sub-assembly) at code 51, warning `True`, with no mate in error (GOTCHAS §118) | Verified, SW 2024 (32.5.0), 2026-11-16 |
+| `GetWhatsWrong(out, out, out)` on a top assembly | Listed a sub-assembly **component** (`GetTypeName2` `"Reference"`, or a flexible sub-assembly) at code 51, warning `True`, with no mate in error (GOTCHAS §124) | Verified, SW 2024 (32.5.0), 2026-11-16 |
 
 ## IConfigurationManager (from `IModelDoc2.ConfigurationManager`)
 
@@ -290,7 +290,7 @@ entries quote them.
 | `IDimension.GetSystemValue3(3, names)` | One value per listed configuration, metres, without showing any. **Read 0 for a configuration with no value of its own yet** (GOTCHAS §110); marked nothing on a reopened file | Verified, SW 2026 (34.1.1) and SW 2024 SP5 (32.5.0), configurations probe 2026-11-14 |
 | `IDimension.SystemValue` with several configurations | **Did not follow the configuration shown**: read 30 mm in a configuration whose value was 10 mm. Use `GetSystemValue3` with the name (GOTCHAS §110) | Verified, SW 2026 (34.1.1) and SW 2024 SP5 (32.5.0), configurations probe 2026-11-14 |
 | `IDimension.SetSystemValue3(value_m, 1, None)` | The **shown** configuration only (`1` = `swSetValue_InThisConfiguration`); returned 0. Show each configuration, re-fetch the dimension, set, rebuild | Verified, SW 2024 (32.5.0), 2026-11-16 |
-| `IDimension.SetSystemValue3(value_m, 2, [name])` | `2` is `swSetValue_InAllConfigurations`; the name list did not narrow it: four calls read back `[0, 40.5, 0, 0]` mm (GOTCHAS §117) | Verified not to set that configuration, SW 2024 (32.5.0), 2026-11-16 |
+| `IDimension.SetSystemValue3(value_m, 2, [name])` | `2` is `swSetValue_InAllConfigurations`; the name list did not narrow it: four calls read back `[0, 40.5, 0, 0]` mm (GOTCHAS §123) | Verified not to set that configuration, SW 2024 (32.5.0), 2026-11-16 |
 | `IDimension.GetSystemValue3(2, names)` / `GetSystemValue3(1, None)` | One value per name, metres or radians; the shown configuration's value | Verified, SW 2024 (32.5.0), 2026-11-16 |
 
 ## IFeatureManager (from `IModelDoc2.FeatureManager`)
@@ -325,7 +325,7 @@ entries quote them.
 | `FeatureCut4(True, False, False, 6, 0, depth, 0, …)` | Mid-plane cut (`swEndCondMidPlane` 6) from a sketch on an offset plane: `depth` is the whole width, centred on the sketch plane (16 mm about Z 13 gave Z 5–21) ([features/02](entries/features/02-cut-extrude.md#a-mid-plane-cut-from-an-offset-plane)) | Verified, SW 2024 (32.5.0), 2026-11-16 |
 | `FeatureCut4(False, False, False, 9, 9, …)` skimming an existing hole | An 8 mm circle in a 7.9375 mm bore: returned `None`, nothing cut | Verified not to cut, SW 2024 (32.5.0), 2026-11-15 |
 | `SetSuppression2(0, 1, None)` then `SetSuppression2(2, 1, None)` on a gear mate | Suppress and unsuppress in the **shown** configuration only, around a `Transform2` put that phased teeth per configuration; action `2` is `swUnSuppressDependent`. `IsSuppressed2(2, names)` read `[True, True, False]` after an unsuppress in the third | Verified, SW 2024 (32.5.0), 2026-11-16 |
-| `Select2(False, 0)` + `IModelDoc2.EditDelete()` on a part's `MateReference` (`PosGroupFolder`) | Deleted a Toolbox mate reference at error 51; the component's error in the assembly went with it (GOTCHAS §121) | Verified, SW 2024 (32.5.0), 2026-11-16 |
+| `Select2(False, 0)` + `IModelDoc2.EditDelete()` on a part's `MateReference` (`PosGroupFolder`) | Deleted a Toolbox mate reference at error 51; the component's error in the assembly went with it (GOTCHAS §127) | Verified, SW 2024 (32.5.0), 2026-11-16 |
 
 ## IFeatureFolder (from `GetSpecificFeature2` on an `FtrFolder`)
 
@@ -557,8 +557,8 @@ The interface name was not recorded in the source; see [curves/06](entries/curve
 | `GetComponentByName(name)` after `AddConfiguration2` or `ShowConfiguration2` | The way to a working handle again: `Transform2`, `IsFixed`, `GetModelDoc2` and `Name2` answered correctly, where held handles did not (GOTCHAS §108). On 2026, in two of four runs, a fresh handle once answered `GetModelDoc2` None and once `Name2` `""`; select by names already held ([assemblies/13](entries/assemblies/13-assembly-configurations-from-code.md)) | Verified, SW 2026 (34.1.1) and SW 2024 SP5 (32.5.0), configurations probe 2026-11-14 |
 | `GetComponentByName(name)` | A component by its `Name2`, after a reopen | Verified, SW 2026 (34.0.0, 34.1.1) and SW 2024 SP5 (32.5.0), tier 7/8 2026-11-13/14 |
 | `AddComponent5(path, …)` of a part that is **not open** | Returned `None`, no error, no component; the same part opened by `OpenDoc6` first went in (GOTCHAS §99) | Verified, SW 2026 (34.0.0, 34.1.1) and SW 2024 SP5 (32.5.0), tier 7/8 2026-11-13/14 |
-| `AddMate5(0, 2, False, …)` between `Point1@Origin@<component>@<assembly>` and `Point1@Origin` | A plain coincident (`IMate2.Type` 0), not a coordinate-system mate; held the position and left the rotations ([assemblies/15](entries/assemblies/15-free-a-rotation-without-moving-anything.md)) | Verified, SW 2024 (32.5.0), 2026-11-16 |
-| `AddMate5(6, 2, False, 0, 0, 0, 1, 1, a, a, a, …)` at the angle two planes already make | Moved nothing and held the relation; used both as a key and as a temporary drive whose value `SetSystemValue3` then changed ([assemblies/16](entries/assemblies/16-turn-a-mechanism-with-a-temporary-drive.md)). Between parts of two flexible sub-assemblies it moved parts or left errors 51 | Verified, SW 2024 (32.5.0), 2026-11-16 |
+| `AddMate5(0, 2, False, …)` between `Point1@Origin@<component>@<assembly>` and `Point1@Origin` | A plain coincident (`IMate2.Type` 0), not a coordinate-system mate; held the position and left the rotations ([assemblies/16](entries/assemblies/16-free-a-rotation-without-moving-anything.md)) | Verified, SW 2024 (32.5.0), 2026-11-16 |
+| `AddMate5(6, 2, False, 0, 0, 0, 1, 1, a, a, a, …)` at the angle two planes already make | Moved nothing and held the relation; used both as a key and as a temporary drive whose value `SetSystemValue3` then changed ([assemblies/17](entries/assemblies/17-turn-a-mechanism-with-a-temporary-drive.md)). Between parts of two flexible sub-assemblies it moved parts or left errors 51 | Verified, SW 2024 (32.5.0), 2026-11-16 |
 | `AddMate5(5, 2, flip, d, d, d, …)` plane to plane | `Flip` `True` put the component at +55.5 mm where `False` put it at −55.5 mm; read `Transform2` back ([assemblies/02](entries/assemblies/02-mates-from-code.md#which-side-a-distance-mate-lands-read-it-back)) | Verified, SW 2024 (32.5.0), 2026-11-16 |
 
 ## IComponent2
@@ -584,7 +584,7 @@ The interface name was not recorded in the source; see [curves/06](entries/curve
 | `ReferencedConfiguration = name` (put) | The part configuration this component uses **in the active assembly configuration**; gives an in-context part its own geometry per assembly configuration ([assemblies/14](entries/assemblies/14-in-context-part-across-configurations.md)) | Verified, SW 2024 SP5 (32.5.0), 2026-11-15 |
 | `SetSuppression2(0)` | Suppress in the active configuration only; returned 2 ([assemblies/07](entries/assemblies/07-configurations-that-hold-different-positions.md#components-suppressed-in-one-configuration-only)) | Verified, SW 2024 SP5 (32.5.0), 2026-11-15 |
 | `GetBodies2(0)` | The component's solid bodies; empty for an in-context part whose sweep had silently produced nothing | Verified, SW 2024 SP5 (32.5.0), 2026-11-15 |
-| `Solving` (read; put by assignment) | `swComponentSolvingOption_e`: 0 rigid, 1 flexible. `sldworks.tlb` (2024) lists only a get, but `c.Solving = 0` then `= 1` read back and changed the solve; the toggle cleared a stuck warning and re-solved the sub-assembly's parts ([assemblies/17](entries/assemblies/17-flexible-sub-assemblies.md)) | Verified, SW 2024 (32.5.0), 2026-11-16 |
+| `Solving` (read; put by assignment) | `swComponentSolvingOption_e`: 0 rigid, 1 flexible. `sldworks.tlb` (2024) lists only a get, but `c.Solving = 0` then `= 1` read back and changed the solve; the toggle cleared a stuck warning and re-solved the sub-assembly's parts ([assemblies/18](entries/assemblies/18-flexible-sub-assemblies.md)) | Verified, SW 2024 (32.5.0), 2026-11-16 |
 | `FirstFeature` on a sub-assembly component | Its `MateGroup` walks like a document's; `GetErrorCode2` there read the mates as the top assembly solves them, which differed from the sub-assembly's own document | Verified, SW 2024 (32.5.0), 2026-11-16 |
 | `Transform2` put on a nested component (from `GetRootComponent3(True)` and `GetChildren`) | Put a flexible sub-assembly's parts back where a re-solve had moved them | Verified, SW 2024 (32.5.0), 2026-11-16 |
 

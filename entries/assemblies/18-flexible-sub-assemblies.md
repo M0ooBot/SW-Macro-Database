@@ -1,5 +1,5 @@
 ---
-id: assemblies-17-flexible-sub-assemblies
+id: assemblies-18-flexible-sub-assemblies
 title: Read and set whether a sub-assembly solves as flexible, and check the mates inside it from the top
 status: partly-verified
 verified_on: SolidWorks 2024 SP5 (32.5.0), for reading and putting Solving, reading nested mates, and clearing a stuck warning; motion through a flexible sub-assembly was not demonstrated
@@ -56,7 +56,7 @@ dynamic dispatch ran anyway and changed what the assembly did, as below.
 `whats_wrong` is the `GetWhatsWrong` reader of
 [assemblies/02](02-mates-from-code.md#when-a-mate-is-refused-or-over-defines),
 with three `VARIANT(VT_BYREF | VT_VARIANT, None)` outs; `errors` reads every
-mate's `GetErrorCode2` ([assemblies/15](15-free-a-rotation-without-moving-anything.md#the-calls)).
+mate's `GetErrorCode2` ([assemblies/16](16-free-a-rotation-without-moving-anything.md#the-calls)).
 
 ## The mates inside a sub-assembly, as the top assembly solves them
 
@@ -111,7 +111,7 @@ A nested component's `Name2` carries its parent's path: a mate entity's
 ## A warning that stuck, and what clearing it did
 
 After failed mate attempts in the top assembly had been deleted
-([assemblies/15](15-free-a-rotation-without-moving-anything.md#why-it-is-not-obvious)),
+([assemblies/16](16-free-a-rotation-without-moving-anything.md#why-it-is-not-obvious)),
 the top assembly's What's Wrong kept one entry: the flexible sub-assembly's
 component, code 51, warning `True`. (Earlier in the session the same list had
 named another sub-assembly component, `GetTypeName2` `"Reference"`, code 51,
@@ -130,7 +130,7 @@ warning `True`.) No mate of the top assembly was in error.
 
 So toggling `Solving` clears the stuck entry, at the price of the parts'
 positions; record them first. On SolidWorks 2024 a 51 warning on gear-linked
-mates is often not a real error ([GOTCHAS §118](../../GOTCHAS.md)).
+mates is often not a real error ([GOTCHAS §124](../../GOTCHAS.md)).
 
 ## A mate between parts of two flexible sub-assemblies
 
@@ -203,6 +203,6 @@ cross-sub-assembly gear mates: `GearMate1 type 10 err 0 warn False ratio
 - [assemblies/02 — Mates from code](02-mates-from-code.md) — `GetWhatsWrong` and its three outs
 - [assemblies/05 — Test motion with the drag operator](05-test-motion-with-the-drag-operator.md)
 - [assemblies/06 — Read every mate](06-read-every-mate.md) — the mate walk and the gear ratio as typed
-- [assemblies/15 — Free a rotation without moving anything](15-free-a-rotation-without-moving-anything.md) — the keying mate that worked inside one assembly
-- [assemblies/16 — Turn a mechanism with a temporary drive](16-turn-a-mechanism-with-a-temporary-drive.md) — recording and putting back positions
-- [GOTCHAS §118](../../GOTCHAS.md)
+- [assemblies/16 — Free a rotation without moving anything](16-free-a-rotation-without-moving-anything.md) — the keying mate that worked inside one assembly
+- [assemblies/17 — Turn a mechanism with a temporary drive](17-turn-a-mechanism-with-a-temporary-drive.md) — recording and putting back positions
+- [GOTCHAS §124](../../GOTCHAS.md)

@@ -371,4 +371,4 @@ The result files are kept in the Gear-Generator repository, not here.
 - [reading/16 — Measure between two selections](../reading/16-measure-between-two-selections.md)
 - [connect/07 — Find the open document](../connect/07-find-the-open-document.md)
 - [GOTCHAS §58, §93, §100, §103](../../GOTCHAS.md)
-- [assemblies/16 — Turn a mechanism with a temporary drive](16-turn-a-mechanism-with-a-temporary-drive.md) — a session in which these marks were reloaded away
+- [assemblies/17 — Turn a mechanism with a temporary drive](17-turn-a-mechanism-with-a-temporary-drive.md) — a session in which these marks were reloaded away

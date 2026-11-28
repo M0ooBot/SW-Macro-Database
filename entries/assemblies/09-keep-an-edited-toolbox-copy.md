@@ -171,7 +171,7 @@ part.EditRebuild3
 flag's value. It printed `error before: (51, False)`, `selected: True`,
 `deleted: None`, then "part features still in error: none"; the part saved, and
 after `EditRebuild3` on the assembly no feature or mate was in error. See
-[GOTCHAS §121](../../GOTCHAS.md).
+[GOTCHAS §127](../../GOTCHAS.md).
 
 A concentric mate the assembly already had to the copy's **old** bore face also
 failed once the bore changed; it was replaced by a concentric between the two
@@ -232,5 +232,5 @@ mate in error.
 - [assemblies/01 — New assembly and insert components](01-new-assembly-and-insert-components.md)
 - [assemblies/06 — Read every mate](06-read-every-mate.md) — `GetErrorCode2` on every mate
 - [connect/02 — Attach from Python](../connect/02-attach-from-python.md) — the property put through `Invoke`
-- [GOTCHAS §55, §90, §121](../../GOTCHAS.md)
+- [GOTCHAS §55, §90, §127](../../GOTCHAS.md)
 - [assemblies/01 — New assembly and insert components](01-new-assembly-and-insert-components.md#replacing-a-component-with-an-edited-copy) — the same replace for a copy that was never a Toolbox part

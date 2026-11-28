@@ -196,7 +196,7 @@ attempt whose added mates left others in error (51), a different case.
 Two later readings, on SolidWorks 2024 SP5: the per-configuration tooth
 phasing [above](#teeth-in-phase-in-every-configuration) (a put with the gear
 mate suppressed in that configuration only held there), and the drives and
-drags of [assemblies/16](16-turn-a-mechanism-with-a-temporary-drive.md#putting-every-configuration-back)
+drags of [assemblies/17](17-turn-a-mechanism-with-a-temporary-drive.md#putting-every-configuration-back)
 (with the gear mates on everywhere, a solver move in one configuration reached
 the others, and so did a drag undone by a put; which step did it was not
 separated). Until the cases listed as not tried are run, do not rely on
@@ -218,7 +218,7 @@ with four configurations (`swSetValueInConfiguration_e`, read from
   configurations, the second being the active one. The last value had landed
   in the active configuration and the others read 0 (no value of their own,
   [GOTCHAS §110](../../GOTCHAS.md)). `2` means all configurations; the name
-  list is no limit. See [GOTCHAS §117](../../GOTCHAS.md).
+  list is no limit. See [GOTCHAS §123](../../GOTCHAS.md).
 - **Show each configuration and set it with `1` and `None`.** What put the
   right value in each:
 
@@ -326,7 +326,7 @@ at its known Z in the same transform.
 This is one more reading on the open question below: a put made while the
 gear mate was suppressed **in the active configuration only** stayed in that
 configuration, and the mate, unsuppressed, held it. Against it,
-[assemblies/16](16-turn-a-mechanism-with-a-temporary-drive.md#putting-every-configuration-back)
+[assemblies/17](17-turn-a-mechanism-with-a-temporary-drive.md#putting-every-configuration-back)
 saw a solver move in one configuration reach every other one, with the gear
 mates on everywhere.
 
@@ -416,6 +416,6 @@ Component and configuration names are placeholders here.
 - [assemblies/12 — Rebuild scope and the save flag](12-rebuild-scope-and-the-save-flag.md) — what marks a document
 - [files/02 — Explode configurations](../files/02-explode-configurations.md) — configurations of a part
 - [equations/02 — Link a dimension to a global](../equations/02-link-a-dimension-to-a-global.md)
-- [assemblies/16 — Turn a mechanism with a temporary drive](16-turn-a-mechanism-with-a-temporary-drive.md) — positions that a drive changed in every configuration
+- [assemblies/17 — Turn a mechanism with a temporary drive](17-turn-a-mechanism-with-a-temporary-drive.md) — positions that a drive changed in every configuration
 - [assemblies/03 — Interference detection](03-interference-detection.md#which-components-an-interference-is-between) — the per-configuration phase check
-- [GOTCHAS §23, §83, §108, §109, §110, §117, §119](../../GOTCHAS.md)
+- [GOTCHAS §23, §83, §108, §109, §110, §123, §125](../../GOTCHAS.md)

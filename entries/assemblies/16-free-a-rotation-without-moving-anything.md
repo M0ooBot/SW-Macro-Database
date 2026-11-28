@@ -1,5 +1,5 @@
 ---
-id: assemblies-15-free-a-rotation-without-moving-anything
+id: assemblies-16-free-a-rotation-without-moving-anything
 title: Replace the mates that hold a component so it can turn, without moving anything
 status: verified
 verified_on: SolidWorks 2024 SP5 (32.5.0)
@@ -223,7 +223,7 @@ configurations (`IsSuppressed2` read `False` for each).
   left the new angle mate and two existing coincident mates at
   `GetErrorCode2` 51 with the warning flag `True`. Every attempt was deleted
   and the moved components put back. Why it failed there was not found; see
-  [assemblies/17](17-flexible-sub-assemblies.md).
+  [assemblies/18](18-flexible-sub-assemblies.md).
 - The script feared that a coincident between two origins could come out as a
   coordinate-system mate again, and carried a fallback (a sketch point at the
   component's origin instead). It was never needed.
@@ -272,6 +272,6 @@ same session.
 - [assemblies/04 — Mates between non-parallel axes](04-mates-between-non-parallel-axes.md) — selecting a component's origin, and putting a frame
 - [assemblies/05 — Test motion with the drag operator](05-test-motion-with-the-drag-operator.md) — the drag that showed the freed rotation
 - [assemblies/06 — Read every mate](06-read-every-mate.md) — `IMate2.Type` 20 and the entity types
-- [assemblies/16 — Turn a mechanism with a temporary drive](16-turn-a-mechanism-with-a-temporary-drive.md) — the same "at its current angle" mate, used as a drive
-- [assemblies/17 — Flexible sub-assemblies](17-flexible-sub-assemblies.md) — where the keying mate failed
+- [assemblies/17 — Turn a mechanism with a temporary drive](17-turn-a-mechanism-with-a-temporary-drive.md) — the same "at its current angle" mate, used as a drive
+- [assemblies/18 — Flexible sub-assemblies](18-flexible-sub-assemblies.md) — where the keying mate failed
 - [GOTCHAS §55](../../GOTCHAS.md)

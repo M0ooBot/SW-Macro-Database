@@ -466,7 +466,7 @@ earlier, both 1 : 1 with both entity directions +Z:
   made it is not in the log (the script tried `False` first and kept the first
   that read `Reverse` True; `IMate2.Flipped` read False). Driven later with a
   temporary drive mate, the dog and the sprocket turned −10.0000° together
-  ([assemblies/16](16-turn-a-mechanism-with-a-temporary-drive.md)).
+  ([assemblies/17](17-turn-a-mechanism-with-a-temporary-drive.md)).
 
 So here too no fixed `Flip` is right on both versions: make it, read it back,
 and remake it with the other `Flip` if wrong. Not covered: an entity pointing
