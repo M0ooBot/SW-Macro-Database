@@ -187,6 +187,10 @@
       "note": null
     },
     {
+      "title": "Solid body tessellation for binary STL",
+      "note": null
+    },
+    {
       "title": "Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)",
       "note": null
     },
@@ -8554,6 +8558,83 @@
         32
       ],
       "evidence": []
+    },
+    {
+      "section": "Solid body tessellation for binary STL",
+      "interface": null,
+      "members": [
+        "IBody2.GetTessellation"
+      ],
+      "form": "`GetTessellation(null)`",
+      "purpose": "Creates a tessellation object for a solid body on a loaded part, including an invisible assembly reference.",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SolidWorks 2024 SP5 (32.5.0), seven loaded solid parts",
+      "provenance": "SW-Agent read probe, 2026-11-22",
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": [
+        "2026-11-22-files-06-export-loaded-solid-part-to-stl-csharp-32"
+      ]
+    },
+    {
+      "section": "Solid body tessellation for binary STL",
+      "interface": null,
+      "members": [
+        "ITessellation.MatchType",
+        "ITessellation.CurveChordTolerance",
+        "ITessellation.SurfacePlaneTolerance",
+        "ITessellation.CurveChordAngleTolerance",
+        "ITessellation.SurfacePlaneAngleTolerance",
+        "ITessellation.NeedVertexNormal",
+        "ITessellation.Tessellate"
+      ],
+      "form": "`MatchType` and tolerance properties, `NeedVertexNormal = true`, then `Tessellate()`",
+      "purpose": "Requests topology-matched facets and vertex normals. The run set chord and plane tolerance to 0.00002 m and both angle tolerances to π/36 rad.",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SolidWorks 2024 SP5 (32.5.0), seven loaded solid parts",
+      "provenance": "SW-Agent read probe, 2026-11-22",
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": [
+        "2026-11-22-files-06-export-loaded-solid-part-to-stl-csharp-32"
+      ]
+    },
+    {
+      "section": "Solid body tessellation for binary STL",
+      "interface": null,
+      "members": [
+        "ITessellation.GetFacetCount",
+        "ITessellation.GetFacetFins",
+        "ITessellation.GetFinVertices",
+        "ITessellation.GetVertexCount",
+        "ITessellation.GetVertexPoint",
+        "ITessellation.GetVertexNormal"
+      ],
+      "form": "`GetFacetFins(i)` / `GetFinVertices(j)` / `GetVertexPoint(k)` / `GetVertexNormal(k)` with facet and vertex counts",
+      "purpose": "Reads facet connectivity, metre coordinates and vertex normals for winding and binary STL encoding.",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SolidWorks 2024 SP5 (32.5.0), seven loaded solid parts",
+      "provenance": "SW-Agent read probe, 2026-11-22",
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": [
+        "2026-11-22-files-06-export-loaded-solid-part-to-stl-csharp-32"
+      ]
     },
     {
       "section": "Body faces (from `IPartDoc.GetBodies2` and `IBody2.GetFaces`)",
