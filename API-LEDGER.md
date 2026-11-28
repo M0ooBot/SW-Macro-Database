@@ -780,6 +780,14 @@ The interface name was not recorded in the source; see [curves/06](entries/curve
 | `IFace2.FaceInSurfaceSense` | `True` on a planar loft end, `False` on both lofted skin faces | Verified, SW 2026 (34.1.1), 2026-11-28 |
 | `IFace2.IsSame(other)` | Whether two face objects are the same face: picked the planar end out of each `IEdge.GetTwoAdjacentFaces2` pair, and matched each skin face to one of the body's `GetFaces` | Verified, SW 2026 (34.1.1), 2026-11-28 |
 
+## Solid body tessellation for binary STL
+
+| Member | Purpose | Status |
+|---|---|---|
+| `GetTessellation(null)` | Creates a tessellation object for a solid body on a loaded part, including an invisible assembly reference. | Verified, SolidWorks 2024 SP5 (32.5.0), seven loaded solid parts |
+| `MatchType` and tolerance properties, `NeedVertexNormal = true`, then `Tessellate()` | Requests topology-matched facets and vertex normals. The run set chord and plane tolerance to 0.00002 m and both angle tolerances to π/36 rad. | Verified, SolidWorks 2024 SP5 (32.5.0), seven loaded solid parts |
+| `GetFacetFins(i)` / `GetFinVertices(j)` / `GetVertexPoint(k)` / `GetVertexNormal(k)` with facet and vertex counts | Reads facet connectivity, metre coordinates and vertex normals for winding and binary STL encoding. | Verified, SolidWorks 2024 SP5 (32.5.0), seven loaded solid parts |
+
 ## Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)
 
 | Member | Purpose | Status |
