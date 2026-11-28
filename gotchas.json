@@ -1656,6 +1656,75 @@
         "all"
       ],
       "path": "gotchas/122-editsuppress2-suppresses-a-mate-in-the-active.md"
+    },
+    {
+      "number": 123,
+      "id": "G123",
+      "title": "`SetSystemValue3(v, 2, [name])` does not set that configuration",
+      "always": false,
+      "members": [
+        "IDimension.SetSystemValue3",
+        "IDimension.GetSystemValue3"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/123-setsystemvalue3-v-2-name-does-not-set-that.md"
+    },
+    {
+      "number": 124,
+      "id": "G124",
+      "title": "On SolidWorks 2024, mates read warning 51 after a drag, and a flexible sub-assembly can keep one",
+      "always": false,
+      "members": [
+        "IDragOperator.Drag",
+        "IFeature.GetErrorCode2",
+        "IComponent2.Solving"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/124-on-solidworks-2024-mates-read-warning-51-after-a.md"
+    },
+    {
+      "number": 125,
+      "id": "G125",
+      "title": "A drive or a drag in one configuration moved components in the others",
+      "always": false,
+      "members": [
+        "IAssemblyDoc.AddMate5",
+        "IDragOperator.Drag",
+        "IComponent2.Transform2"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/125-a-drive-or-a-drag-in-one-configuration-moved.md"
+    },
+    {
+      "number": 126,
+      "id": "G126",
+      "title": "`cmd.exe /c start \"title\" …` from WSL puts a \"Windows cannot find\" box on the screen",
+      "always": false,
+      "members": [],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/126-cmd-exe-c-start-title-from-wsl-puts-a-windows.md"
+    },
+    {
+      "number": 127,
+      "id": "G127",
+      "title": "A Toolbox part's own mate reference fails once its face changes, and the component shows error 51",
+      "always": false,
+      "members": [
+        "IFeature.GetErrorCode2",
+        "IModelDoc2.EditDelete"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/127-a-toolbox-part-s-own-mate-reference-fails-once-its.md"
     }
   ]
 }

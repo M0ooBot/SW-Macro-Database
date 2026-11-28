@@ -34,3 +34,8 @@ whose mates were in error (51). Not tried, so neither statement is known to
 reach the other's case: a drag instead of a put; a full rebuild (`ForceRebuild3(False)`) after a show; a put on a component whose gear mate is on in every configuration; a component free to slide as well as turn. Stale handles do not explain the later
 result: a stale handle answers `Transform2` with None, not an old position. See
 [assemblies/13](../entries/assemblies/13-assembly-configurations-from-code.md#where-components-stand-in-each-configuration).
+Two later readings on 2024 SP5: a put made with the gear mate suppressed in
+the active configuration only, then unsuppressed, held in that configuration
+([assemblies/13](../entries/assemblies/13-assembly-configurations-from-code.md#teeth-in-phase-in-every-configuration));
+and with gear mates on in every configuration, a drive or a drag in one
+configuration moved components in the others (§125).
