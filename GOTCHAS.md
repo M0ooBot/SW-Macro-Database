@@ -523,6 +523,21 @@ plain assignment, with the rotation **by columns** (§10), and read it back.
 SolidWorks 2026 (revision 34.0.0). See
 [assemblies/04](entries/assemblies/04-mates-between-non-parallel-axes.md).
 
+`IMathUtility.CreatePoint` fails as well under late binding, with a different
+error. On SolidWorks 2024 SP5 (32.5.0),
+`utility.CreatePoint(VARIANT(pythoncom.VT_ARRAY | pythoncom.VT_R8, [x, y, z]))`
+from pywin32's dynamic dispatch raised `com_error` **-2147417851** (0x80010105,
+"The server threw an exception"). It was raised inside pywin32's `__getattr__`,
+which fetches the member as a property get before the arguments are applied.
+The `DISPATCH_METHOD` route above was **not tried** on `CreatePoint`. The
+run transformed the point by hand instead, from the component's
+`Transform2.ArrayData` with the rotation stored by columns
+([§10](#10-a-transforms-rotation-is-stored-by-columns)). With `a` the 16
+doubles, rotation `r = a[0:9]`, translation `t = a[9:12]` and scale
+`s = a[12]`:
+`x' = s·(x·r0 + y·r3 + z·r6) + t0`, `y' = s·(x·r1 + y·r4 + z·r7) + t1`,
+`z' = s·(x·r2 + y·r5 + z·r8) + t2`, all in metres.
+
 ## 40. Interference detection: three `Get` members are properties, `Done` is a method
 
 On `IInterferenceDetectionMgr` through late binding, `GetInterferenceCount` and
@@ -771,6 +786,7 @@ the probe's source, not in a kept result. See
 than a SolidWorks one: it returns nothing, so `call(app, "ExitApp")` only
 fetched it and SolidWorks stayed open (seen once, on 2026, in a run whose
 results were not kept); `app.ExitApp()` ended it, on 2026 (34.1.1) and 2024 SP5. See [`code/python/gear_train/`](code/python/gear_train/README.md).
+
 ## 56. Reloading a curve is charged for the whole tree below it
 
 `IFeature.ModifyDefinition` after `LoadPointsFromFile` cost **25 seconds per
@@ -1494,6 +1510,176 @@ On a virtual in-context part with several configurations, `Add2`, `Add3` and
 removed the equation for good. Close without saving to get it back. Never delete
 before an add has worked on that document. SolidWorks 2024 SP5 (32.5.0). See
 [equations/01](entries/equations/01-global-variables-from-code.md#on-a-virtual-in-context-part).
+
+## 117. A concentric mate with Lock rotation set stops the part turning, and a mate dump that skips it looks clean
+
+A concentric mate can carry **Lock rotation** (the check box in its
+PropertyManager). The part then cannot turn about that axis, and nothing in the
+tree says so: the feature is still `MateConcentric`, `IMate2.Type` 1, error code
+0. The walk in [assemblies/06](entries/assemblies/06-read-every-mate.md) does
+not try `LockRotation`, so its dump shows such a mate as answering only
+`MateAlignment`, and a reader concludes the part is free to spin.
+
+What it looked like on SolidWorks 2024 SP5 (32.5.0): a shaft with a D flat sat
+in a bore with a matching flat, the two flats about 120° apart around the axis.
+The shaft was held to the bore by a concentric with Lock rotation set (the shaft
+in one flexible sub-assembly, the bore in another, the concentric at the top
+level). A parallel mate (`AddMate5` type 3) between the two flats, with
+alignment 2 and again with 1, returned status 1 and moved nothing. After
+`ForceRebuild3(True)`, the new mate and the locked concentric read
+`GetErrorCode2` 51, and `GetWhatsWrongCount` read 6. The `EditRebuild3` run
+right after the first add had left every code at 0. Only the forced rebuild
+showed the errors. An angle mate (type 6) set to the flats' **current** angle
+returned status 5 (over-defined), with 51 on it and on the concentric. Deleting
+the added mate brought every code back to 0. Unticking Lock rotation was the fix.
+
+**The tell:** a mate that asks for the position the part is already in is
+refused as over-defined. The freedom it would take is already taken. Before
+suspecting the solver, read `LockRotation` on every `MateConcentric` that
+touches the part:
+
+```python
+d = call(f, "GetDefinition")             # f: a MateConcentric feature
+lock = getattr(d, "LockRotation", "?")
+```
+
+See [assemblies/06](entries/assemblies/06-read-every-mate.md#a-concentrics-lock-rotation)
+for the run.
+
+## 118. `ISurface.GetBSurfParams3` needs its `VP0` from `ISurface.Parameterization2`; with Nothing, SolidWorks ended inside the call
+
+`GetBSurfParams3(WantCubic, WantNonRational, VP0, Tolerance, out Sense)` types
+`VP0` as a plain `IDispatch` in the type library, so Nothing goes through. The
+SolidWorks API help, as quoted by its search index, says: "Before calling this
+method, call ISurface:Parameterization2 to populate VP0", and its C# example
+passes the result of `Parameterization2` with a `Tolerance` of 0.01 ("the allowed
+deviation, in metres; default 0.01").
+
+What happened without it, on SolidWorks 2026 (34.1.1), from Python over pywin32:
+`GetBSurfParams3(False, False, VARIANT(VT_DISPATCH, None), 1e-10, sense)` on a
+lofted B-spline face ran for 19.2 s and then failed with `0x800706BE`, "The
+remote procedure call failed": SolidWorks had ended. **One observation, with
+confounds**: `Tolerance` was also 1e-10 rather than 0.01; the part read was not
+the saved file opened fresh but a copy already open in SolidWorks with unsaved
+changes (opened read-only for viewing, its view changed); another SolidWorks
+session and parallel builds were running, and the machine was reported short of
+memory at the time; and an access violation in `slduiu.dll` was reported logged
+then. None of these was examined further. So Nothing is not proven to be the cause on its own. The
+documented requirement is the fact; the crash is why it is worth obeying.
+
+With `VP0 = surface.Parameterization2` (a zero-argument member, reached by
+attribute access) and `Tolerance` 0.01, the same call on the same face returned
+an `IBSurfParamData` in about 0.01 s in each of the three later runs; in the
+last, the surface it described was exact (the second stopped at
+`GetControlPoints(0, 0)`, the third's check failed on the point layout). Never pass Nothing; if `Parameterization2` returns nothing,
+stop rather than call `GetBSurfParams3`. Code and evidence:
+[entries/reading/17](entries/reading/17-read-exact-b-spline-geometry.md).
+
+## 119. `IBSurfParamData.GetControlPoints` is 1-based, answers an empty array out of range, and on 2026 `Row` runs to `ControlPointColumnCount`
+
+`IBSurfParamData.GetControlPoints(Row, Column)` (from
+`ISurface.GetBSurfParams3`) gives one control point per call. Two things about its
+indices fail silently, seen on SolidWorks 2026 (34.1.1) from Python over pywin32:
+
+- **It is 1-based, and out of range it returns an empty array, not an error.**
+  `GetControlPoints(0, 0)` came back empty.
+- **The bounds are swapped against the counts' names.** The SolidWorks API help, as
+  quoted by its search index, says "1 <= index of row <= ControlPointRowCount",
+  likewise for columns, and that "The U direction of surface is in the row
+  direction". What SolidWorks 2026 did: `ControlPointColumnCount` held the u pole
+  count (`len(UKnots) - UOrder`) and `ControlPointRowCount` the v pole count, and a
+  point came back only for `Row <= ControlPointColumnCount` and
+  `Column <= ControlPointRowCount`. Looping as the help words it gave 16 points from
+  a surface of 4 × 98 poles (counts: 98 rows, 4 columns) and 9,604 from one of
+  179 × 98 (98 rows, 179 columns); every other call returned an empty array.
+  `Row` did index u: a surface rebuilt with `Row` as u matched SolidWorks' own
+  `ISurface.Evaluate` to 2.4e-13 mm, with `Column` as u it was hundreds of
+  millimetres off.
+
+What to do: take the pole counts from the knots, `n_u = len(UKnots) - UOrder` and
+`n_v = len(VKnots) - VOrder`; check that they are the same pair as the two counts;
+loop `Row` 1..`n_u` and `Column` 1..`n_v`; and **fail on any call that does not
+return exactly `ControlPointDimension` numbers**. A reader that appends whatever
+comes back loses most of the surface without a word. Only 2026 was tried; whether
+2024 or 2025 swap the counts too is not known, and other bindings were not tried.
+Code and evidence: [entries/reading/17](entries/reading/17-read-exact-b-spline-geometry.md).
+
+## 120. Editing a part the open assembly uses locks the assembly, and AddDimension2 on a hidden part crashed SolidWorks
+
+Code that edits the sketch or features of a part through that part's own
+document, while an open assembly uses it, left the assembly showing "One of
+the components of this assembly is in rollback state. The assembly is
+inaccessible now." The user could then select nothing and had to restart.
+SolidWorks 2024 SP5 (32.5.0), twice:
+
+- **`InsertRefPlane` and `ChangeSketchPlane`** on a part opened with `OpenDoc6`.
+- **`EditSketch` then `AddDimension2`** on a part open hidden as a reference.
+  This one also **crashed SolidWorks in `slduiu.dll`** (0xc0000005). The call
+  came back as `com_error` -2147417851 (0x80010105, "The server threw an
+  exception").
+
+`ISketchManager.InsertSketch(True)` did not leave the sketch on the hidden
+part. `EditRebuild3` cleared `GetActiveSketch2`, but the lock still appeared
+later.
+
+What to do instead:
+- Do not edit sketches or features of a part an open assembly uses.
+- Change sizes through an existing driving dimension, or ask the user.
+- Treat 0x80010105 as a crash: stop writing, and have the user save and restart.
+
+See [assemblies/15](entries/assemblies/15-edit-a-part-the-open-assembly-uses.md).
+
+## 121. After an `Equation(i)` put, `EditRebuild3` can leave the geometry as it was
+
+On SolidWorks 2024 SP5 (32.5.0), three gear parts each had a backlash global
+changed with the indexed put `IEquationMgr.Equation(i) = text` (the
+`_put_indexed` route in
+[connect/02](entries/connect/02-attach-from-python.md#setting-an-indexed-property)),
+and `Equation(i)` read the new text back in every one. `IModelDoc2.EditRebuild3`
+then ran on each part, with no feature errors and one solid body afterwards, and
+the parts were saved. In one part a bore-diameter global changed in the same
+batch did reach the geometry: the bore measured Ø8.35 mm afterwards. **The
+backlash change did not**: the part's volume read the same to 0.001 mm³ before
+and after (8981.381 mm³ in one part), and nothing reported a problem.
+
+A later pass ran `ForceRebuild3(False)` on each part with nothing else changed.
+Two of the three parts changed volume, by 39.15 mm³ and 39.69 mm³. The third
+part's geometry does not depend on that global, and its volume did not change.
+Parts whose globals had been set by a routine that ends in `ForceRebuild3(False)`
+showed no change under the same check. This run did not check whether the
+difference is that the bore dimension is linked to its global directly while
+the backlash reaches the teeth only through other equations.
+
+After changing equations, rebuild the **part** with `ForceRebuild3(False)`, as
+[equations/01](entries/equations/01-global-variables-from-code.md) does. Do
+not do this on an assembly: see [§93](#93-forcerebuild3false-on-an-assembly-marks-every-component-modified).
+Reading the equation back proves only the text. To notice the problem, measure
+something the change should move, such as the volume from
+[reading/10](entries/reading/10-mass-properties-as-an-oracle.md), before
+and after.
+
+## 122. `EditSuppress2` suppresses a mate in the active configuration only
+
+On SolidWorks 2024 SP5 (32.5.0), a top assembly had two configurations. A
+concentric mate in it was selected with `IFeature.Select2(False, 0)` and
+suppressed with `IModelDoc2.EditSuppress2` (reached by attribute access, see
+[§55](#55-a-zero-argument-member-that-returns-nothing-or-an-array-comes-back-uncalled)). The call returned
+`True` and `IFeature.IsSuppressed` read `True`, and the active configuration
+rebuilt with no mate errors. **The other configuration still had the mate
+on**. When that configuration was checked later, the mate reported
+`GetErrorCode2` 51, because the face it used had since been suppressed in the
+part.
+
+`IFeature.SetSuppression2(0, 2, None)` (2 is `swAllConfiguration`) returned
+`True` and suppressed the mate in both configurations. After
+`ShowConfiguration2` and a rebuild, each configuration read `IsSuppressed`
+`True` and no mate errors.
+
+To change a mate's suppression in every configuration, use
+`SetSuppression2(action, 2, None)` rather than selecting it and calling
+`EditSuppress2`. For named configurations see
+[assemblies/13](entries/assemblies/13-assembly-configurations-from-code.md#a-mates-suppression-per-configuration).
+In either case, read the result back in each configuration.
 
 ## 123. `SetSystemValue3(v, 2, [name])` does not set that configuration
 

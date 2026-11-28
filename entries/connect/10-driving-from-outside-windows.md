@@ -1,12 +1,18 @@
 ---
+schema: 2
 id: connect-10-driving-from-outside-windows
 title: Driving Windows SolidWorks from WSL or another host
+answers: "My code runs on Linux or a Mac. How do I still drive SolidWorks?"
+keywords: [wsl, cross platform, cscript, wslpath, path translation, remote drive, python.exe, windows python from wsl, pywin32 from wsl, ext4, \\wsl.localhost, UNC path, carriage return, tr -d, Start-Process, WindowStyle Hidden, PassThru, cmd.exe start title, Windows cannot find, 127.0.0.1 from WSL, localhost unreachable, NAT mode, connection refused, file queue, persistent worker, hidden launch, dialog from WSL launch]
+api: [cscript, wslpath, powershell Start-Process]
+language: [shell, typescript, python]
 status: verified
 verified_on: WSL2 to SolidWorks 2026; launching hidden processes and a file-queue worker, WSL2 to SolidWorks 2024 SP5 (32.5.0)
-language: [shell, typescript, python]
-api: [cscript, wslpath, powershell Start-Process]
-keywords: [wsl, cross platform, cscript, wslpath, path translation, remote drive, python.exe, windows python from wsl, pywin32 from wsl, ext4, \\wsl.localhost, UNC path, carriage return, tr -d, Start-Process, WindowStyle Hidden, PassThru, cmd.exe start title, Windows cannot find, 127.0.0.1 from WSL, localhost unreachable, NAT mode, connection refused, file queue, persistent worker, hidden launch, dialog from WSL launch]
-answers: "My code runs on Linux or a Mac. How do I still drive SolidWorks?"
+majors: [32, 34]
+evidence: []
+recipe_status: null
+recipe_evidence: []
+superseded_by: null
 ---
 
 # Driving Windows SolidWorks from WSL or another host

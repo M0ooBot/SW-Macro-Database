@@ -1,12 +1,18 @@
 ---
+schema: 2
 id: files-04-export-a-body-to-step
 title: Write one body of a part to its own STEP file
+answers: "How do I write a part, or just one of its lofts, to a STEP file from code without the open document changing name?"
+keywords: [STEP, export STEP, SaveAs, swSaveAsOptions_Copy, save as copy, neutral format export, one body, suppress, SetSuppression2, swFeatureSuppressionAction_e, swInConfigurationOpts_e, measure loft, out parameter, suppression cascade, 74 features, suppression_state, restore_suppression, SewRefSurface, MANIFOLD_SOLID_BREP]
+api: [IModelDocExtension.SaveAs, IFeature.SetSuppression2, IFeature.IsSuppressed, IModelDoc2.ForceRebuild3]
+language: [python]
 status: partly-verified
 verified_on: SolidWorks 2026 for the STEP export and for the suppression and its cascade; that each file of an earlier batch held only its own loft was never checked file by file
-language: [python]
-api: [IModelDocExtension.SaveAs, IFeature.SetSuppression2, IFeature.IsSuppressed, IModelDoc2.ForceRebuild3]
-keywords: [STEP, export STEP, SaveAs, swSaveAsOptions_Copy, save as copy, neutral format export, one body, suppress, SetSuppression2, swFeatureSuppressionAction_e, swInConfigurationOpts_e, measure loft, out parameter, suppression cascade, 74 features, suppression_state, restore_suppression, SewRefSurface, MANIFOLD_SOLID_BREP]
-answers: "How do I write a part, or just one of its lofts, to a STEP file from code without the open document changing name?"
+majors: [34]
+evidence: []
+recipe_status: null
+recipe_evidence: []
+superseded_by: null
 ---
 
 # Write one body of a part to its own STEP file
@@ -218,6 +224,7 @@ where it had taken 296.3 s. The STEP file it wrote was 1.5 MB and held
 
 ## See also
 
+- [files/06 — Export a loaded solid part as binary STL](06-export-loaded-solid-part-to-stl.md)
 - [files/01 — Batch-convert STEP](01-batch-convert-step.md) — STEP in, and the same `SaveAs` with error codes
 - [reading/14 — The journal records API calls](../reading/14-the-journal-records-api-calls.md) — this export shows up there as `Part.Save3`
 - [documents/02 — Save as, and close](../documents/02-save-as-and-close.md) — a save-as without copy renames the document
@@ -227,3 +234,4 @@ where it had taken 296.3 s. The STEP file it wrote was 1.5 MB and held
 - [surfacing/04 — Cap a refused loft into a solid](../surfacing/04-cap-a-refused-loft-into-a-solid.md) — the knit that carries a capped loft's body
 - [curves/08 — Rebuild once, at the end](../curves/08-rebuild-once-at-the-end.md) — restore in a `finally`
 - [GOTCHAS §62](../../GOTCHAS.md)
+- [reading/17 — Read exact B-spline geometry](../reading/17-read-exact-b-spline-geometry.md) — the same surfaces read over COM, identical to this STEP's

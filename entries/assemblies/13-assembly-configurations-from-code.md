@@ -1,12 +1,18 @@
 ---
+schema: 2
 id: assemblies-13-assembly-configurations-from-code
 title: Add, show and delete assembly configurations from code, with mates and distances set per configuration
+answers: "How do I add, show and delete assembly configurations from code, and give a mate's suppression or a distance mate's value per configuration, without stale component handles misleading me?"
+keywords: [assembly configuration, AddConfiguration2, ShowConfiguration2, DeleteConfiguration2, configuration from code, stale component handle, Transform2 None, IsFixed False, GetComponentByName after configuration change, SetSuppression2 configuration, swSpecifyConfiguration 3, SetSuppression2 0x80010105, SetSuppression2 returns False, IsSuppressed2, mate made in another configuration, SetSystemValue3, GetSystemValue3, swSetValue_InSpecificConfigurations, distance per configuration, SystemValue does not follow configuration, GetSystemValue3 reads 0, Add2 returns -1, positions per configuration, component position per configuration, put per configuration, ShowConfiguration2 marks modified, swSetValue_InThisConfiguration 1, swSetValue_InAllConfigurations 2, SetSystemValue3 wrong configuration, per configuration value read back wrong, AddConfiguration3, tooth phase per configuration, align teeth in every configuration, gear mate suppressed in this configuration, swUnSuppressDependent 2, SetSuppression2 this configuration]
+api: [IConfigurationManager.AddConfiguration2, IModelDoc2.AddConfiguration3, IConfigurationManager.ActiveConfiguration, IModelDoc2.ShowConfiguration2, IModelDoc2.DeleteConfiguration2, IModelDoc2.GetConfigurationNames, IFeature.SetSuppression2, IFeature.IsSuppressed2, IDimension.SetSystemValue3, IDimension.GetSystemValue3, IDimension.SystemValue, IAssemblyDoc.GetComponentByName, IComponent2.Transform2, IComponent2.IsFixed, IEquationMgr.Add2, IModelDoc2.GetSaveFlag]
+language: [python]
 status: verified
 verified_on: SolidWorks 2026 (34.1.1) and SolidWorks 2024 SP5 (32.5.0)
-language: [python]
-api: [IConfigurationManager.AddConfiguration2, IModelDoc2.AddConfiguration3, IConfigurationManager.ActiveConfiguration, IModelDoc2.ShowConfiguration2, IModelDoc2.DeleteConfiguration2, IModelDoc2.GetConfigurationNames, IFeature.SetSuppression2, IFeature.IsSuppressed2, IDimension.SetSystemValue3, IDimension.GetSystemValue3, IDimension.SystemValue, IAssemblyDoc.GetComponentByName, IComponent2.Transform2, IComponent2.IsFixed, IEquationMgr.Add2, IModelDoc2.GetSaveFlag]
-keywords: [assembly configuration, AddConfiguration2, ShowConfiguration2, DeleteConfiguration2, configuration from code, stale component handle, Transform2 None, IsFixed False, GetComponentByName after configuration change, SetSuppression2 configuration, swSpecifyConfiguration 3, SetSuppression2 0x80010105, SetSuppression2 returns False, IsSuppressed2, mate made in another configuration, SetSystemValue3, GetSystemValue3, swSetValue_InSpecificConfigurations, distance per configuration, SystemValue does not follow configuration, GetSystemValue3 reads 0, Add2 returns -1, positions per configuration, component position per configuration, put per configuration, ShowConfiguration2 marks modified, swSetValue_InThisConfiguration 1, swSetValue_InAllConfigurations 2, SetSystemValue3 wrong configuration, per configuration value read back wrong, AddConfiguration3, tooth phase per configuration, align teeth in every configuration, gear mate suppressed in this configuration, swUnSuppressDependent 2, SetSuppression2 this configuration]
-answers: "How do I add, show and delete assembly configurations from code, and give a mate's suppression or a distance mate's value per configuration, without stale component handles misleading me?"
+majors: [32, 34]
+evidence: []
+recipe_status: null
+recipe_evidence: []
+superseded_by: null
 ---
 
 # Add, show and delete assembly configurations from code, with mates and distances set per configuration
@@ -116,6 +122,12 @@ without showing any configuration.
   order ([assemblies/06](06-read-every-mate.md)); `IsSuppressed2(1, …)` gave the
   active configuration's flags; no mate had a nonzero error code;
   and a suppressed gear mate's `Reverse` and `EntityParams` read normally.
+- **Every configuration at once:** `SetSuppression2(0, 2, None)` (`2` is
+  `swAllConfiguration`) suppressed a mate in both configurations of a
+  two-configuration assembly, read back in each after `ShowConfiguration2`, on
+  SolidWorks 2024 SP5. Selecting the mate and calling `IModelDoc2.EditSuppress2`
+  had suppressed it **in the active configuration only**
+  ([GOTCHAS §122](../../GOTCHAS.md)).
 
 ## A distance mate's value per configuration
 
@@ -418,4 +430,4 @@ Component and configuration names are placeholders here.
 - [equations/02 — Link a dimension to a global](../equations/02-link-a-dimension-to-a-global.md)
 - [assemblies/17 — Turn a mechanism with a temporary drive](17-turn-a-mechanism-with-a-temporary-drive.md) — positions that a drive changed in every configuration
 - [assemblies/03 — Interference detection](03-interference-detection.md#which-components-an-interference-is-between) — the per-configuration phase check
-- [GOTCHAS §23, §83, §108, §109, §110, §123, §125](../../GOTCHAS.md)
+- [GOTCHAS §23, §83, §108, §109, §110, §122, §123, §125](../../GOTCHAS.md)

@@ -1,12 +1,18 @@
 ---
+schema: 2
 id: assemblies-17-turn-a-mechanism-with-a-temporary-drive
 title: Turn a mechanism in an existing assembly with a temporary drive mate, and put every configuration back
+answers: "How do I turn one part of an existing assembly from code and see which other parts follow (does this clutch couple these shafts?), without a drive mate of my own already in it, and put everything back afterwards in every configuration?"
+keywords: [drive a mechanism, motion test, temporary angle mate, drive mate, what turns with what, clutch engaged, coupling check, turn a gear train from code, angle mate at current angle, SetSystemValue3 this configuration, restore positions, transform snapshot, positions changed in other configurations, configuration positions spread, re-put per configuration, drag does not carry through gear mate, IDragOperator alternative]
+api: [IAssemblyDoc.AddMate5, IFeature.GetFirstDisplayDimension, IDisplayDimension.GetDimension2, IDimension.GetSystemValue3, IDimension.SetSystemValue3, IModelDoc2.EditRebuild3, IComponent2.Transform2, IModelDoc2.ShowConfiguration2, IModelDoc2.GetConfigurationNames, IModelDoc2.EditDelete, IMathUtility.CreateTransform]
+language: [python]
 status: verified
 verified_on: SolidWorks 2024 SP5 (32.5.0)
-language: [python]
-api: [IAssemblyDoc.AddMate5, IFeature.GetFirstDisplayDimension, IDisplayDimension.GetDimension2, IDimension.GetSystemValue3, IDimension.SetSystemValue3, IModelDoc2.EditRebuild3, IComponent2.Transform2, IModelDoc2.ShowConfiguration2, IModelDoc2.GetConfigurationNames, IModelDoc2.EditDelete, IMathUtility.CreateTransform]
-keywords: [drive a mechanism, motion test, temporary angle mate, drive mate, what turns with what, clutch engaged, coupling check, turn a gear train from code, angle mate at current angle, SetSystemValue3 this configuration, restore positions, transform snapshot, positions changed in other configurations, configuration positions spread, re-put per configuration, drag does not carry through gear mate, IDragOperator alternative]
-answers: "How do I turn one part of an existing assembly from code and see which other parts follow (does this clutch couple these shafts?), without a drive mate of my own already in it, and put everything back afterwards in every configuration?"
+majors: [32]
+evidence: []
+recipe_status: null
+recipe_evidence: []
+superseded_by: null
 ---
 
 # Turn a mechanism with a temporary drive mate, and put every configuration back

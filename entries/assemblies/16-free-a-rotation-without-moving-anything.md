@@ -1,12 +1,18 @@
 ---
+schema: 2
 id: assemblies-16-free-a-rotation-without-moving-anything
 title: Replace the mates that hold a component so it can turn, without moving anything
+answers: "A component is held by a mate that fixes all six degrees of freedom (a coordinate-system mate), and it needs to turn about one axis. How do I swap that mate for ones that leave the rotation free, and key another part to it, without anything moving?"
+keywords: [coordinate system mate, swMateCOORDINATE, mate type 20, free a rotation, release one degree of freedom, unlock rotation, carrier will not turn, component locked, replace mate, origin to origin coincident, Point1@Origin, EXTSKETCHPOINT, plane coincident, angle mate at current angle, key two parts, keyed, nothing moved, transform snapshot, differential carrier, delete mate]
+api: [IModelDocExtension.SelectByID2, IAssemblyDoc.AddMate5, IFeature.GetSpecificFeature2, IMate2.Type, IMate2.Alignment, IFeature.Select2, IModelDoc2.EditDelete, IModelDoc2.EditRebuild3, IComponent2.Transform2, IFeature.GetErrorCode2, IDimension.GetSystemValue3]
+language: [python]
 status: verified
 verified_on: SolidWorks 2024 SP5 (32.5.0)
-language: [python]
-api: [IModelDocExtension.SelectByID2, IAssemblyDoc.AddMate5, IFeature.GetSpecificFeature2, IMate2.Type, IMate2.Alignment, IFeature.Select2, IModelDoc2.EditDelete, IModelDoc2.EditRebuild3, IComponent2.Transform2, IFeature.GetErrorCode2, IDimension.GetSystemValue3]
-keywords: [coordinate system mate, swMateCOORDINATE, mate type 20, free a rotation, release one degree of freedom, unlock rotation, carrier will not turn, component locked, replace mate, origin to origin coincident, Point1@Origin, EXTSKETCHPOINT, plane coincident, angle mate at current angle, key two parts, keyed, nothing moved, transform snapshot, differential carrier, delete mate]
-answers: "A component is held by a mate that fixes all six degrees of freedom (a coordinate-system mate), and it needs to turn about one axis. How do I swap that mate for ones that leave the rotation free, and key another part to it, without anything moving?"
+majors: [32]
+evidence: []
+recipe_status: null
+recipe_evidence: []
+superseded_by: null
 ---
 
 # Replace the mates that hold a component so it can turn, without moving anything

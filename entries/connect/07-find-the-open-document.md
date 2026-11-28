@@ -1,12 +1,18 @@
 ---
+schema: 2
 id: connect-07-find-open-document
 title: Find the open document you want to work on
+answers: "How do I get the ModelDoc2 for the part I care about, rather than whatever is on top?"
+keywords: [active document, open documents, walk documents, GetTitle, part not open]
+api: [ISldWorks.ActiveDoc, ISldWorks.GetFirstDocument, IModelDoc2.GetNext, IModelDoc2.GetTitle]
+language: [vbscript, python]
 status: verified
 verified_on: SolidWorks 2026
-language: [vbscript, python]
-api: [ISldWorks.ActiveDoc, ISldWorks.GetFirstDocument, IModelDoc2.GetNext, IModelDoc2.GetTitle]
-keywords: [active document, open documents, walk documents, GetTitle, part not open]
-answers: "How do I get the ModelDoc2 for the part I care about, rather than whatever is on top?"
+majors: [34]
+evidence: []
+recipe_status: verified
+recipe_evidence: [2026-11-20-connect-07-find-open-document-cs-34]
+superseded_by: null
 ---
 
 # Find the open document you want to work on
@@ -129,8 +135,16 @@ title returned a document object (not a tuple, despite the out parameter), and
 `ActiveDoc` then returned the first part. Only `False` and `0` were passed for
 the middle two arguments, and the out value was not read.
 
+## SW-Agent recipe
+
+Supply open documents as job targets and pass `titleSubstring`.
+`Kit.Docs.FindOpenDocument` matches titles case-insensitively within those
+targets, checking the active document first. The result gives `found` and
+the matching `title`. The worker releases the borrowed handle.
+
 ## See also
 
+- [files/06 — Export a loaded solid part as binary STL](../files/06-export-loaded-solid-part-to-stl.md)
 - [connect/08 — Find a feature by name](08-find-a-feature-by-name.md)
 - [documents/02 — Save as, and close](../documents/02-save-as-and-close.md) — `CloseDoc` by title
 - [documents/01 — New part from a template](../documents/01-new-part-from-template.md) — a new document is the active one

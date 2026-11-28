@@ -1,12 +1,18 @@
 ---
+schema: 2
 id: curves-05-read-curve-points-back
 title: Read a curve's points back out
+answers: "How do I check what a curve feature actually contains?"
+keywords: [PointArray, read curve, curve points, metres, round trip, verify]
+api: [IFeature.GetDefinition, PointArray]
+language: [python]
 status: verified
 verified_on: SolidWorks 2026
-language: [python]
-api: [IFeature.GetDefinition, PointArray]
-keywords: [PointArray, read curve, curve points, metres, round trip, verify]
-answers: "How do I check what a curve feature actually contains?"
+majors: [34]
+evidence: []
+recipe_status: null
+recipe_evidence: []
+superseded_by: null
 ---
 
 # Read a curve's points back out
@@ -74,3 +80,4 @@ which is well below anything that matters and well above the noise.
 
 - [curves/01 — The .sldcrv format](01-sldcrv-file-format.md)
 - [curves/10 — Persistent references](10-persistent-references.md)
+- [reading/17 — Read exact B-spline geometry](../reading/17-read-exact-b-spline-geometry.md) — an edge's B-spline curve, knots and poles, rather than a curve feature's points

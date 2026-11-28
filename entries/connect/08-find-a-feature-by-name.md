@@ -1,12 +1,18 @@
 ---
+schema: 2
 id: connect-08-find-feature-by-name
 title: Find a feature by name in the tree
+answers: "How do I get an IFeature by its name so I can modify or reference it?"
+keywords: [feature tree, walk features, FirstFeature, GetNextFeature, find feature, GetFirstSubFeature, GetNextSubFeature, sub-feature, absorbed sketch, repeated names, FeatureByName, fast lookup, feature in a folder]
+api: [IPartDoc.FeatureByName, IModelDoc2.FirstFeature, IFeature.GetNextFeature, IFeature.Name, IFeature.GetFirstSubFeature, IFeature.GetNextSubFeature]
+language: [vbscript, python]
 status: verified
 verified_on: SolidWorks 2026
-language: [vbscript, python]
-api: [IPartDoc.FeatureByName, IModelDoc2.FirstFeature, IFeature.GetNextFeature, IFeature.Name, IFeature.GetFirstSubFeature, IFeature.GetNextSubFeature]
-keywords: [feature tree, walk features, FirstFeature, GetNextFeature, find feature, GetFirstSubFeature, GetNextSubFeature, sub-feature, absorbed sketch, repeated names, FeatureByName, fast lookup, feature in a folder]
-answers: "How do I get an IFeature by its name so I can modify or reference it?"
+majors: [34]
+evidence: []
+recipe_status: verified
+recipe_evidence: [2026-11-20-connect-08-find-feature-by-name-cs-34]
+superseded_by: null
 ---
 
 # Find a feature by name in the tree
@@ -201,6 +207,13 @@ side of the call. See [curves/02](../curves/02-insert-curve-from-file.md).
 **Names are not stable.** A user can rename anything. If you need a handle that
 survives renaming, use a persistent reference:
 [curves/10](../curves/10-persistent-references.md).
+
+## SW-Agent recipe
+
+Supply the open document as a job target and pass `titleSubstring` and
+`featureName`. `Kit.Features.FindByName` searches for the exact feature name,
+including sub-features. The result gives `found`, `name`, and `type`. The
+worker releases the borrowed document and feature handles.
 
 ## See also
 

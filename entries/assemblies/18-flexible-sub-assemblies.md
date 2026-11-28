@@ -1,12 +1,18 @@
 ---
+schema: 2
 id: assemblies-18-flexible-sub-assemblies
 title: Read and set whether a sub-assembly solves as flexible, and check the mates inside it from the top
+answers: "How do I make a sub-assembly flexible (or rigid) from code, check the mates inside it as the top assembly solves them, and clear a warning that sticks to it?"
+keywords: [flexible sub-assembly, rigid sub-assembly, Solving, swComponentSolvingOption_e, swComponentFlexibleSolving, swComponentRigidSolving, make flexible from code, nested component, sub-assembly mates from the top assembly, What's Wrong sub-assembly, error 51 warning stuck, Reference, GetRootComponent3, GetChildren, nested Name2 path, mate between sub-assemblies, ReferencedConfiguration changed]
+api: [IComponent2.Solving, IComponent2.FirstFeature, IComponent2.GetChildren, IConfiguration.GetRootComponent3, IModelDocExtension.GetWhatsWrong, IModelDocExtension.GetWhatsWrongCount, IFeature.GetErrorCode2, IMateEntity2.ReferenceComponent, IComponent2.ReferencedConfiguration, IComponent2.Transform2]
+language: [python]
 status: partly-verified
 verified_on: SolidWorks 2024 SP5 (32.5.0), for reading and putting Solving, reading nested mates, and clearing a stuck warning; motion through a flexible sub-assembly was not demonstrated
-language: [python]
-api: [IComponent2.Solving, IComponent2.FirstFeature, IComponent2.GetChildren, IConfiguration.GetRootComponent3, IModelDocExtension.GetWhatsWrong, IModelDocExtension.GetWhatsWrongCount, IFeature.GetErrorCode2, IMateEntity2.ReferenceComponent, IComponent2.ReferencedConfiguration, IComponent2.Transform2]
-keywords: [flexible sub-assembly, rigid sub-assembly, Solving, swComponentSolvingOption_e, swComponentFlexibleSolving, swComponentRigidSolving, make flexible from code, nested component, sub-assembly mates from the top assembly, What's Wrong sub-assembly, error 51 warning stuck, Reference, GetRootComponent3, GetChildren, nested Name2 path, mate between sub-assemblies, ReferencedConfiguration changed]
-answers: "How do I make a sub-assembly flexible (or rigid) from code, check the mates inside it as the top assembly solves them, and clear a warning that sticks to it?"
+majors: [32]
+evidence: []
+recipe_status: null
+recipe_evidence: []
+superseded_by: null
 ---
 
 # Flexible sub-assemblies from code
