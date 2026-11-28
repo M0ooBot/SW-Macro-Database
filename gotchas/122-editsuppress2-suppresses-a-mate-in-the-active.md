@@ -1,5 +1,5 @@
 ---
-id: G118
+id: G122
 title: `EditSuppress2` suppresses a mate in the active configuration only
 always: false
 members: [IModelDoc2.EditSuppress2]

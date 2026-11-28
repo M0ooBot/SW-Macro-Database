@@ -218,7 +218,7 @@ until an `Add` has been seen to work on that document.
 the part, read back correctly but left the teeth as they were: the volume was
 unchanged to 0.001 mm³. A later `ForceRebuild3(False)` then changed it by
 about 39 mm³. A bore-diameter global set in the same batch did follow
-`EditRebuild3`. See [GOTCHAS §117](../../GOTCHAS.md).
+`EditRebuild3`. See [GOTCHAS §121](../../GOTCHAS.md).
 
 ## What it does not do
 
@@ -294,5 +294,5 @@ their volumes by 39.15 and 39.69 mm³. Evidence record `2026-11-24-equations-01-
 - [sketches/07 — Equation driven curve](../sketches/07-equation-driven-curve.md) — globals inside curve expressions, where trig is radians
 - [documents/01 — New part from a template](../documents/01-new-part-from-template.md) — document units
 - [curves/08 — Rebuild once, at the end](../curves/08-rebuild-once-at-the-end.md) — changing many globals in one batch
-- [GOTCHAS §26, §27, §28, §46, §117](../../GOTCHAS.md)
+- [GOTCHAS §26, §27, §28, §46, §121](../../GOTCHAS.md)
 - [reading/08 — Dimensions and equations](../reading/08-dimensions-and-equations.md) — reading the equations out of an existing part

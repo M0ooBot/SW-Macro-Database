@@ -1,5 +1,5 @@
 ---
-id: G117
+id: G121
 title: After an `Equation(i)` put, `EditRebuild3` can leave the geometry as it was
 always: false
 members: [IEquationMgr.Equation, IModelDoc2.EditRebuild3]
