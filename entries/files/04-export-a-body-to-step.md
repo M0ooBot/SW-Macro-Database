@@ -224,6 +224,7 @@ where it had taken 296.3 s. The STEP file it wrote was 1.5 MB and held
 
 ## See also
 
+- [files/06 — Export a loaded solid part as binary STL](06-export-loaded-solid-part-to-stl.md)
 - [files/01 — Batch-convert STEP](01-batch-convert-step.md) — STEP in, and the same `SaveAs` with error codes
 - [reading/14 — The journal records API calls](../reading/14-the-journal-records-api-calls.md) — this export shows up there as `Part.Save3`
 - [documents/02 — Save as, and close](../documents/02-save-as-and-close.md) — a save-as without copy renames the document
@@ -233,3 +234,4 @@ where it had taken 296.3 s. The STEP file it wrote was 1.5 MB and held
 - [surfacing/04 — Cap a refused loft into a solid](../surfacing/04-cap-a-refused-loft-into-a-solid.md) — the knit that carries a capped loft's body
 - [curves/08 — Rebuild once, at the end](../curves/08-rebuild-once-at-the-end.md) — restore in a `finally`
 - [GOTCHAS §62](../../GOTCHAS.md)
+- [reading/17 — Read exact B-spline geometry](../reading/17-read-exact-b-spline-geometry.md) — the same surfaces read over COM, identical to this STEP's

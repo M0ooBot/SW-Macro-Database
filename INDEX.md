@@ -127,6 +127,7 @@ this file in a release), or read [manifest.json](manifest.json) for the whole se
 | Put mates in a folder from code, and still find them | [assemblies/06 — Read every mate](entries/assemblies/06-read-every-mate.md#folders-are-markers-not-parents) |
 | Add, show and delete assembly configurations from code; a mate's suppression or a distance per configuration; stale component handles | [assemblies/13 — Assembly configurations from code](entries/assemblies/13-assembly-configurations-from-code.md) |
 | Tell which way a gear mate between non-parallel axes (bevel, crossed) turns | [assemblies/04 — Mates between non-parallel axes](entries/assemblies/04-mates-between-non-parallel-axes.md#a-gear-mate-between-axes-that-are-not-parallel) |
+| Change a part the user's open assembly uses without locking the assembly ("component … in rollback state", or a crash after `AddDimension2` on a hidden part) | [assemblies/15 — Editing a part the open assembly uses](entries/assemblies/15-edit-a-part-the-open-assembly-uses.md) |
 | Gear-mate a planetary: planets on a carrier, sun and ring | [assemblies/10 — Mate a gear train that turns](entries/assemblies/10-mate-a-gear-train-that-turns.md#a-gear-mate-whose-axis-rides-a-carrier-planetary) |
 | Couple two components on one axis with a 1 : 1 gear mate that still lets one slide | [assemblies/10 — Mate a gear train that turns](entries/assemblies/10-mate-a-gear-train-that-turns.md#a-1--1-gear-mate-between-two-components-on-one-axis) |
 | Make an in-context part (a spring between moving parts) draw at its own size in each configuration | [assemblies/14 — An in-context part in several configurations](entries/assemblies/14-in-context-part-across-configurations.md) |
@@ -154,6 +155,7 @@ this file in a release), or read [manifest.json](manifest.json) for the whole se
 | Build a full reference tree | [reading/02 — Walk a reference tree](entries/reading/02-walk-a-reference-tree.md) |
 | Rename or move a file and fix references | [reading/03 — Repair references after a move](entries/reading/03-repair-references-after-a-move.md) |
 | Rename an assembly's part files without breaking it | [files/05 — Rename a component's file](entries/files/05-rename-a-component-file.md) |
+| Export an already loaded part as binary STL | [files/06 — Export a loaded solid part as binary STL](entries/files/06-export-loaded-solid-part-to-stl.md) |
 | Find out what the user just clicked | [reading/04 — Read the selection](entries/reading/04-read-the-selection.md) |
 | Convert sketch coordinates to model coordinates | [reading/05 — Sketch to model transform](entries/reading/05-sketch-to-model-transform.md) |
 | Watch the active sketch while the user works | [reading/06 — Live sketch monitor](entries/reading/06-live-sketch-monitor.md) |
@@ -168,6 +170,7 @@ this file in a release), or read [manifest.json](manifest.json) for the whole se
 | Find out afterwards what a program did to a part, when it kept no log | [reading/14 — The journal records API calls](entries/reading/14-the-journal-records-api-calls.md) |
 | Get the real sizes of a derived or imported part that has no dimensions | [reading/15 — Measure a part that has no dimensions](entries/reading/15-measure-a-part-that-has-no-dimensions.md) |
 | Measure the distance between two selected entities, as the Measure tool does | [reading/16 — Measure between two selections](entries/reading/16-measure-between-two-selections.md) |
+| Read a face's exact B-spline surface or an edge's B-spline curve (knots, control points) back from SolidWorks | [reading/17 — Read exact B-spline geometry](entries/reading/17-read-exact-b-spline-geometry.md) |
 | Read a pick without crashing SolidWorks | [reading/04 — Read the selection](entries/reading/04-read-the-selection.md) |
 
 ## Change how a part looks

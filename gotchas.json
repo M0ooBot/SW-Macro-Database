@@ -1573,6 +1573,66 @@
     {
       "number": 117,
       "id": "G117",
+      "title": "A concentric mate with Lock rotation set stops the part turning, and a mate dump that skips it looks clean",
+      "always": false,
+      "members": [
+        "IConcentricMateFeatureData.LockRotation",
+        "IAssemblyDoc.AddMate5"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/117-a-concentric-mate-with-lock-rotation-set.md"
+    },
+    {
+      "number": 118,
+      "id": "G118",
+      "title": "`ISurface.GetBSurfParams3` needs its `VP0` from `ISurface.Parameterization2`; with Nothing, SolidWorks ended inside the call",
+      "always": false,
+      "members": [
+        "ISurface.GetBSurfParams3",
+        "ISurface.Parameterization2"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/118-getbsurfparams3-needs-vp0-from-parameterization2.md"
+    },
+    {
+      "number": 119,
+      "id": "G119",
+      "title": "`IBSurfParamData.GetControlPoints` is 1-based, answers an empty array out of range, and on 2026 `Row` runs to `ControlPointColumnCount`",
+      "always": false,
+      "members": [
+        "IBSurfParamData.GetControlPoints",
+        "IBSurfParamData.ControlPointRowCount",
+        "IBSurfParamData.ControlPointColumnCount"
+      ],
+      "languages": [
+        "pywin32"
+      ],
+      "path": "gotchas/119-ibsurfparamdata-getcontrolpoints-is-1-based-and-its-bounds-are-swapped.md"
+    },
+    {
+      "number": 120,
+      "id": "G120",
+      "title": "Editing a part the open assembly uses locks the assembly, and AddDimension2 on a hidden part crashed SolidWorks",
+      "always": false,
+      "members": [
+        "IModelDoc2.EditSketch",
+        "IModelDoc2.AddDimension2",
+        "IModelDocExtension.ChangeSketchPlane",
+        "IFeatureManager.InsertRefPlane",
+        "ISketchManager.InsertSketch"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/120-editing-a-part-the-open-assembly-uses.md"
+    },
+    {
+      "number": 121,
+      "id": "G121",
       "title": "After an `Equation(i)` put, `EditRebuild3` can leave the geometry as it was",
       "always": false,
       "members": [
@@ -1582,11 +1642,11 @@
       "languages": [
         "all"
       ],
-      "path": "gotchas/117-after-an-equation-put-editrebuild3-can-leave-the.md"
+      "path": "gotchas/121-after-an-equation-put-editrebuild3-can-leave-the.md"
     },
     {
-      "number": 118,
-      "id": "G118",
+      "number": 122,
+      "id": "G122",
       "title": "`EditSuppress2` suppresses a mate in the active configuration only",
       "always": false,
       "members": [
@@ -1595,7 +1655,7 @@
       "languages": [
         "all"
       ],
-      "path": "gotchas/118-editsuppress2-suppresses-a-mate-in-the-active.md"
+      "path": "gotchas/122-editsuppress2-suppresses-a-mate-in-the-active.md"
     }
   ]
 }

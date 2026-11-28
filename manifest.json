@@ -1,11 +1,11 @@
 {
   "schema": 2,
   "description": "SolidWorks automation entries. Each answers one question. Check 'status' before trusting an entry: verified means it ran against the named version ('verified_on' says what was run; 'majors' are the SolidWorks revision majors it ran on, 32 = 2024, 34 = 2026); unverified means it is well-formed against the documented API but was never executed. 'recipe' is the entry's C# recipe, the code SW-Agent runs, with a status of its own.",
-  "count": 98,
+  "count": 101,
   "by_status": {
-    "partly-verified": 11,
+    "partly-verified": 12,
     "unverified": 4,
-    "verified": 83
+    "verified": 85
   },
   "entries": [
     {
@@ -395,7 +395,12 @@
         "limit mate range",
         "MaximumVariation",
         "suppressed mates",
-        "mechanism from mates"
+        "mechanism from mates",
+        "LockRotation",
+        "lock rotation",
+        "concentric lock rotation",
+        "part will not rotate",
+        "over-defined mate at current position"
       ],
       "api": [
         "IFeatureManager.InsertFeatureTreeFolder2",
@@ -420,7 +425,8 @@
         "IGearMateFeatureData.GearRatioDenominator",
         "IGearMateFeatureData.Reverse",
         "IDistanceMateFeatureData.Distance",
-        "IDistanceMateFeatureData.MateAlignment"
+        "IDistanceMateFeatureData.MateAlignment",
+        "IConcentricMateFeatureData.LockRotation"
       ],
       "language": [
         "python"
@@ -430,7 +436,9 @@
       "majors": [
         32
       ],
-      "evidence": [],
+      "evidence": [
+        "2026-11-26-assemblies-06-read-every-mate-python-32"
+      ],
       "recipe": null,
       "superseded_by": null
     },
@@ -904,6 +912,60 @@
         32
       ],
       "evidence": [],
+      "recipe": null,
+      "superseded_by": null
+    },
+    {
+      "id": "assemblies-15-edit-a-part-the-open-assembly-uses",
+      "title": "Editing a part that an open assembly uses — the rollback lock, and the crash on a hidden part",
+      "path": "entries/assemblies/15-edit-a-part-the-open-assembly-uses.md",
+      "category": "assemblies",
+      "answers": "What happens when my code edits the sketch or features of a part that the user's open assembly uses, and what must it not do?",
+      "keywords": [
+        "rollback state",
+        "assembly is inaccessible",
+        "one of the components of this assembly is in rollback state",
+        "cannot select components",
+        "EditSketch hidden document",
+        "AddDimension2 invisible document",
+        "slduiu.dll",
+        "access violation",
+        "0xc0000005",
+        "-2147417851",
+        "0x80010105",
+        "RPC_E_SERVERFAULT",
+        "the server threw an exception",
+        "InsertSketch does not exit",
+        "ChangeSketchPlane",
+        "InsertRefPlane",
+        "OpenDoc6 component part",
+        "part open as a reference",
+        "edit part in open assembly",
+        "live session",
+        "restart SolidWorks"
+      ],
+      "api": [
+        "IModelDoc2.EditSketch",
+        "IModelDoc2.AddDimension2",
+        "IModelDoc2.GetActiveSketch2",
+        "ISketchManager.InsertSketch",
+        "IModelDoc2.EditRebuild3",
+        "IModelDocExtension.ChangeSketchPlane",
+        "IFeatureManager.InsertRefPlane",
+        "ISldWorks.OpenDoc6"
+      ],
+      "language": [
+        "python"
+      ],
+      "status": "partly-verified",
+      "verified_on": "SolidWorks 2024 SP5 (32.5.0), two incidents in a user's live session (2026-11-25 and 2026-11-26)",
+      "majors": [
+        32
+      ],
+      "evidence": [
+        "2026-11-25-assemblies-15-edit-a-part-the-open-assembly-uses-python-32-a",
+        "2026-11-26-assemblies-15-edit-a-part-the-open-assembly-uses-python-32-b"
+      ],
       "recipe": null,
       "superseded_by": null
     },
@@ -3175,7 +3237,9 @@
       "majors": [
         34
       ],
-      "evidence": [],
+      "evidence": [
+        "2026-11-27-features-12-guided-loft-python-34"
+      ],
       "recipe": null,
       "superseded_by": null
     },
@@ -3383,6 +3447,60 @@
       ],
       "evidence": [],
       "recipe": null,
+      "superseded_by": null
+    },
+    {
+      "id": "files-06-export-loaded-solid-part-to-stl",
+      "title": "Export a loaded solid part as binary STL",
+      "path": "entries/files/06-export-loaded-solid-part-to-stl.md",
+      "category": "files",
+      "answers": "How do I export a part already loaded by a SolidWorks assembly as a binary STL without activating it?",
+      "keywords": [
+        "STL",
+        "binary STL",
+        "mesh",
+        "tessellation",
+        "loaded assembly reference",
+        "invisible part",
+        "GetTessellation",
+        "GetFacetFins",
+        "GetFinVertices",
+        "millimetres",
+        "3D printing"
+      ],
+      "api": [
+        "ISldWorks.GetOpenDocumentByName",
+        "IModelDoc2.ConfigurationManager",
+        "IConfigurationManager.ActiveConfiguration",
+        "IPartDoc.GetBodies2",
+        "IBody2.GetTessellation",
+        "ITessellation.Tessellate",
+        "ITessellation.GetFacetCount",
+        "ITessellation.GetFacetFins",
+        "ITessellation.GetFinVertices",
+        "ITessellation.GetVertexCount",
+        "ITessellation.GetVertexPoint",
+        "ITessellation.GetVertexNormal"
+      ],
+      "language": [],
+      "status": "verified",
+      "verified_on": "SolidWorks 2024 SP5 (32.5.0), C# in the SW-Agent worker",
+      "majors": [
+        32
+      ],
+      "evidence": [],
+      "recipe": {
+        "path": "entries/files/06-export-loaded-solid-part-to-stl.csx",
+        "status": "verified",
+        "majors": [
+          32
+        ],
+        "evidence": [
+          "2026-11-22-files-06-export-loaded-solid-part-to-stl-csharp-32",
+          "2026-11-22-files-06-export-loaded-solid-part-to-stl-csharp-32-smoke",
+          "2026-11-22-files-06-export-loaded-solid-part-to-stl-csharp-32-preflight"
+        ]
+      },
       "superseded_by": null
     },
     {
@@ -4017,6 +4135,86 @@
       "superseded_by": null
     },
     {
+      "id": "reading-17-read-exact-b-spline-geometry",
+      "title": "Read a face's exact B-spline surface and an edge's B-spline curve back over COM",
+      "path": "entries/reading/17-read-exact-b-spline-geometry.md",
+      "category": "reading",
+      "answers": "How do I read a face's exact B-spline surface and an edge's B-spline curve (degrees, knots, control points, weights) back from SolidWorks over COM?",
+      "keywords": [
+        "GetBSurfParams3",
+        "Parameterization2",
+        "VP0",
+        "IBSurfParamData",
+        "GetControlPoints",
+        "ControlPointRowCount",
+        "ControlPointColumnCount",
+        "UKnots",
+        "VKnots",
+        "GetBCurveParams5",
+        "ISplineParamData",
+        "GetKnotPoints",
+        "GetCurveParams3",
+        "ICurveParamData",
+        "B-spline",
+        "NURBS",
+        "poles",
+        "control points",
+        "knots",
+        "exact geometry",
+        "read surface back",
+        "read curve back",
+        "compare with STEP",
+        "Open CASCADE",
+        "0x800706BE",
+        "remote procedure call failed",
+        "empty array",
+        "1-based"
+      ],
+      "api": [
+        "ISurface.Parameterization2",
+        "ISurface.GetBSurfParams3",
+        "IBSurfParamData.UOrder",
+        "IBSurfParamData.VOrder",
+        "IBSurfParamData.ControlPointRowCount",
+        "IBSurfParamData.ControlPointColumnCount",
+        "IBSurfParamData.ControlPointDimension",
+        "IBSurfParamData.UPeriodicity",
+        "IBSurfParamData.VPeriodicity",
+        "IBSurfParamData.UKnots",
+        "IBSurfParamData.VKnots",
+        "IBSurfParamData.GetControlPoints",
+        "ICurve.GetEndParams",
+        "ICurve.GetBCurveParams5",
+        "ISplineParamData.Dimension",
+        "ISplineParamData.Order",
+        "ISplineParamData.Periodic",
+        "ISplineParamData.ControlPointsCount",
+        "ISplineParamData.KnotPointsCount",
+        "ISplineParamData.GetControlPoints",
+        "ISplineParamData.GetKnotPoints",
+        "IEdge.GetCurveParams3",
+        "ICurveParamData.UMinValue",
+        "ICurveParamData.UMaxValue",
+        "ICurveParamData.Sense",
+        "ICurveParamData.StartPoint",
+        "ICurveParamData.EndPoint",
+        "ISurface.Evaluate"
+      ],
+      "language": [
+        "python"
+      ],
+      "status": "verified",
+      "verified_on": "SolidWorks 2026 (34.1.1), Python over pywin32, late-bound",
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ],
+      "recipe": null,
+      "superseded_by": null
+    },
+    {
       "id": "sketches-01-2d-sketch-as-vba",
       "title": "Generate a 2D sketch as a VBA macro",
       "path": "entries/sketches/01-2d-sketch-as-vba.md",
@@ -4424,7 +4622,10 @@
         "zero curvature at spline end",
         "wedge nose",
         "six decimals",
-        "not planar"
+        "not planar",
+        "winglet",
+        "one loft through a bend",
+        "71 sections"
       ],
       "api": [],
       "language": [],
@@ -4433,7 +4634,9 @@
       "majors": [
         34
       ],
-      "evidence": [],
+      "evidence": [
+        "2026-11-27-surfacing-03-how-a-loft-fills-between-profiles-python-34"
+      ],
       "recipe": null,
       "superseded_by": null
     },
