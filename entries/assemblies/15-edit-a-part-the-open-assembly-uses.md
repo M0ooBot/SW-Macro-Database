@@ -173,4 +173,4 @@ Both were traced afterwards from:
 - [assemblies/12 — Rebuild scope and the save flag](12-rebuild-scope-and-the-save-flag.md) — what an outside edit marks modified
 - [curves/12 — Roll the tree back before reloading](../curves/12-roll-the-tree-back-before-reloading.md) — leaving a part rolled back on purpose, and putting the bar back
 - [connect/02 — Attach from Python](../connect/02-attach-from-python.md) — members pywin32 runs with no brackets
-- [GOTCHAS §51, §118](../../GOTCHAS.md)
+- [GOTCHAS §51, §120](../../GOTCHAS.md)

@@ -1,5 +1,5 @@
 ---
-id: G118
+id: G120
 title: Editing a part the open assembly uses locks the assembly, and AddDimension2 on a hidden part crashed SolidWorks
 always: false
 members: [IModelDoc2.EditSketch, IModelDoc2.AddDimension2, IModelDocExtension.ChangeSketchPlane, IFeatureManager.InsertRefPlane, ISketchManager.InsertSketch]
