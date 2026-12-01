@@ -72,7 +72,7 @@ this file in a release), or read [manifest.json](manifest.json) for the whole se
 | Generate a 2D sketch as a VBA macro | [sketches/01 — A 2D sketch as VBA](entries/sketches/01-2d-sketch-as-vba.md) |
 | Generate a 3D sketch as a VBA macro; open one with `ISketchManager.Insert3DSketch` | [sketches/02 — A 3D sketch as VBA](entries/sketches/02-3d-sketch-as-vba.md) |
 | Look up the constant for a sketch relation | [sketches/03 — Relation constants](entries/sketches/03-relation-constants.md) |
-| Add and set a dimension | [sketches/04 — Dimensions](entries/sketches/04-dimensions.md) |
+| Add and set a dimension, or read a sketch line's length | [sketches/04 — Dimensions](entries/sketches/04-dimensions.md) |
 | Get the units and number formatting right | [sketches/05 — Units and number format](entries/sketches/05-units-and-number-format.md) |
 | Know what I will have to do by hand | [sketches/06 — What the sketch API cannot do](entries/sketches/06-what-the-sketch-api-cannot-do.md) |
 | Draw a curve from x(t) and y(t), driven by globals | [sketches/07 — Equation driven curve](entries/sketches/07-equation-driven-curve.md) |

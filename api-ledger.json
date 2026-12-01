@@ -1460,6 +1460,30 @@
       "members": [
         "IModelDoc2.AddDimension2"
       ],
+      "form": "`AddDimension2(.020, .025, 0)` with one horizontal sketch line selected",
+      "purpose": "In a new part with the dimension-value prompt disabled, returned a display dimension for a 25 mm line. The closed sketch had one display dimension whose system value read 0.025 m.",
+      "on": null,
+      "status": "verified",
+      "note": "Verified in C# on SW 2024 (32.5.0) and 2026 (34.0.0)",
+      "provenance": "2026-12-01",
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        32,
+        34
+      ],
+      "evidence": [
+        "2026-12-01-sketches-04-dimensions-csharp-32",
+        "2026-12-01-sketches-04-dimensions-csharp-34"
+      ]
+    },
+    {
+      "section": "IModelDoc2 (a part, assembly or drawing)",
+      "interface": "IModelDoc2",
+      "members": [
+        "IModelDoc2.AddDimension2"
+      ],
       "form": "`AddDimension2(x, y, z)` on a **hidden** part in sketch edit",
       "purpose": "Crashed SolidWorks in `slduiu.dll` (0xc0000005); the caller got `com_error` -2147417851 after ~12 s. Never run it on an invisible document, nor on a part an open assembly uses (GOTCHAS §120)",
       "on": null,
