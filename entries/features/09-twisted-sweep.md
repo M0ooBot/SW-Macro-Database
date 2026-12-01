@@ -3,13 +3,13 @@ schema: 2
 id: features-09-twisted-sweep
 title: Sweep a profile along a line with a constant twist, and choose which way it turns
 answers: "How do I sweep a sketch along a straight path with a constant twist from code, drive the twist from a global, and make it turn the other way?"
-keywords: [InsertProtrusionSwept4, sweep, swept boss, twist, constant twist along path, swTwistControlConstantTwistAlongPath, 8, twist angle, radians, D1ReverseTwistDir, reverse twist, twist direction, helix, helicoid, right-hand, left-hand, helical gear, ModifyDefinition, GetDefinition, AccessSelections, selection mark 1, mark 4, Sweep, D4, 20 arguments]
+keywords: [InsertProtrusionSwept4, sweep, swept boss, twist, constant twist along path, swTwistControlConstantTwistAlongPath, 8, twist angle, radians, D1ReverseTwistDir, DispatchWrapper, managed null, reverse twist, twist direction, helix, helicoid, right-hand, left-hand, helical gear, ModifyDefinition, GetDefinition, AccessSelections, selection mark 1, mark 4, Sweep, D4, 20 arguments]
 api: [IFeatureManager.InsertProtrusionSwept4, IFeature.GetDefinition, IFeature.ModifyDefinition, ISweepFeatureData.D1ReverseTwistDir, ISweepFeatureData.TwistControlType, ISweepFeatureData.GetTwistAngle, ISweepFeatureData.AccessSelections, IMassProperty.CenterOfMass]
-language: [python]
+language: [python, csharp-standalone]
 status: verified
 verified_on: SolidWorks 2026 (revision 34.0.0)
 majors: [34]
-evidence: []
+evidence: [2026-12-01-features-09-twisted-sweep-csharp-standalone-34-wrapper, 2026-12-01-features-09-twisted-sweep-csharp-standalone-32, 2026-12-01-features-09-twisted-sweep-csharp-standalone-34]
 recipe_status: null
 recipe_evidence: []
 superseded_by: null
@@ -120,6 +120,27 @@ if data is not None:
 The tool does the same on a swept cut, straight after making it
 ([features/10](10-swept-cut.md)).
 
+### Reversing a swept cut in a part from early-bound C#
+
+Pass a plain C# `null` for the component at **both** calls. In the compiled
+worker, `feature` is the swept-cut feature, `doc` is its part document, and
+`sweep` is the `ISweepFeatureData` returned by `feature.GetDefinition()`.
+The worker checks that `sweep.AccessSelections(doc, null)` returns true before
+setting `sweep.D1ReverseTwistDir = true`. It then checks the return value from
+`feature.ModifyDefinition(sweep, doc, null)`. The source also shows its failure
+handling: after access was granted, the worker attempts
+`sweep.ReleaseSelectionAccess()` if the property set or modification raises a
+worker refusal, or if the modification returns false.
+[Executed C# implementation](https://github.com/M0ooBot/SW-Gear-Generater/blob/d3f67c2a802cbeb750d2a5304ebe75df59aa19e9/csharp/GearGenerator.Worker/GearSolidWorks.Special.cs#L156-L192)
+
+The same worker, compiled against the 2024 interop assembly, ran on SOLIDWORKS
+2024 (32.5.0) and 2026 (34.0.0). On each version, both calls returned true
+and the herringbone gear rebuilt from 25 to 40 teeth with one solid. On 2026,
+passing `new DispatchWrapper(null)` to the early-bound `AccessSelections`
+raised `InvalidCastException` (`0x80004002`) before the flag could be set.
+The Python example above uses pywin32's null dispatch. The centre-of-mass
+measurements below come from the separate Python swept-boss experiment.
+
 ## What a twist does, measured
 
 The probe section is a circle r 3 mm centred 12 mm from the Z axis, swept
@@ -192,8 +213,8 @@ with a relative tolerance ([GOTCHAS §48](../../GOTCHAS.md)).
   a path not along Z, was not tested; measure it the same way.
 - A helix curve (`InsertHelix`) as a guide was the plan's fallback and was never
   needed, so it was not probed.
-- The other members of `ISweepFeatureData`, and whether `ReleaseSelectionAccess`
-  should follow `AccessSelections`, were not examined; the probe did not call it.
+- The Python swept-boss probe did not exercise failure recovery after
+  `AccessSelections`. The C# swept-cut worker's failure path is linked above.
 
 ## Evidence
 
