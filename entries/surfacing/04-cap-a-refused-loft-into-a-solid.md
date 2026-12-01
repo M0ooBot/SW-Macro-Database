@@ -396,3 +396,4 @@ and put a suppression back").
 - [surfacing/01 — The boundary surface recipe](01-boundary-surface-recipe.md)
 - [curves/01 — The .sldcrv format](../curves/01-sldcrv-file-format.md) — the decimals that caused most refusals
 - [GOTCHAS §55, §60, §61, §63, §67](../../GOTCHAS.md)
+- [surfacing/05 — Replace an imported body in place](05-replace-an-imported-body-in-place.md) — swapping a knitted sheet's body later without losing what is built on it

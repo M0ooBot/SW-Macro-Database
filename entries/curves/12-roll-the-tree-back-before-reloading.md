@@ -218,3 +218,4 @@ went, since 'previous position' lies") on main, released as v1.6.
 - [reading/11 — Cheap change detection](../reading/11-cheap-change-detection.md) — what a tree walk of 397 features costs
 - [connect/02 — Attach from Python](../connect/02-attach-from-python.md) — `call` and the typed null
 - [GOTCHAS §56, §57](../../GOTCHAS.md)
+- [surfacing/05 — Replace an imported body in place](../surfacing/05-replace-an-imported-body-in-place.md) — a body swap done at a rollback

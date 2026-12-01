@@ -124,3 +124,4 @@ IDs", which is what made that call work after it had returned `False`; see
 - [connect/10 — Driving from outside Windows](10-driving-from-outside-windows.md)
 - [appearance/01 — Read and remove a part's appearance](../appearance/01-read-and-remove-a-part-appearance.md)
 - [GOTCHAS §72](../../GOTCHAS.md)
+- [surfacing/05 — Replace an imported body in place](../surfacing/05-replace-an-imported-body-in-place.md) — help remarks read this way, and where SolidWorks did otherwise
