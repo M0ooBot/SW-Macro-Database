@@ -183,3 +183,4 @@ interface PushState {
 - [connect/08 — Find a feature by name](../connect/08-find-a-feature-by-name.md)
 - [features/12 — Insert a guided loft](../features/12-guided-loft.md) — a loft that follows reloaded curves
 - [`code/vbscript/ImportCurves.vbs`](../../code/vbscript/ImportCurves.vbs)
+- [surfacing/05 — Replace an imported body in place](../surfacing/05-replace-an-imported-body-in-place.md) — the same idea for an imported surface body

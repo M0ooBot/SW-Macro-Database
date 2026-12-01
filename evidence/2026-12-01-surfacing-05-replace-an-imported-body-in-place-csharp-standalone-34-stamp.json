@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34-stamp",
+  "subject": "surfacing-05-replace-an-imported-body-in-place",
+  "language": "csharp-standalone",
+  "swRevision": "34.1.1",
+  "major": 34,
+  "date": "2026-12-01",
+  "method": "contribution",
+  "result": "pass",
+  "scope": "partial",
+  "observed": "First run of the same code: the build passed (two RefSurface features from CreateFeatureFromBody3, knit to 1 solid, What's Wrong empty, every probe on the original cap). IDs stamped on a Copy2(true) copy read back on the CreateFeatureFromBody3 feature's faces and survived ForceRebuild3. After the knit and the offset probes one cap ID was on 3 faces of the model (the knit solid, two distance-0 offset sheets), so the application's whole-model uniqueness check stopped before SetBody2 was called. LoadFile4 with ImportStepData returned in 3.8 s in the import probe; 6 calls, 2.8-4.1 s, none hung."
+}

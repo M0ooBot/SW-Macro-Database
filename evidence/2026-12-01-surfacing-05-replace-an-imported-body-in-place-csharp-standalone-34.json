@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34",
+  "subject": "surfacing-05-replace-an-imported-body-in-place",
+  "language": "csharp-standalone",
+  "swRevision": "34.1.1",
+  "major": 34,
+  "date": "2026-12-01",
+  "method": "contribution",
+  "result": "pass",
+  "scope": "full",
+  "observed": "Seven arrangements, each built from scratch: two imported sheets (LoadFile4 with ImportStepData from GetImportFileData, 3D Interconnect off: RefSurface each; 22 calls, 2.2-5.6 s, none hung), copied with Copy2(true), faces stamped with SetFaceId, inserted with CreateFeatureFromBody3(copy, true, 1) (RefSurface, error 0), knitted with InsertSewRefSurface (SewRefSurface, error 0, 1 solid); in run 2 the parent was the STEP's own imported RefSurface in its LoadFile4 document. Probes: distance-0 offset surfaces of cap faces before and after the knit, a reference point at 50 % along a cap edge, a 3D sketch of a converted cap edge, an offset of a parent face, and a Top-plane cut. IFeature.SetBody2 returned true on a non-base CreateFeatureFromBody3 feature (R-0, R-a, R-b, R-x, R-c) and on a STEP-imported base RefSurface (run 2); ForceRebuild3 true, 1 solid each time. ApplyUserIds true, same IDs: every probe followed the new body (solid volume 754464.29 mm3 with the original cap, 757803.31 mm3 with the new one). ApplyUserIds false: SetBody2 true, offset surfaces and the reference point error 1, the edge sketch stale with warning 51. Upper and lower IDs swapped: the upper-face offsets moved to the new lower face without error; the edge reference point sat 0.195 mm off its intended point and the edge sketch converted a 1.96 mm edge instead of the 62.01 mm rim. Saved as a copy (SaveAs3 silent+copy) and reopened with OpenDoc6: every face of the solid and four offset sheets read GetFaceId 0; after re-stamping the old faces SetBody2 true and every probe passed. Stamped IDs survived ForceRebuild3 in session and appeared on the knit solid and on each offset surface of the stamped face. DeleteSelection2(0) on the knit then the cap removed the cap's offset surfaces and reference point from the tree and left the edge sketch stale (warning 51). Topology change (no strip face): probes on the strip and its edge reported error 1, the rest moved and passed."
+}
