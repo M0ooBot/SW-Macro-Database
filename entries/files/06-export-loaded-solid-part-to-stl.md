@@ -33,7 +33,7 @@ The read requires a loaded part in the requested configuration and accessible so
 
 ## Native STL export and import
 
-According to the SolidWorks API documentation, native STL export is **IModelDocExtension.SaveAs3** with a full .stl path, using **ISldWorks.ActivateDoc3** and **ISldWorks.ActiveDoc** to make and verify the source as active. **IModelDoc2.ClearSelection2** clears any face or body selection for whole-model output. **SaveAs3** can overwrite an existing file. Native STL preferences govern the output unit, binary or ASCII format, resolution, and translation to positive space. Activating documents and invoking Save As require a guarded write in SW-Agent. Native translator behavior on hidden assembly references is still unverified. [SaveAs3 API](https://help.solidworks.com/2026/English/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IModelDocExtension~SaveAs3.html?format=P&value=) · [SolidWorks 2024 STL conversion options](https://help.solidworks.com/2024/english/EnterprisePDM/Admin/IDD_CONVOPSTLDLG.htm?id=2.24.4.0.9)
+According to the SolidWorks API documentation, native STL export is **IModelDocExtension.SaveAs3** with a full .stl path, using **ISldWorks.ActivateDoc3** and **ISldWorks.ActiveDoc** to make and verify the source as active. **IModelDoc2.ClearSelection2** clears any face or body selection for whole-model output. **SaveAs3** can overwrite an existing file. Native STL preferences govern the output unit, binary or ASCII format, resolution, and translation to positive space. Activating documents and invoking Save As require a guarded write in SW-Agent. [files/07](07-export-a-part-to-stl-natively.md) records the native route on SolidWorks 2026. The translator writes the active document: a part loaded through an assembly that is active exports as one STL per assembly component, so activate the part and check `ActiveDoc` first. [SaveAs3 API](https://help.solidworks.com/2026/English/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IModelDocExtension~SaveAs3.html?format=P&value=) · [SolidWorks 2024 STL conversion options](https://help.solidworks.com/2024/english/EnterprisePDM/Admin/IDD_CONVOPSTLDLG.htm?id=2.24.4.0.9)
 
 SolidWorks 2024 opens STL through **File > Open > Mesh Files**. Set the source unit and choose a graphics, surface, or solid body. Closed meshes can become solids. Meshes that cannot close may import as surfaces. The native import and export paths are documented capabilities. The evidence here covers extracting and encoding the tessellation. [Importing mesh files](https://help.solidworks.com/2024/english/SolidWorks/sldworks/t_importing_mesh_file.htm) · [STL import API preferences](https://help.solidworks.com/2024/english/api/swconst/fileopenoptionsstlvrml.htm)
 
@@ -43,6 +43,7 @@ On SolidWorks 2024 SP5 (32.5.0), seven loaded parts returned one solid each, wit
 
 ## See also
 
+- [files/07 — Export a part to STL with SolidWorks' own translator](07-export-a-part-to-stl-natively.md)
 - [files/04 — Write one body of a part to STEP](04-export-a-body-to-step.md)
 - [files/01 — Batch-convert STEP to SolidWorks parts](01-batch-convert-step.md)
 - [connect/07 — Find the open document](../connect/07-find-the-open-document.md)

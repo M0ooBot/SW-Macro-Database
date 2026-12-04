@@ -119,6 +119,8 @@ entries quote them.
 | `NewDocument(template, 0, 0, 0)` | New document from a template; returns it, and it is active | Verified, SW 2026 (34.0.0) |
 | `CloseDoc(title)` | Close by title. **Discards unsaved changes without a prompt** | Verified, SW 2026 (34.0.0) |
 | `ActivateDoc3(title, False, 0, out long)` | Bring an open document to the front; returned the document, not a tuple | Verified, SW 2026 (34.0.0) |
+| `ActivateDoc(title)` | Made an invisible, loaded part the active document (`ActiveDoc` title matched) in a hidden instance; needed before a native STL export | Verified, SW 2026 (34.0.0), pywin32, 2026-12-04 |
+| `OpenDoc(path, 1)` on a part already loaded through an assembly | Returned the loaded part but **did not activate it**; `ActiveDoc` stayed the assembly. Opening a part with an in-context reference loaded that assembly and its components invisibly | Verified, SW 2026 (34.0.0), pywin32, 2026-12-04 |
 | `GetUserPreferenceToggle` / `SetUserPreferenceToggle(10, bool)` | `swInputDimValOnCreate`: turn off the modal value dialog around `AddDimension2`, then restore | Verified, SW 2026 (34.0.0) |
 | `GetMathUtility` | The `IMathUtility`, below | Verified, SW 2026 (34.0.0), dev runs 2026-09-15 |
 | `GetDocuments` | Every open document in one call, as a tuple: listed seven parts and an assembly | Verified, SW 2024 (32.5.0), 2026-10-01 |
@@ -168,6 +170,7 @@ entries quote them.
 | `GetMaterialPropertyName2(config, "")` | **Raised `Type mismatch` (-2147352571)** on every part, reached on the `IModelDoc2` through late binding. The second parameter is an out parameter; a by-reference variant was not tried | Verified not to work with those arguments, SW 2024 (32.5.0), 2026-10-01 |
 | `GraphicsRedraw2()` | Redraw. Ran without error after deleting an appearance; whether it was needed was not tested | Ran, SW 2024 (32.5.0), 2026-10-01 |
 | `SaveAs3(path, 0, 1)` | Save as. **Returned `0` while the file was written**; see the extension's form | Verified, SW 2026 (34.0.0) |
+| `SaveAs3(path.STL / path.STEP, 0, 3)` on a part | Silent copy export, format from the extension; returned `0`. **STL exports the active document**, not the one called on: with a loaded assembly active it wrote one STL per component and nothing at `path`; STEP exported the part itself ([files/07](entries/files/07-export-a-part-to-stl-natively.md), GOTCHAS §128) | Verified, SW 2026 (34.0.0), pywin32, 2026-12-04 |
 | `GetEquationMgr` | The Equation Manager, below | Verified, SW 2026 (34.0.0) |
 | `SketchAddConstraints(constant)` | Add a relation to the selected sketch entities, e.g. `"sgTANGENT"` | Verified, SW 2026 (34.0.0) |
 | `AddDimension2(x, y, z)` | Dimension the selection, text at a point in metres; returns an `IDisplayDimension`. On the Top plane an angle placed at a **model-space** point read the angle (GOTCHAS §43) | Verified, SW 2026 (34.0.0) |
