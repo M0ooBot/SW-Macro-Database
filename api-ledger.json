@@ -612,6 +612,50 @@
       "section": "ISldWorks (the application)",
       "interface": "ISldWorks",
       "members": [
+        "ISldWorks.ActivateDoc"
+      ],
+      "form": "`ActivateDoc(title)`",
+      "purpose": "Made an invisible, loaded part the active document (`ActiveDoc` title matched) in a hidden instance; needed before a native STL export",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), pywin32, 2026-12-04",
+      "provenance": "2026-12-04",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-04-files-07-export-a-part-to-stl-natively-python-34"
+      ]
+    },
+    {
+      "section": "ISldWorks (the application)",
+      "interface": "ISldWorks",
+      "members": [
+        "ISldWorks.OpenDoc"
+      ],
+      "form": "`OpenDoc(path, 1)` on a part already loaded through an assembly",
+      "purpose": "Returned the loaded part but **did not activate it**; `ActiveDoc` stayed the assembly. Opening a part with an in-context reference loaded that assembly and its components invisibly",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), pywin32, 2026-12-04",
+      "provenance": "2026-12-04",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-04-files-07-export-a-part-to-stl-natively-python-34"
+      ]
+    },
+    {
+      "section": "ISldWorks (the application)",
+      "interface": "ISldWorks",
+      "members": [
         "ISldWorks.GetUserPreferenceToggle",
         "ISldWorks.SetUserPreferenceToggle"
       ],
@@ -1399,6 +1443,28 @@
         34
       ],
       "evidence": []
+    },
+    {
+      "section": "IModelDoc2 (a part, assembly or drawing)",
+      "interface": "IModelDoc2",
+      "members": [
+        "IModelDoc2.SaveAs3"
+      ],
+      "form": "`SaveAs3(path.STL / path.STEP, 0, 3)` on a part",
+      "purpose": "Silent copy export, format from the extension; returned `0`. **STL exports the active document**, not the one called on: with a loaded assembly active it wrote one STL per component and nothing at `path`; STEP exported the part itself ([files/07](entries/files/07-export-a-part-to-stl-natively.md), GOTCHAS §128)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), pywin32, 2026-12-04",
+      "provenance": "2026-12-04",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-04-files-07-export-a-part-to-stl-natively-python-34"
+      ]
     },
     {
       "section": "IModelDoc2 (a part, assembly or drawing)",
