@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-01-features-09-twisted-sweep-csharp-standalone-34-wrapper",
+  "subject": "features-09-twisted-sweep",
+  "language": "csharp-standalone",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-01",
+  "method": "probe",
+  "result": "fail",
+  "scope": "partial",
+  "observed": "Passing new DispatchWrapper(null) as the part's component to early-bound ISweepFeatureData.AccessSelections raised InvalidCastException (0x80004002). Execution stopped before setting D1ReverseTwistDir or calling ModifyDefinition."
+}

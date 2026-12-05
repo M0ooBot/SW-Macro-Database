@@ -19,6 +19,8 @@ this file in a release), or read [manifest.json](manifest.json) for the whole se
 | Walk every feature, sketches under features included | [connect/08 — Find a feature by name](entries/connect/08-find-a-feature-by-name.md) |
 | Start SolidWorks if it isn't running | [connect/09 — Launch versus attach](entries/connect/09-launch-versus-attach.md) |
 | Drive Windows SolidWorks from WSL or a Mac | [connect/10 — Driving from outside Windows](entries/connect/10-driving-from-outside-windows.md) |
+| Launch a hidden helper or SolidWorks itself from WSL without a dialog, and get its process id | [connect/10 — Driving from outside Windows](entries/connect/10-driving-from-outside-windows.md#launching-a-hidden-helper-from-wsl-not-cmdexe-start-title) |
+| Keep one Windows-side worker attached and send it jobs from WSL (and whether it is faster) | [connect/10 — Driving from outside Windows](entries/connect/10-driving-from-outside-windows.md#a-persistent-worker-on-the-windows-side-and-why-it-is-a-file-queue) |
 | Find out whether an API call really works before depending on it | [connect/11 — Probe an API member on a live session](entries/connect/11-probe-an-api-member-on-a-live-session.md) |
 | Read a member's signature or an enum's values when the online help comes back empty | [connect/12 — Read the API help offline](entries/connect/12-read-the-api-help-offline.md) |
 | Attach when `GetActiveObject` says `MK_E_UNAVAILABLE` with SolidWorks open | [connect/02 — Attach from Python](entries/connect/02-attach-from-python.md), and [GOTCHAS §1](GOTCHAS.md) |
@@ -70,7 +72,7 @@ this file in a release), or read [manifest.json](manifest.json) for the whole se
 | Generate a 2D sketch as a VBA macro | [sketches/01 — A 2D sketch as VBA](entries/sketches/01-2d-sketch-as-vba.md) |
 | Generate a 3D sketch as a VBA macro; open one with `ISketchManager.Insert3DSketch` | [sketches/02 — A 3D sketch as VBA](entries/sketches/02-3d-sketch-as-vba.md) |
 | Look up the constant for a sketch relation | [sketches/03 — Relation constants](entries/sketches/03-relation-constants.md) |
-| Add and set a dimension | [sketches/04 — Dimensions](entries/sketches/04-dimensions.md) |
+| Add and set a dimension, or read a sketch line's length | [sketches/04 — Dimensions](entries/sketches/04-dimensions.md) |
 | Get the units and number formatting right | [sketches/05 — Units and number format](entries/sketches/05-units-and-number-format.md) |
 | Know what I will have to do by hand | [sketches/06 — What the sketch API cannot do](entries/sketches/06-what-the-sketch-api-cannot-do.md) |
 | Draw a curve from x(t) and y(t), driven by globals | [sketches/07 — Equation driven curve](entries/sketches/07-equation-driven-curve.md) |
@@ -81,6 +83,7 @@ this file in a release), or read [manifest.json](manifest.json) for the whole se
 | I want to… | Entry |
 |---|---|
 | Turn a folder of STEP files into SolidWorks parts | [files/01 — Batch-convert STEP](entries/files/01-batch-convert-step.md) |
+| Import a STEP when `LoadFile4` never returns from Python, or comes in as a 3D Interconnect link | [files/01 — Batch-convert STEP](entries/files/01-batch-convert-step.md), and [GOTCHAS §130, §131](GOTCHAS.md) |
 | Write one file per configuration out of a configurable part | [files/02 — Explode configurations](entries/files/02-explode-configurations.md) |
 | Re-save a whole library in the current file format | [files/03 — Upgrade a file version](entries/files/03-upgrade-file-version.md) |
 | Write a part, or one loft of it, to a STEP file without renaming the document | [files/04 — Export a body to STEP](entries/files/04-export-a-body-to-step.md) |
@@ -92,6 +95,7 @@ this file in a release), or read [manifest.json](manifest.json) for the whole se
 |---|---|
 | Extrude a closed sketch into a boss | [features/01 — Boss extrude](entries/features/01-boss-extrude.md) |
 | Cut a sketch through the part | [features/02 — Cut extrude](entries/features/02-cut-extrude.md) |
+| Cut a groove centred on a plane (mid-plane), from an offset plane | [features/02 — Cut extrude](entries/features/02-cut-extrude.md#a-mid-plane-cut-from-an-offset-plane) |
 | Repeat a feature around an axis | [features/03 — Circular pattern](entries/features/03-circular-pattern.md) |
 | Find an extrusion's depth or a pattern's count to name or link | [features/04 — Read a feature's dimensions](entries/features/04-read-a-features-dimensions.md) |
 | Revolve a profile about a centreline, choosing the axis line | [features/05 — Revolve](entries/features/05-revolve.md) |
@@ -128,9 +132,23 @@ this file in a release), or read [manifest.json](manifest.json) for the whole se
 | Put mates in a folder from code, and still find them | [assemblies/06 — Read every mate](entries/assemblies/06-read-every-mate.md#folders-are-markers-not-parents) |
 | Add, show and delete assembly configurations from code; a mate's suppression or a distance per configuration; stale component handles | [assemblies/13 — Assembly configurations from code](entries/assemblies/13-assembly-configurations-from-code.md) |
 | Tell which way a gear mate between non-parallel axes (bevel, crossed) turns | [assemblies/04 — Mates between non-parallel axes](entries/assemblies/04-mates-between-non-parallel-axes.md#a-gear-mate-between-axes-that-are-not-parallel) |
+| Change a part the user's open assembly uses without locking the assembly ("component … in rollback state", or a crash after `AddDimension2` on a hidden part) | [assemblies/15 — Editing a part the open assembly uses](entries/assemblies/15-edit-a-part-the-open-assembly-uses.md) |
 | Gear-mate a planetary: planets on a carrier, sun and ring | [assemblies/10 — Mate a gear train that turns](entries/assemblies/10-mate-a-gear-train-that-turns.md#a-gear-mate-whose-axis-rides-a-carrier-planetary) |
 | Couple two components on one axis with a 1 : 1 gear mate that still lets one slide | [assemblies/10 — Mate a gear train that turns](entries/assemblies/10-mate-a-gear-train-that-turns.md#a-1--1-gear-mate-between-two-components-on-one-axis) |
 | Make an in-context part (a spring between moving parts) draw at its own size in each configuration | [assemblies/14 — An in-context part in several configurations](entries/assemblies/14-in-context-part-across-configurations.md) |
+| Free a component held by a coordinate-system mate to turn about one axis, with nothing moving | [assemblies/16 — Free a rotation without moving anything](entries/assemblies/16-free-a-rotation-without-moving-anything.md) |
+| Key one part to another at the angle they already stand at | [assemblies/16 — Free a rotation without moving anything](entries/assemblies/16-free-a-rotation-without-moving-anything.md#keying-a-second-part-to-the-freed-one-at-its-current-angle) |
+| Turn one part of an existing assembly from code and see which parts follow (a temporary drive mate) | [assemblies/17 — Turn a mechanism with a temporary drive](entries/assemblies/17-turn-a-mechanism-with-a-temporary-drive.md) |
+| Put every configuration's component positions back after a drive or a drag | [assemblies/17 — Turn a mechanism with a temporary drive](entries/assemblies/17-turn-a-mechanism-with-a-temporary-drive.md#putting-every-configuration-back) |
+| Make a sub-assembly flexible or rigid from code, and read its mates as the top assembly solves them | [assemblies/18 — Flexible sub-assemblies](entries/assemblies/18-flexible-sub-assemblies.md) |
+| Clear a warning 51 that sticks to a flexible sub-assembly in What's Wrong | [assemblies/18 — Flexible sub-assemblies](entries/assemblies/18-flexible-sub-assemblies.md#a-warning-that-stuck-and-what-clearing-it-did) |
+| Set a mate's distance in one configuration only (and why `SetSystemValue3(v, 2, [name])` does not) | [assemblies/13 — Assembly configurations from code](entries/assemblies/13-assembly-configurations-from-code.md#a-dimensions-value-in-this-configuration-or-in-all) |
+| Put meshing or clutch teeth in phase in every configuration | [assemblies/13 — Assembly configurations from code](entries/assemblies/13-assembly-configurations-from-code.md#teeth-in-phase-in-every-configuration) |
+| Replace a component with an edited copy of its part and keep its mates | [assemblies/01 — New assembly and insert components](entries/assemblies/01-new-assembly-and-insert-components.md#replacing-a-component-with-an-edited-copy) |
+| Turn a Toolbox part into a plain part from code, and clear its mate reference at error 51 | [assemblies/09 — Keep an edited Toolbox copy](entries/assemblies/09-keep-an-edited-toolbox-copy.md#turning-a-toolbox-part-into-a-plain-part-from-code) |
+| See which components an interference is between, in each configuration | [assemblies/03 — Interference detection](entries/assemblies/03-interference-detection.md#which-components-an-interference-is-between-in-each-configuration) |
+| Throw away the modified marks a rebuild left, without saving (reload from disk) | [assemblies/12 — Rebuild scope and the save flag](entries/assemblies/12-rebuild-scope-and-the-save-flag.md#undoing-a-rebuilds-marks-without-saving-reload-from-disk) |
+| Put a distance mate on the side I meant | [assemblies/02 — Mates from code](entries/assemblies/02-mates-from-code.md#which-side-a-distance-mate-lands-read-it-back) |
 
 ## Make drawings
 
@@ -155,6 +173,8 @@ this file in a release), or read [manifest.json](manifest.json) for the whole se
 | Build a full reference tree | [reading/02 — Walk a reference tree](entries/reading/02-walk-a-reference-tree.md) |
 | Rename or move a file and fix references | [reading/03 — Repair references after a move](entries/reading/03-repair-references-after-a-move.md) |
 | Rename an assembly's part files without breaking it | [files/05 — Rename a component's file](entries/files/05-rename-a-component-file.md) |
+| Export an already loaded part as binary STL | [files/06 — Export a loaded solid part as binary STL](entries/files/06-export-loaded-solid-part-to-stl.md) |
+| Save a part as STL with the native translator | [files/07 — Export a part to STL with SolidWorks' own translator](entries/files/07-export-a-part-to-stl-natively.md) |
 | Find out what the user just clicked | [reading/04 — Read the selection](entries/reading/04-read-the-selection.md) |
 | Convert sketch coordinates to model coordinates | [reading/05 — Sketch to model transform](entries/reading/05-sketch-to-model-transform.md) |
 | Watch the active sketch while the user works | [reading/06 — Live sketch monitor](entries/reading/06-live-sketch-monitor.md) |
@@ -169,6 +189,7 @@ this file in a release), or read [manifest.json](manifest.json) for the whole se
 | Find out afterwards what a program did to a part, when it kept no log | [reading/14 — The journal records API calls](entries/reading/14-the-journal-records-api-calls.md) |
 | Get the real sizes of a derived or imported part that has no dimensions | [reading/15 — Measure a part that has no dimensions](entries/reading/15-measure-a-part-that-has-no-dimensions.md) |
 | Measure the distance between two selected entities, as the Measure tool does | [reading/16 — Measure between two selections](entries/reading/16-measure-between-two-selections.md) |
+| Read a face's exact B-spline surface or an edge's B-spline curve (knots, control points) back from SolidWorks | [reading/17 — Read exact B-spline geometry](entries/reading/17-read-exact-b-spline-geometry.md) |
 | Read a pick without crashing SolidWorks | [reading/04 — Read the selection](entries/reading/04-read-the-selection.md) |
 
 ## Change how a part looks
@@ -188,15 +209,16 @@ this file in a release), or read [manifest.json](manifest.json) for the whole se
 | See how a loft's accuracy scaled with the number of guides, in one measured case | [surfacing/03 — How a loft fills between two profiles](entries/surfacing/03-how-a-loft-fills-between-profiles.md) |
 | Get a solid out of a loft SolidWorks refuses as a solid | [surfacing/04 — Cap a refused loft into a solid](entries/surfacing/04-cap-a-refused-loft-into-a-solid.md) |
 | Put a flat face across the end of a surface, and knit sheets into a solid | [surfacing/04 — Cap a refused loft into a solid](entries/surfacing/04-cap-a-refused-loft-into-a-solid.md) |
+| Swap an imported surface's body for new geometry so the features built on its faces follow (`SetBody2`, face IDs) | [surfacing/05 — Replace an imported body in place](entries/surfacing/05-replace-an-imported-body-in-place.md) |
 | Find out why a solid loft is refused while its surface builds — check the curve files' decimals first | [curves/01 — The .sldcrv format](entries/curves/01-sldcrv-file-format.md), then [surfacing/03 — How a loft fills between two profiles](entries/surfacing/03-how-a-loft-fills-between-profiles.md) |
 | Loft through many sections with guides that SolidWorks accepts, and how accurate that was | [surfacing/03 — How a loft fills between two profiles](entries/surfacing/03-how-a-loft-fills-between-profiles.md) |
 
 ## Index by language
 
 - **VBScript** — connect/01, connect/07, connect/08, connect/09, curves/02, curves/04, curves/07, curves/08, reading/07
-- **Python (pywin32)** — connect/02, connect/05, connect/06, connect/10, connect/11, appearance/01, curves/02, curves/04, curves/05, curves/06, curves/10, curves/11, curves/12, documents/01, documents/02, equations/01, equations/02, sketches/02, sketches/03, sketches/04, sketches/07, sketches/10, features/01 through 12, assemblies/01 through 13, drawings/01 through 10, reading/04, reading/05, reading/10, reading/11, reading/12, reading/13, reading/15, reading/16, surfacing/04, files/04, files/05
+- **Python (pywin32)** — connect/02, connect/05, connect/06, connect/10, connect/11, appearance/01, curves/02, curves/04, curves/05, curves/06, curves/10, curves/11, curves/12, documents/01, documents/02, equations/01, equations/02, sketches/02, sketches/03, sketches/04, sketches/07, sketches/10, features/01 through 12, assemblies/01 through 17, drawings/01 through 10, reading/04, reading/05, reading/10, reading/11, reading/12, reading/13, reading/15, reading/16, surfacing/04, files/04, files/05
 - **VBA** — connect/04, sketches/01 through 06, curves/03, files/01, files/02
-- **C# (.NET 8)** — connect/03, connect/06, connect/09, reading/01, reading/02, reading/03, reading/06, reading/08, reading/09, files/01, files/02, files/03
+- **C# (.NET 8)** — connect/03, connect/06, connect/09, reading/01, reading/02, reading/03, reading/06, reading/08, reading/09, files/01, files/02, files/03, surfacing/05
 
 ## The thing you probably came here for
 

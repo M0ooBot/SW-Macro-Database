@@ -1,0 +1,12 @@
+{
+  "id": "2026-11-30-files-01-batch-convert-step-python-34-loadfile4-hang",
+  "subject": "files-01-batch-convert-step",
+  "language": "python",
+  "swRevision": "34.1.1",
+  "major": 34,
+  "date": "2026-11-30",
+  "method": "probe",
+  "result": "fail",
+  "scope": "partial",
+  "observed": "LoadFile4(path, 'r', Nothing, err) on a STEP of one sheet body, pywin32 late-bound (twice: 3D Interconnect on, then off) and early-bound through makepy (once, off): SolidWorks made the part (MBimport with 3D Interconnect on, RefSurface with it off) and the call did not return within 300 s, 300 s and 180 s; SolidWorks stayed idle and responsive. Twice, the next LoadFile4 in the same session after an abandoned call answered error 1 in 0.04-0.11 s and SolidWorks crashed within a second (Application Error 1000, c0000005 in mfc140u.dll). A toggle set with SetUserPreferenceToggle before the crash was back at its old value after the restart."
+}

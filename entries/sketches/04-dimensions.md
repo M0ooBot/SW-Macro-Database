@@ -3,11 +3,11 @@ schema: 2
 id: sketches-04-dimensions
 title: Add a dimension and set its value
 answers: "How do I add a driving dimension from a macro and set its value?"
-keywords: [AddDimension2, SystemValue, swDistanceDim, swAngularDim, dimension placement, horizontal vertical, circle diameter, arc radius, GetDimension2, FullName, swInputDimValOnCreate, dimension dialog]
+keywords: [AddDimension2, SystemValue, swDistanceDim, swAngularDim, dimension placement, horizontal vertical, circle diameter, arc radius, GetDimension2, FullName, swInputDimValOnCreate, dimension dialog, line length]
 api: [IModelDocExtension.AddDimension2, IModelDoc2.AddDimension2, IDisplayDimension.Dimension, IDisplayDimension.GetDimension2, IDimension.SystemValue, IDimension.Name, IDimension.FullName]
 language: [vba, python]
 status: partly-verified
-verified_on: SolidWorks 2026 (revision 34.0.0)
+verified_on: "Python on SolidWorks 2026 (34.0.0). C# line length on SolidWorks 2024 (32.5.0) and 2026 (34.0.0)."
 majors: [34]
 evidence: []
 recipe_status: null
@@ -19,7 +19,8 @@ superseded_by: null
 
 **Status: partly verified.** Adding, naming and setting a dimension, and what a
 dimension on a circle, an arc and an angle measures, were run on SolidWorks 2026
-(revision 34.0.0) from Python, through `IModelDoc2.AddDimension2`. The VBA
+(revision 34.0.0) from Python, through `IModelDoc2.AddDimension2`. C# also
+created and read a 25 mm line dimension on revisions 32.5.0 and 34.0.0. The VBA
 below, which calls it through `Part.Extension`, has not been run, and neither
 has the placement-point rule, the type table, or the `Nothing` return. "What has
 been run", below, has the details. This entry was `unverified` until that probe
@@ -80,6 +81,28 @@ every `AddDimension2`, and restored it afterwards, because the API help for
 `AddDimension2` says to: the dialog it opens is modal, and a modal dialog
 blocks every COM call. With it off, no dialog appeared. Behaviour with it on was
 not tried.
+
+## Dimension a line from C#
+
+In a new part, the C# probe opened a sketch on the first reference plane and
+drew a horizontal line from (10, 10) to (35, 10) mm. With
+`swInputDimValOnCreate` false and `CommandInProgress` true, it cleared the
+selection with `model.ClearSelection2(true)`, selected only the line with
+`line.Select4(false, null)`, and placed the text at (20, 25, 0) mm with
+`model.AddDimension2(.020, .025, 0)`. The call returned a `DisplayDimension`.
+
+After closing the sketch, the probe read the sketch feature's first display
+dimension with `GetFirstDisplayDimension()`. `GetNextDisplayDimension(display)`
+returned null. `display.GetDimension2(0)` returned the dimension, whose
+`SystemValue` read 0.025 m on both revisions. This tests reading the value.
+The probe neither assigned a value nor queried driving status.
+
+On revision 34.0.0 the creation prompt started true, was disabled for dimension
+creation, and returned to true. On revision 32.5.0 it started false and stayed
+false. On both revisions `CommandInProgress` returned to its original false value.
+[2024 observation](../../evidence/2026-12-01-sketches-04-dimensions-csharp-32.json) ·
+[2026 observation](../../evidence/2026-12-01-sketches-04-dimensions-csharp-34.json) ·
+[Probe source](https://github.com/M0ooBot/SW-Agent/blob/52d8981ff54206f314cb3acce8902c66f4e61871/tools/e2-created-part-preferences.py)
 
 ## The placement point is the only orientation control there is
 

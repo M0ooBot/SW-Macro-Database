@@ -28,7 +28,7 @@ code. You never need to open the projects the entries came from.
 
 ## What's in here
 
-98 entries, grouped twelve ways:
+104 entries, grouped twelve ways:
 
 - **[entries/connect/](entries/connect/)** — reaching a running SolidWorks from
   VBScript, Python, C# and VBA, keeping the connection alive safely, and
@@ -57,7 +57,10 @@ code. You never need to open the projects the entries came from.
   mating them, with a mate driven by a global, on parallel axes and on axes at
   an angle, checking the result for interference, and testing whether it can
   move and which mate stops it; gear trains mated to turn and changed in place,
-  and which rebuild leaves untouched parts unmodified.
+  and which rebuild leaves untouched parts unmodified; freeing a held
+  component's rotation without moving anything, turning an existing mechanism
+  with a temporary drive and putting every configuration back, and flexible
+  sub-assemblies.
 - **[entries/reading/](entries/reading/)** — interrogating a model: a closed
   file's references, reference trees, what the user has selected, sketch to
   model coordinates, and reading dimensions, equations and sizes back out.
@@ -91,7 +94,7 @@ Every entry declares one status, for the entry as a whole:
 | `unverified` | Well-formed against the documented API. Nobody has watched it run. |
 | `superseded` | Do not use. The entry links to what replaced it. |
 
-Currently: **83 verified, 11 partly verified, 4 unverified.**
+Currently: **87 verified, 13 partly verified, 4 unverified.**
 
 `verified_on` says what was run, on what, and `majors` lists the SolidWorks
 revision majors (32 = 2024, 34 = 2026) the claim was run on. An entry with a C#

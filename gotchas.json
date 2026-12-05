@@ -514,7 +514,8 @@
       "title": "`IMathUtility.CreateTransform` is \"Member not found\" to late binding",
       "always": false,
       "members": [
-        "IMathUtility.CreateTransform"
+        "IMathUtility.CreateTransform",
+        "IMathUtility.CreatePoint"
       ],
       "languages": [
         "pywin32",
@@ -891,7 +892,9 @@
       "id": "G67",
       "title": "Deleting a surface loft deletes the caps built on its edges",
       "always": false,
-      "members": [],
+      "members": [
+        "IModelDocExtension.DeleteSelection2"
+      ],
       "languages": [
         "all"
       ],
@@ -1568,6 +1571,245 @@
         "all"
       ],
       "path": "gotchas/116-equation-calls-refuse-a-virtual-in-context-part.md"
+    },
+    {
+      "number": 117,
+      "id": "G117",
+      "title": "A concentric mate with Lock rotation set stops the part turning, and a mate dump that skips it looks clean",
+      "always": false,
+      "members": [
+        "IConcentricMateFeatureData.LockRotation",
+        "IAssemblyDoc.AddMate5"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/117-a-concentric-mate-with-lock-rotation-set.md"
+    },
+    {
+      "number": 118,
+      "id": "G118",
+      "title": "`ISurface.GetBSurfParams3` needs its `VP0` from `ISurface.Parameterization2`; with Nothing, SolidWorks ended inside the call",
+      "always": false,
+      "members": [
+        "ISurface.GetBSurfParams3",
+        "ISurface.Parameterization2"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/118-getbsurfparams3-needs-vp0-from-parameterization2.md"
+    },
+    {
+      "number": 119,
+      "id": "G119",
+      "title": "`IBSurfParamData.GetControlPoints` is 1-based, answers an empty array out of range, and on 2026 `Row` runs to `ControlPointColumnCount`",
+      "always": false,
+      "members": [
+        "IBSurfParamData.GetControlPoints",
+        "IBSurfParamData.ControlPointRowCount",
+        "IBSurfParamData.ControlPointColumnCount"
+      ],
+      "languages": [
+        "pywin32"
+      ],
+      "path": "gotchas/119-ibsurfparamdata-getcontrolpoints-is-1-based-and-its-bounds-are-swapped.md"
+    },
+    {
+      "number": 120,
+      "id": "G120",
+      "title": "Editing a part the open assembly uses locks the assembly, and AddDimension2 on a hidden part crashed SolidWorks",
+      "always": false,
+      "members": [
+        "IModelDoc2.EditSketch",
+        "IModelDoc2.AddDimension2",
+        "IModelDocExtension.ChangeSketchPlane",
+        "IFeatureManager.InsertRefPlane",
+        "ISketchManager.InsertSketch"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/120-editing-a-part-the-open-assembly-uses.md"
+    },
+    {
+      "number": 121,
+      "id": "G121",
+      "title": "After an `Equation(i)` put, `EditRebuild3` can leave the geometry as it was",
+      "always": false,
+      "members": [
+        "IEquationMgr.Equation",
+        "IModelDoc2.EditRebuild3"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/121-after-an-equation-put-editrebuild3-can-leave-the.md"
+    },
+    {
+      "number": 122,
+      "id": "G122",
+      "title": "`EditSuppress2` suppresses a mate in the active configuration only",
+      "always": false,
+      "members": [
+        "IModelDoc2.EditSuppress2"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/122-editsuppress2-suppresses-a-mate-in-the-active.md"
+    },
+    {
+      "number": 123,
+      "id": "G123",
+      "title": "`SetSystemValue3(v, 2, [name])` does not set that configuration",
+      "always": false,
+      "members": [
+        "IDimension.SetSystemValue3",
+        "IDimension.GetSystemValue3"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/123-setsystemvalue3-v-2-name-does-not-set-that.md"
+    },
+    {
+      "number": 124,
+      "id": "G124",
+      "title": "On SolidWorks 2024, mates read warning 51 after a drag, and a flexible sub-assembly can keep one",
+      "always": false,
+      "members": [
+        "IDragOperator.Drag",
+        "IFeature.GetErrorCode2",
+        "IComponent2.Solving"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/124-on-solidworks-2024-mates-read-warning-51-after-a.md"
+    },
+    {
+      "number": 125,
+      "id": "G125",
+      "title": "A drive or a drag in one configuration moved components in the others",
+      "always": false,
+      "members": [
+        "IAssemblyDoc.AddMate5",
+        "IDragOperator.Drag",
+        "IComponent2.Transform2"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/125-a-drive-or-a-drag-in-one-configuration-moved.md"
+    },
+    {
+      "number": 126,
+      "id": "G126",
+      "title": "`cmd.exe /c start \"title\" …` from WSL puts a \"Windows cannot find\" box on the screen",
+      "always": false,
+      "members": [],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/126-cmd-exe-c-start-title-from-wsl-puts-a-windows.md"
+    },
+    {
+      "number": 127,
+      "id": "G127",
+      "title": "A Toolbox part's own mate reference fails once its face changes, and the component shows error 51",
+      "always": false,
+      "members": [
+        "IFeature.GetErrorCode2",
+        "IModelDoc2.EditDelete"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/127-a-toolbox-part-s-own-mate-reference-fails-once-its.md"
+    },
+    {
+      "number": 128,
+      "id": "G128",
+      "title": "A face ID set with `SetFaceId` was gone after the part was saved as a copy and reopened, though it survived a rebuild",
+      "always": false,
+      "members": [
+        "IFace2.SetFaceId",
+        "IFace2.GetFaceId",
+        "IFeature.SetBody2"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/128-a-face-id-set-with-setfaceid-does-not-survive.md"
+    },
+    {
+      "number": 129,
+      "id": "G129",
+      "title": "SolidWorks copies a stamped face ID onto the knit solid and onto offset surfaces of that face, so it is no longer unique",
+      "always": false,
+      "members": [
+        "IFace2.SetFaceId",
+        "IFace2.GetFaceId"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/129-solidworks-copies-a-stamped-face-id-onto-the.md"
+    },
+    {
+      "number": 130,
+      "id": "G130",
+      "title": "`LoadFile4` from Python never returned on SolidWorks 2026 SP1.1, and the next import after an abandoned call crashed SolidWorks",
+      "always": false,
+      "members": [
+        "ISldWorks.LoadFile4"
+      ],
+      "languages": [
+        "pywin32"
+      ],
+      "path": "gotchas/130-loadfile4-from-python-never-returned-on.md"
+    },
+    {
+      "number": 131,
+      "id": "G131",
+      "title": "With 3D Interconnect on, a STEP opens as a linked `MBimport` feature, not as a plain imported surface",
+      "always": false,
+      "members": [
+        "ISldWorks.LoadFile4",
+        "ISldWorks.SetUserPreferenceToggle"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/131-with-3d-interconnect-on-a-step-opens-as-a-linked.md"
+    },
+    {
+      "number": 132,
+      "id": "G132",
+      "title": "`InsertReferencePoint` along a curve by percentage takes 0 to 100, and 0.5 puts the point at 0.5 %",
+      "always": false,
+      "members": [
+        "IFeatureManager.InsertReferencePoint"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/132-insertreferencepoint-along-a-curve-by-percentage.md"
+    },
+    {
+      "number": 133,
+      "id": "G133",
+      "title": "Native STL export writes the active document, not the one you call SaveAs3 on",
+      "always": false,
+      "members": [
+        "IModelDoc2.SaveAs3",
+        "ISldWorks.OpenDoc"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/133-native-stl-export-writes-the-active-document.md"
     }
   ]
 }

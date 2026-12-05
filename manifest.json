@@ -1,11 +1,11 @@
 {
   "schema": 2,
   "description": "SolidWorks automation entries. Each answers one question. Check 'status' before trusting an entry: verified means it ran against the named version ('verified_on' says what was run; 'majors' are the SolidWorks revision majors it ran on, 32 = 2024, 34 = 2026); unverified means it is well-formed against the documented API but was never executed. 'recipe' is the entry's C# recipe, the code SW-Agent runs, with a status of its own.",
-  "count": 99,
+  "count": 107,
   "by_status": {
-    "partly-verified": 11,
+    "partly-verified": 13,
     "unverified": 4,
-    "verified": 84
+    "verified": 90
   },
   "entries": [
     {
@@ -97,7 +97,14 @@
         "65536",
         "same file name",
         "GetComponentByName",
-        "move a fixed component"
+        "move a fixed component",
+        "replace component",
+        "ReplaceComponents2",
+        "keep mates",
+        "re-attach mates",
+        "swap a part for an edited copy",
+        "SaveAs3 copy",
+        "swSaveAsOptions_Copy"
       ],
       "api": [
         "ISldWorks.NewDocument",
@@ -108,14 +115,18 @@
         "IComponent2.Select4",
         "IAssemblyDoc.FixComponent",
         "IAssemblyDoc.GetComponentByName",
-        "ISldWorks.OpenDoc6"
+        "ISldWorks.OpenDoc6",
+        "IAssemblyDoc.ReplaceComponents2",
+        "IModelDocExtension.SaveAs3",
+        "ISldWorks.OpenDoc7"
       ],
       "language": [
         "python"
       ],
       "status": "verified",
-      "verified_on": "SolidWorks 2026 (revision 34.0.0); inserting a closed part, a fixed component's put, and the template's effect on fixing also on 34.1.1 and SolidWorks 2024 SP5 (32.5.0)",
+      "verified_on": "SolidWorks 2026 (revision 34.0.0); inserting a closed part, a fixed component's put, and the template's effect on fixing also on 34.1.1 and SolidWorks 2024 SP5 (32.5.0); replacing a component with an edited copy on SolidWorks 2024 SP5 only",
       "majors": [
+        32,
         34
       ],
       "evidence": [],
@@ -163,7 +174,9 @@
         "rename a mate",
         "find a mate by name",
         "suppressed mate error code 0",
-        "unsuppress marks modified"
+        "unsuppress marks modified",
+        "distance mate wrong side",
+        "Flip plane to plane"
       ],
       "api": [
         "IAssemblyDoc.AddMate5",
@@ -215,21 +228,27 @@
         "property or method",
         "late binding",
         "negative control",
-        "gear mesh check"
+        "gear mesh check",
+        "IInterference.Components",
+        "which components interfere",
+        "interference per configuration",
+        "teeth out of phase"
       ],
       "api": [
         "IAssemblyDoc.InterferenceDetectionManager",
         "IInterferenceDetectionMgr.GetInterferenceCount",
         "IInterferenceDetectionMgr.GetInterferences",
         "IInterferenceDetectionMgr.Done",
-        "IInterference.Volume"
+        "IInterference.Volume",
+        "IInterference.Components"
       ],
       "language": [
         "python"
       ],
       "status": "verified",
-      "verified_on": "SolidWorks 2026 (revision 34.0.0)",
+      "verified_on": "SolidWorks 2026 (revision 34.0.0); which components an interference is between, per configuration, on SolidWorks 2024 SP5 (32.5.0)",
       "majors": [
+        32,
         34
       ],
       "evidence": [],
@@ -332,7 +351,13 @@
         "gear train will not turn from code",
         "drag does not carry through gear mate",
         "lock mate drag",
-        "axis coincident"
+        "axis coincident",
+        "bevel differential drag",
+        "drag turns less than asked",
+        "CollisionDetectionEnabled",
+        "DynamicClearanceEnabled",
+        "warning 51 after drag",
+        "drag changes other configurations"
       ],
       "api": [
         "IAssemblyDoc.GetDragOperator",
@@ -348,7 +373,9 @@
         "IComponent2.Transform2",
         "IDragOperator.DragAsUI",
         "IDragOperator.DragMode",
-        "IComponent2.SetTransformAndSolve2"
+        "IComponent2.SetTransformAndSolve2",
+        "IDragOperator.CollisionDetectionEnabled",
+        "IDragOperator.DynamicClearanceEnabled"
       ],
       "language": [
         "python"
@@ -395,7 +422,12 @@
         "limit mate range",
         "MaximumVariation",
         "suppressed mates",
-        "mechanism from mates"
+        "mechanism from mates",
+        "LockRotation",
+        "lock rotation",
+        "concentric lock rotation",
+        "part will not rotate",
+        "over-defined mate at current position"
       ],
       "api": [
         "IFeatureManager.InsertFeatureTreeFolder2",
@@ -420,7 +452,8 @@
         "IGearMateFeatureData.GearRatioDenominator",
         "IGearMateFeatureData.Reverse",
         "IDistanceMateFeatureData.Distance",
-        "IDistanceMateFeatureData.MateAlignment"
+        "IDistanceMateFeatureData.MateAlignment",
+        "IConcentricMateFeatureData.LockRotation"
       ],
       "language": [
         "python"
@@ -430,7 +463,9 @@
       "majors": [
         32
       ],
-      "evidence": [],
+      "evidence": [
+        "2026-11-26-assemblies-06-read-every-mate-python-32"
+      ],
       "recipe": null,
       "superseded_by": null
     },
@@ -580,7 +615,18 @@
         "replace component",
         "mates lost after reopen",
         "error 51",
-        "read-only toolbox part"
+        "read-only toolbox part",
+        "convert toolbox part to normal part",
+        "standalone copy",
+        "MateReference",
+        "MateReferences",
+        "PosGroupFolder",
+        "Reference error 51",
+        "design table",
+        "one configuration",
+        "DeleteDesignTable",
+        "swReplaceComponentsConfiguration_MatchName",
+        "sprocket"
       ],
       "api": [
         "IModelDocExtension.ToolboxPartType",
@@ -590,7 +636,14 @@
         "IComponent2.GetPathName",
         "IComponent2.ReferencedConfiguration",
         "ISldWorks.OpenDoc6",
-        "ISldWorks.CloseDoc"
+        "ISldWorks.CloseDoc",
+        "IModelDocExtension.SaveAs3",
+        "ISldWorks.OpenDoc7",
+        "IModelDoc2.DeleteDesignTable",
+        "IModelDoc2.DeleteConfiguration2",
+        "IModelDoc2.FeatureByName",
+        "IModelDoc2.EditDelete",
+        "IFeature.GetErrorCode2"
       ],
       "language": [
         "python"
@@ -774,7 +827,12 @@
         "CommandInProgress mates",
         "origin noise",
         "reading feature data marks nothing",
-        "unsuppress marks modified"
+        "unsuppress marks modified",
+        "ReloadOrReplace",
+        "reload from disk",
+        "discard changes",
+        "undo modified flag",
+        "clear dirty flag without saving"
       ],
       "api": [
         "IModelDoc2.ForceRebuild3",
@@ -787,7 +845,8 @@
         "ISldWorks.OpenDoc6",
         "ISldWorks.ActivateDoc3",
         "IModelDocExtension.GetWhatsWrongCount",
-        "IComponent2.Transform2"
+        "IComponent2.Transform2",
+        "IModelDoc2.ReloadOrReplace"
       ],
       "language": [
         "python"
@@ -834,10 +893,21 @@
         "positions per configuration",
         "component position per configuration",
         "put per configuration",
-        "ShowConfiguration2 marks modified"
+        "ShowConfiguration2 marks modified",
+        "swSetValue_InThisConfiguration 1",
+        "swSetValue_InAllConfigurations 2",
+        "SetSystemValue3 wrong configuration",
+        "per configuration value read back wrong",
+        "AddConfiguration3",
+        "tooth phase per configuration",
+        "align teeth in every configuration",
+        "gear mate suppressed in this configuration",
+        "swUnSuppressDependent 2",
+        "SetSuppression2 this configuration"
       ],
       "api": [
         "IConfigurationManager.AddConfiguration2",
+        "IModelDoc2.AddConfiguration3",
         "IConfigurationManager.ActiveConfiguration",
         "IModelDoc2.ShowConfiguration2",
         "IModelDoc2.DeleteConfiguration2",
@@ -900,6 +970,212 @@
       ],
       "status": "verified",
       "verified_on": "SolidWorks 2024 SP5 (32.5.0)",
+      "majors": [
+        32
+      ],
+      "evidence": [],
+      "recipe": null,
+      "superseded_by": null
+    },
+    {
+      "id": "assemblies-15-edit-a-part-the-open-assembly-uses",
+      "title": "Editing a part that an open assembly uses — the rollback lock, and the crash on a hidden part",
+      "path": "entries/assemblies/15-edit-a-part-the-open-assembly-uses.md",
+      "category": "assemblies",
+      "answers": "What happens when my code edits the sketch or features of a part that the user's open assembly uses, and what must it not do?",
+      "keywords": [
+        "rollback state",
+        "assembly is inaccessible",
+        "one of the components of this assembly is in rollback state",
+        "cannot select components",
+        "EditSketch hidden document",
+        "AddDimension2 invisible document",
+        "slduiu.dll",
+        "access violation",
+        "0xc0000005",
+        "-2147417851",
+        "0x80010105",
+        "RPC_E_SERVERFAULT",
+        "the server threw an exception",
+        "InsertSketch does not exit",
+        "ChangeSketchPlane",
+        "InsertRefPlane",
+        "OpenDoc6 component part",
+        "part open as a reference",
+        "edit part in open assembly",
+        "live session",
+        "restart SolidWorks"
+      ],
+      "api": [
+        "IModelDoc2.EditSketch",
+        "IModelDoc2.AddDimension2",
+        "IModelDoc2.GetActiveSketch2",
+        "ISketchManager.InsertSketch",
+        "IModelDoc2.EditRebuild3",
+        "IModelDocExtension.ChangeSketchPlane",
+        "IFeatureManager.InsertRefPlane",
+        "ISldWorks.OpenDoc6"
+      ],
+      "language": [
+        "python"
+      ],
+      "status": "partly-verified",
+      "verified_on": "SolidWorks 2024 SP5 (32.5.0), two incidents in a user's live session (2026-11-25 and 2026-11-26)",
+      "majors": [
+        32
+      ],
+      "evidence": [
+        "2026-11-25-assemblies-15-edit-a-part-the-open-assembly-uses-python-32-a",
+        "2026-11-26-assemblies-15-edit-a-part-the-open-assembly-uses-python-32-b"
+      ],
+      "recipe": null,
+      "superseded_by": null
+    },
+    {
+      "id": "assemblies-16-free-a-rotation-without-moving-anything",
+      "title": "Replace the mates that hold a component so it can turn, without moving anything",
+      "path": "entries/assemblies/16-free-a-rotation-without-moving-anything.md",
+      "category": "assemblies",
+      "answers": "A component is held by a mate that fixes all six degrees of freedom (a coordinate-system mate), and it needs to turn about one axis. How do I swap that mate for ones that leave the rotation free, and key another part to it, without anything moving?",
+      "keywords": [
+        "coordinate system mate",
+        "swMateCOORDINATE",
+        "mate type 20",
+        "free a rotation",
+        "release one degree of freedom",
+        "unlock rotation",
+        "carrier will not turn",
+        "component locked",
+        "replace mate",
+        "origin to origin coincident",
+        "Point1@Origin",
+        "EXTSKETCHPOINT",
+        "plane coincident",
+        "angle mate at current angle",
+        "key two parts",
+        "keyed",
+        "nothing moved",
+        "transform snapshot",
+        "differential carrier",
+        "delete mate"
+      ],
+      "api": [
+        "IModelDocExtension.SelectByID2",
+        "IAssemblyDoc.AddMate5",
+        "IFeature.GetSpecificFeature2",
+        "IMate2.Type",
+        "IMate2.Alignment",
+        "IFeature.Select2",
+        "IModelDoc2.EditDelete",
+        "IModelDoc2.EditRebuild3",
+        "IComponent2.Transform2",
+        "IFeature.GetErrorCode2",
+        "IDimension.GetSystemValue3"
+      ],
+      "language": [
+        "python"
+      ],
+      "status": "verified",
+      "verified_on": "SolidWorks 2024 SP5 (32.5.0)",
+      "majors": [
+        32
+      ],
+      "evidence": [],
+      "recipe": null,
+      "superseded_by": null
+    },
+    {
+      "id": "assemblies-17-turn-a-mechanism-with-a-temporary-drive",
+      "title": "Turn a mechanism in an existing assembly with a temporary drive mate, and put every configuration back",
+      "path": "entries/assemblies/17-turn-a-mechanism-with-a-temporary-drive.md",
+      "category": "assemblies",
+      "answers": "How do I turn one part of an existing assembly from code and see which other parts follow (does this clutch couple these shafts?), without a drive mate of my own already in it, and put everything back afterwards in every configuration?",
+      "keywords": [
+        "drive a mechanism",
+        "motion test",
+        "temporary angle mate",
+        "drive mate",
+        "what turns with what",
+        "clutch engaged",
+        "coupling check",
+        "turn a gear train from code",
+        "angle mate at current angle",
+        "SetSystemValue3 this configuration",
+        "restore positions",
+        "transform snapshot",
+        "positions changed in other configurations",
+        "configuration positions spread",
+        "re-put per configuration",
+        "drag does not carry through gear mate",
+        "IDragOperator alternative"
+      ],
+      "api": [
+        "IAssemblyDoc.AddMate5",
+        "IFeature.GetFirstDisplayDimension",
+        "IDisplayDimension.GetDimension2",
+        "IDimension.GetSystemValue3",
+        "IDimension.SetSystemValue3",
+        "IModelDoc2.EditRebuild3",
+        "IComponent2.Transform2",
+        "IModelDoc2.ShowConfiguration2",
+        "IModelDoc2.GetConfigurationNames",
+        "IModelDoc2.EditDelete",
+        "IMathUtility.CreateTransform"
+      ],
+      "language": [
+        "python"
+      ],
+      "status": "verified",
+      "verified_on": "SolidWorks 2024 SP5 (32.5.0)",
+      "majors": [
+        32
+      ],
+      "evidence": [],
+      "recipe": null,
+      "superseded_by": null
+    },
+    {
+      "id": "assemblies-18-flexible-sub-assemblies",
+      "title": "Read and set whether a sub-assembly solves as flexible, and check the mates inside it from the top",
+      "path": "entries/assemblies/18-flexible-sub-assemblies.md",
+      "category": "assemblies",
+      "answers": "How do I make a sub-assembly flexible (or rigid) from code, check the mates inside it as the top assembly solves them, and clear a warning that sticks to it?",
+      "keywords": [
+        "flexible sub-assembly",
+        "rigid sub-assembly",
+        "Solving",
+        "swComponentSolvingOption_e",
+        "swComponentFlexibleSolving",
+        "swComponentRigidSolving",
+        "make flexible from code",
+        "nested component",
+        "sub-assembly mates from the top assembly",
+        "What's Wrong sub-assembly",
+        "error 51 warning stuck",
+        "Reference",
+        "GetRootComponent3",
+        "GetChildren",
+        "nested Name2 path",
+        "mate between sub-assemblies",
+        "ReferencedConfiguration changed"
+      ],
+      "api": [
+        "IComponent2.Solving",
+        "IComponent2.FirstFeature",
+        "IComponent2.GetChildren",
+        "IConfiguration.GetRootComponent3",
+        "IModelDocExtension.GetWhatsWrong",
+        "IModelDocExtension.GetWhatsWrongCount",
+        "IFeature.GetErrorCode2",
+        "IMateEntity2.ReferenceComponent",
+        "IComponent2.ReferencedConfiguration",
+        "IComponent2.Transform2"
+      ],
+      "language": [
+        "python"
+      ],
+      "status": "partly-verified",
+      "verified_on": "SolidWorks 2024 SP5 (32.5.0), for reading and putting Solving, reading nested mates, and clearing a stuck warning; motion through a flexible sub-assembly was not demonstrated",
       "majors": [
         32
       ],
@@ -1275,11 +1551,25 @@
         "\\\\wsl.localhost",
         "UNC path",
         "carriage return",
-        "tr -d"
+        "tr -d",
+        "Start-Process",
+        "WindowStyle Hidden",
+        "PassThru",
+        "cmd.exe start title",
+        "Windows cannot find",
+        "127.0.0.1 from WSL",
+        "localhost unreachable",
+        "NAT mode",
+        "connection refused",
+        "file queue",
+        "persistent worker",
+        "hidden launch",
+        "dialog from WSL launch"
       ],
       "api": [
         "cscript",
-        "wslpath"
+        "wslpath",
+        "powershell Start-Process"
       ],
       "language": [
         "shell",
@@ -1287,8 +1577,9 @@
         "python"
       ],
       "status": "verified",
-      "verified_on": "WSL2 to SolidWorks 2026",
+      "verified_on": "WSL2 to SolidWorks 2026; launching hidden processes and a file-queue worker, WSL2 to SolidWorks 2024 SP5 (32.5.0)",
       "majors": [
+        32,
         34
       ],
       "evidence": [],
@@ -2627,7 +2918,9 @@
       "majors": [
         34
       ],
-      "evidence": [],
+      "evidence": [
+        "2026-11-24-equations-01-global-variables-from-code-python-32"
+      ],
       "recipe": null,
       "superseded_by": null
     },
@@ -2733,7 +3026,14 @@
         "cut removed nothing",
         "returns None",
         "hole",
-        "27 arguments"
+        "27 arguments",
+        "mid plane",
+        "swEndCondMidPlane",
+        "6",
+        "cut from an offset plane",
+        "relief groove",
+        "internal groove",
+        "cut a sliver returns None"
       ],
       "api": [
         "IFeatureManager.FeatureCut4"
@@ -2742,8 +3042,9 @@
         "python"
       ],
       "status": "verified",
-      "verified_on": "SolidWorks 2026 (revision 34.0.0)",
+      "verified_on": "SolidWorks 2026 (revision 34.0.0); a mid-plane cut from an offset plane on SolidWorks 2024 SP5 (32.5.0)",
       "majors": [
+        32,
         34
       ],
       "evidence": [],
@@ -3026,6 +3327,8 @@
         "twist angle",
         "radians",
         "D1ReverseTwistDir",
+        "DispatchWrapper",
+        "managed null",
         "reverse twist",
         "twist direction",
         "helix",
@@ -3053,14 +3356,19 @@
         "IMassProperty.CenterOfMass"
       ],
       "language": [
-        "python"
+        "python",
+        "csharp-standalone"
       ],
       "status": "verified",
       "verified_on": "SolidWorks 2026 (revision 34.0.0)",
       "majors": [
         34
       ],
-      "evidence": [],
+      "evidence": [
+        "2026-12-01-features-09-twisted-sweep-csharp-standalone-34-wrapper",
+        "2026-12-01-features-09-twisted-sweep-csharp-standalone-32",
+        "2026-12-01-features-09-twisted-sweep-csharp-standalone-34"
+      ],
       "recipe": null,
       "superseded_by": null
     },
@@ -3209,7 +3517,9 @@
       "majors": [
         34
       ],
-      "evidence": [],
+      "evidence": [
+        "2026-11-27-features-12-guided-loft-python-34"
+      ],
       "recipe": null,
       "superseded_by": null
     },
@@ -3233,7 +3543,14 @@
         "1024",
         "task scheduler",
         "SLDPRT",
-        "resumable"
+        "resumable",
+        "GetImportFileData",
+        "ImportStepData",
+        "3D Interconnect",
+        "MBimport",
+        "LoadFile4 never returns",
+        "LoadFile4 hangs",
+        "pywin32"
       ],
       "api": [
         "ISldWorks.LoadFile4",
@@ -3252,7 +3569,9 @@
       "majors": [
         34
       ],
-      "evidence": [],
+      "evidence": [
+        "2026-11-30-files-01-batch-convert-step-python-34-loadfile4-hang"
+      ],
       "recipe": null,
       "superseded_by": null
     },
@@ -3429,6 +3748,60 @@
       "superseded_by": null
     },
     {
+      "id": "files-06-export-loaded-solid-part-to-stl",
+      "title": "Export a loaded solid part as binary STL",
+      "path": "entries/files/06-export-loaded-solid-part-to-stl.md",
+      "category": "files",
+      "answers": "How do I export a part already loaded by a SolidWorks assembly as a binary STL without activating it?",
+      "keywords": [
+        "STL",
+        "binary STL",
+        "mesh",
+        "tessellation",
+        "loaded assembly reference",
+        "invisible part",
+        "GetTessellation",
+        "GetFacetFins",
+        "GetFinVertices",
+        "millimetres",
+        "3D printing"
+      ],
+      "api": [
+        "ISldWorks.GetOpenDocumentByName",
+        "IModelDoc2.ConfigurationManager",
+        "IConfigurationManager.ActiveConfiguration",
+        "IPartDoc.GetBodies2",
+        "IBody2.GetTessellation",
+        "ITessellation.Tessellate",
+        "ITessellation.GetFacetCount",
+        "ITessellation.GetFacetFins",
+        "ITessellation.GetFinVertices",
+        "ITessellation.GetVertexCount",
+        "ITessellation.GetVertexPoint",
+        "ITessellation.GetVertexNormal"
+      ],
+      "language": [],
+      "status": "verified",
+      "verified_on": "SolidWorks 2024 SP5 (32.5.0), C# in the SW-Agent worker",
+      "majors": [
+        32
+      ],
+      "evidence": [],
+      "recipe": {
+        "path": "entries/files/06-export-loaded-solid-part-to-stl.csx",
+        "status": "verified",
+        "majors": [
+          32
+        ],
+        "evidence": [
+          "2026-11-22-files-06-export-loaded-solid-part-to-stl-csharp-32",
+          "2026-11-22-files-06-export-loaded-solid-part-to-stl-csharp-32-smoke",
+          "2026-11-22-files-06-export-loaded-solid-part-to-stl-csharp-32-preflight"
+        ]
+      },
+      "superseded_by": null
+    },
+    {
       "id": "files-06-import-standalone-step-part",
       "title": "Import a standalone AP214 STEP solid as a new native part",
       "path": "entries/files/06-import-standalone-step-part.md",
@@ -3457,6 +3830,56 @@
         34
       ],
       "evidence": [],
+      "recipe": null,
+      "superseded_by": null
+    },
+    {
+      "id": "files-07-export-a-part-to-stl-natively",
+      "title": "Export a part to STL with SolidWorks' own translator",
+      "path": "entries/files/07-export-a-part-to-stl-natively.md",
+      "category": "files",
+      "answers": "How do I save a part as STL through SolidWorks' native Save As from code, and why did I get one STL per assembly component instead?",
+      "keywords": [
+        "STL",
+        "native STL export",
+        "SaveAs3",
+        "save as STL",
+        "binary STL",
+        "3D printing",
+        "active document",
+        "ActivateDoc",
+        "ActiveDoc",
+        "one STL per assembly component",
+        "in-context reference",
+        "hidden assembly",
+        "DispatchEx",
+        "separate instance",
+        "STEP export",
+        "millimetres",
+        "positive space"
+      ],
+      "api": [
+        "IModelDoc2.SaveAs3",
+        "ISldWorks.OpenDoc",
+        "ISldWorks.ActivateDoc",
+        "ISldWorks.ActiveDoc",
+        "ISldWorks.GetDocuments",
+        "ISldWorks.CloseDoc",
+        "ISldWorks.CloseAllDocuments",
+        "ISldWorks.GetProcessID",
+        "ISldWorks.ExitApp"
+      ],
+      "language": [
+        "python"
+      ],
+      "status": "verified",
+      "verified_on": "SolidWorks 2026 (34.0.0), Python (pywin32 dynamic dispatch), in a separate instance started with DispatchEx",
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-04-files-07-export-a-part-to-stl-natively-python-34"
+      ],
       "recipe": null,
       "superseded_by": null
     },
@@ -4101,6 +4524,86 @@
       "superseded_by": null
     },
     {
+      "id": "reading-17-read-exact-b-spline-geometry",
+      "title": "Read a face's exact B-spline surface and an edge's B-spline curve back over COM",
+      "path": "entries/reading/17-read-exact-b-spline-geometry.md",
+      "category": "reading",
+      "answers": "How do I read a face's exact B-spline surface and an edge's B-spline curve (degrees, knots, control points, weights) back from SolidWorks over COM?",
+      "keywords": [
+        "GetBSurfParams3",
+        "Parameterization2",
+        "VP0",
+        "IBSurfParamData",
+        "GetControlPoints",
+        "ControlPointRowCount",
+        "ControlPointColumnCount",
+        "UKnots",
+        "VKnots",
+        "GetBCurveParams5",
+        "ISplineParamData",
+        "GetKnotPoints",
+        "GetCurveParams3",
+        "ICurveParamData",
+        "B-spline",
+        "NURBS",
+        "poles",
+        "control points",
+        "knots",
+        "exact geometry",
+        "read surface back",
+        "read curve back",
+        "compare with STEP",
+        "Open CASCADE",
+        "0x800706BE",
+        "remote procedure call failed",
+        "empty array",
+        "1-based"
+      ],
+      "api": [
+        "ISurface.Parameterization2",
+        "ISurface.GetBSurfParams3",
+        "IBSurfParamData.UOrder",
+        "IBSurfParamData.VOrder",
+        "IBSurfParamData.ControlPointRowCount",
+        "IBSurfParamData.ControlPointColumnCount",
+        "IBSurfParamData.ControlPointDimension",
+        "IBSurfParamData.UPeriodicity",
+        "IBSurfParamData.VPeriodicity",
+        "IBSurfParamData.UKnots",
+        "IBSurfParamData.VKnots",
+        "IBSurfParamData.GetControlPoints",
+        "ICurve.GetEndParams",
+        "ICurve.GetBCurveParams5",
+        "ISplineParamData.Dimension",
+        "ISplineParamData.Order",
+        "ISplineParamData.Periodic",
+        "ISplineParamData.ControlPointsCount",
+        "ISplineParamData.KnotPointsCount",
+        "ISplineParamData.GetControlPoints",
+        "ISplineParamData.GetKnotPoints",
+        "IEdge.GetCurveParams3",
+        "ICurveParamData.UMinValue",
+        "ICurveParamData.UMaxValue",
+        "ICurveParamData.Sense",
+        "ICurveParamData.StartPoint",
+        "ICurveParamData.EndPoint",
+        "ISurface.Evaluate"
+      ],
+      "language": [
+        "python"
+      ],
+      "status": "verified",
+      "verified_on": "SolidWorks 2026 (34.1.1), Python over pywin32, late-bound",
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ],
+      "recipe": null,
+      "superseded_by": null
+    },
+    {
       "id": "sketches-01-2d-sketch-as-vba",
       "title": "Generate a 2D sketch as a VBA macro",
       "path": "entries/sketches/01-2d-sketch-as-vba.md",
@@ -4242,7 +4745,8 @@
         "GetDimension2",
         "FullName",
         "swInputDimValOnCreate",
-        "dimension dialog"
+        "dimension dialog",
+        "line length"
       ],
       "api": [
         "IModelDocExtension.AddDimension2",
@@ -4258,7 +4762,7 @@
         "python"
       ],
       "status": "partly-verified",
-      "verified_on": "SolidWorks 2026 (revision 34.0.0)",
+      "verified_on": "Python on SolidWorks 2026 (34.0.0). C# line length on SolidWorks 2024 (32.5.0) and 2026 (34.0.0).",
       "majors": [
         34
       ],
@@ -4508,7 +5012,10 @@
         "zero curvature at spline end",
         "wedge nose",
         "six decimals",
-        "not planar"
+        "not planar",
+        "winglet",
+        "one loft through a bend",
+        "71 sections"
       ],
       "api": [],
       "language": [],
@@ -4517,7 +5024,9 @@
       "majors": [
         34
       ],
-      "evidence": [],
+      "evidence": [
+        "2026-11-27-surfacing-03-how-a-loft-fills-between-profiles-python-34"
+      ],
       "recipe": null,
       "superseded_by": null
     },
@@ -4582,6 +5091,66 @@
         34
       ],
       "evidence": [],
+      "recipe": null,
+      "superseded_by": null
+    },
+    {
+      "id": "surfacing-05-replace-an-imported-body-in-place",
+      "title": "Replace the body of an imported surface feature in place, so the features built on its faces follow",
+      "path": "entries/surfacing/05-replace-an-imported-body-in-place.md",
+      "category": "surfacing",
+      "answers": "How do I swap the body inside an imported or CreateFeatureFromBody3 surface feature for a new one from code, so offset surfaces, sketches and the knit built on its faces follow the new geometry instead of breaking?",
+      "keywords": [
+        "SetBody2",
+        "ApplyUserIds",
+        "SetFaceId",
+        "GetFaceId",
+        "face ID",
+        "user face ID",
+        "CreateFeatureFromBody3",
+        "Copy2",
+        "PreserveFaceIDs",
+        "replace body",
+        "swap body",
+        "replace imported body",
+        "update imported geometry",
+        "RefSurface",
+        "Surface-Imported",
+        "child features",
+        "dangling",
+        "re-attach",
+        "knit",
+        "SewRefSurface",
+        "OffsetRefSurface",
+        "EditRollback",
+        "delete and re-insert",
+        "wing tip cap"
+      ],
+      "api": [
+        "IFeature.SetBody2",
+        "IFace2.SetFaceId",
+        "IFace2.GetFaceId",
+        "IPartDoc.CreateFeatureFromBody3",
+        "IBody2.Copy2",
+        "ISldWorks.LoadFile4",
+        "ISldWorks.GetImportFileData",
+        "IFeatureManager.EditRollback",
+        "IFeature.IsRolledBack",
+        "IModelDoc2.ForceRebuild3",
+        "IModelDocExtension.DeleteSelection2"
+      ],
+      "language": [
+        "csharp-standalone"
+      ],
+      "status": "verified",
+      "verified_on": "SolidWorks 2026 SP1.1 (34.1.1), C# snippets compiled and run in the SW-Agent worker, 2026-12-01",
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34",
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34-stamp"
+      ],
       "recipe": null,
       "superseded_by": null
     }

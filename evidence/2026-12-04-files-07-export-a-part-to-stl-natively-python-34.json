@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-04-files-07-export-a-part-to-stl-natively-python-34",
+  "subject": "files-07-export-a-part-to-stl-natively",
+  "language": "python",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-04",
+  "method": "probe",
+  "result": "pass",
+  "scope": "full",
+  "observed": "Separate instance started with DispatchEx (RevisionNumber 34.0.0) while a 32.5.0 session ran. Eight parts exported in sequence with IModelDoc2.SaveAs3(path, 0, 3): every call returned 0. Each STEP held one MANIFOLD_SOLID_BREP of its own part. The third part had an in-context reference to an assembly; opening it loaded 10 documents including the assembly. From the next part on, ActiveDoc was the assembly before both calls, and each of the five STL calls wrote 12 '<stem> - <component>-<n>.STL' files and nothing at the requested path. After ActivateDoc(title) with ActiveDoc's title checked, each STL call wrote one binary STL (1404-6264 triangles, length 84 + 50 x count) in millimetres, with each negative-minimum axis shifted to 0. CloseDoc on a part the loaded assembly referenced left it open. A replay probe logging GetDocuments and ActiveDoc reproduced the per-component output for all five parts. The entry's code, run verbatim on two parts (the in-context part first), wrote one STEP and one STL per part, no per-component files, and left no SLDWORKS process."
+}

@@ -238,6 +238,8 @@ The recipe writes the approved standalone part to the specified STEP leaf as AP2
 
 ## See also
 
+- [files/06 — Export a loaded solid part as binary STL](06-export-loaded-solid-part-to-stl.md)
+- [files/07 — Export a part to STL with SolidWorks' own translator](07-export-a-part-to-stl-natively.md) — the same `SaveAs3` writes STEP from the document but STL from the active one
 - [files/01 — Batch-convert STEP](01-batch-convert-step.md) — STEP in, and the same `SaveAs` with error codes
 - [reading/14 — The journal records API calls](../reading/14-the-journal-records-api-calls.md) — this export shows up there as `Part.Save3`
 - [documents/02 — Save as, and close](../documents/02-save-as-and-close.md) — a save-as without copy renames the document
@@ -247,3 +249,4 @@ The recipe writes the approved standalone part to the specified STEP leaf as AP2
 - [surfacing/04 — Cap a refused loft into a solid](../surfacing/04-cap-a-refused-loft-into-a-solid.md) — the knit that carries a capped loft's body
 - [curves/08 — Rebuild once, at the end](../curves/08-rebuild-once-at-the-end.md) — restore in a `finally`
 - [GOTCHAS §62](../../GOTCHAS.md)
+- [reading/17 — Read exact B-spline geometry](../reading/17-read-exact-b-spline-geometry.md) — the same surfaces read over COM, identical to this STEP's

@@ -3,13 +3,13 @@ schema: 2
 id: files-01-batch-convert-step
 title: Batch-convert a tree of STEP files to SolidWorks parts
 answers: "How do I import a folder of STEP files and save each one as a SolidWorks part?"
-keywords: [STEP, stp, neutral format, import, batch convert, LoadFile4, OpenDoc6, error 2097152, swFileRequiresRepairError, swInvalidFileTypeError, 1024, task scheduler, SLDPRT, resumable]
+keywords: [STEP, stp, neutral format, import, batch convert, LoadFile4, OpenDoc6, error 2097152, swFileRequiresRepairError, swInvalidFileTypeError, 1024, task scheduler, SLDPRT, resumable, GetImportFileData, ImportStepData, 3D Interconnect, MBimport, LoadFile4 never returns, LoadFile4 hangs, pywin32]
 api: [ISldWorks.LoadFile4, ISldWorks.CloseDoc, ISldWorks.SetUserPreferenceToggle, IModelDoc2.GetType, IModelDoc2.SaveAs3, IModelDocExtension.SaveAs]
 language: [vba, csharp-standalone]
 status: partly-verified
 verified_on: SolidWorks 2026 SP1.1 for the C# converter; the VBA macro is the same sequence with a different save call and was not run end to end
 majors: [34]
-evidence: []
+evidence: [2026-11-30-files-01-batch-convert-step-python-34-loadfile4-hang]
 recipe_status: null
 recipe_evidence: []
 superseded_by: null
@@ -63,6 +63,19 @@ SetToggle(swUserPreferenceToggle_e.swImportNeutralRunDiagnostics, false);
 SetToggle(swUserPreferenceToggle_e.swForceEnableImportDiagnosis, false);
 SetInt(swUserPreferenceIntegerValue_e.swImportCheckAndRepair, 0);
 ```
+
+**From Python, `LoadFile4` may never return.** On SolidWorks 2026 SP1.1, pywin32
+calls of the call above, `LoadFile4(path, "r", Nothing, err)` (a failed run is
+recorded in this entry's evidence), imported the file and then blocked
+for good, and the next import after an abandoned call crashed SolidWorks. The
+same import from compiled C#, passing the `ImportStepData` that
+`ISldWorks.GetImportFileData(path)` returns instead of `Nothing`, returned in
+2.2-5.6 s every time ([GOTCHAS §130](../../GOTCHAS.md)). And with 3D Interconnect on
+(the default), a STEP comes in as a linked `MBimport` feature rather than a
+plain imported body ([GOTCHAS §131](../../GOTCHAS.md)); a batch that only saves
+the result may not care, code that works on the imported body does. Both
+observations are from STEP files of single sheet bodies, written up in
+[surfacing/05](../surfacing/05-replace-an-imported-body-in-place.md).
 
 `OpenDoc7` is not an alternative either: it rejects neutral formats outright.
 `GetOpenDocSpec` on a `.step` returns `DocumentType = -1` and `spec.Error = 1024`
@@ -233,6 +246,7 @@ the interop enum:
 
 ## See also
 
+- [files/06 — Export a loaded solid part as binary STL](06-export-loaded-solid-part-to-stl.md)
 - [connect/01 — Attach from VBScript](../connect/01-attach-from-vbscript.md) —
   and why it cannot be used for this
 - [connect/06 — One apartment thread](../connect/06-one-apartment-thread.md)
@@ -241,7 +255,8 @@ the interop enum:
   STEP import has none of
 - [files/03 — Upgrade a file version](03-upgrade-file-version.md)
 - [reading/01 — Dependencies of a closed file](../reading/01-dependencies-of-a-closed-file.md)
-- [GOTCHAS §20, §21, §22](../../GOTCHAS.md)
+- [GOTCHAS §20, §21, §22, §130, §131](../../GOTCHAS.md)
+- [surfacing/05 — Replace an imported body in place](../surfacing/05-replace-an-imported-body-in-place.md) — `LoadFile4` with `GetImportFileData`'s data from C#, and working on the imported body afterwards
 - [documents/02 — Save as, and close](../documents/02-save-as-and-close.md) —
   `CloseDoc` without a prompt, and what `SaveAs3` returned
 - [files/04 — Export a body to STEP](04-export-a-body-to-step.md) — the other direction: writing STEP

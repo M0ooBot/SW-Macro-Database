@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "preamble": "Every SolidWorks API member used anywhere in this collection, what interface it\nlives on, and whether it has been observed working. Sorted by interface.\n\n**Verified** = run against a real SolidWorks and the result observed.\n**Unverified** = well-formed against the documented surface, never executed.\n\n\"SW 2026 (34.0.0)\" rows come from one probe run (20260914-180426, 33 of 33\nprobes passed) whose code and results are in\n[`code/python/gear_generator/probe/`](code/python/gear_generator/probe/harness.py).\nThey were written from the probe's `--ledger` output and then checked against\nthe probe code: a member a probe listed but never invoked is not marked\nverified. `FixComponent` was not invoked in that run; it was verified in the\nrerun 20260914-183429 (33 of 33 passed), whose results sit beside the first. See [connect/11](entries/connect/11-probe-an-api-member-on-a-live-session.md).\n\nRows marked \"dev runs 2026-09-15\" come from three later development runs of\nthe same probe on SolidWorks 2026 (revision 34.0.0): 20260915-015506,\n20260915-020933 and 20260915-022314, the last passing all 41 probes it ran.\nTheir excerpts are in\n[`probe-log-excerpts-20260915.txt`](code/python/gear_generator/probe/results/probe-log-excerpts-20260915.txt).\nAs before, a member a probe listed but never reached is left unverified.\n\nRows marked \"helical runs 2026-09-15\" come from two full runs of the same\nprobe on SolidWorks 2026 (revision 34.0.0): 20260915-002812, 43 of 43 probes\npassed, after helical and herringbone gears were added, and 20260915-023929,\n54 of 54, after internal, crossed and bevel gears. Their reports and JSON sit\nbeside the earlier results, with the user's documents and profile path\nreplaced by placeholders, and `latest.json` is now 20260915-023929.\n\nRows marked \"Airfoil Converter 2026-09-16\" come from that tool's lofting and\npolling work on SolidWorks 2026, from Python over pywin32: a loft built from\ncode reproduced the user's hand-made loft, its lofts were written to STEP and\nmeasured, and a stutter was traced to the poll. The evidence is in\n[features/12](entries/features/12-guided-loft.md),\n[surfacing/03](entries/surfacing/03-how-a-loft-fills-between-profiles.md),\n[files/04](entries/files/04-export-a-body-to-step.md) and\n[reading/11](entries/reading/11-cheap-change-detection.md). A member that is\nin that code but whose result nobody recorded stays unverified; its tests run\nagainst a fake SolidWorks only.\n\nRows marked \"Airfoil Converter 2026-09-22\" come from a day of experiments on\nSolidWorks 2026 SP0.0 (revision 34.0.0), Windows, Python 3.13 with pywin32,\ndriving a save-as copy of a **real 397-feature part** (six lofts through about\n33 guide curves each, plus splits, inserts and mirrors). Fifty-two numbered\nexperiments, each with its log; the findings are written up in\n[curves/12](entries/curves/12-roll-the-tree-back-before-reloading.md),\n[surfacing/04](entries/surfacing/04-cap-a-refused-loft-into-a-solid.md),\n[reading/12](entries/reading/12-snapshot-suppression-before-you-suppress.md),\n[reading/13](entries/reading/13-measure-a-wall-between-two-bodies.md) and the\nupdates to [curves/06](entries/curves/06-composite-curve.md),\n[curves/08](entries/curves/08-rebuild-once-at-the-end.md) and\n[surfacing/03](entries/surfacing/03-how-a-loft-fills-between-profiles.md). They\nwere carried into the Airfoil Converter's v1.6 and v1.7 releases (commits\nf63df5d, 0db0d66, 8566952, a2c1914, 1bdec01, 7caf687, 8555d5f). A member that\nwas tried and refused is recorded as refused rather than left out.\n\nRows marked \"SW 2024 (32.5.0), 2026-10-01\" come from one session on SolidWorks 2024 SP5 (revision\n32.5.0), Windows Python 3.13 with pywin32 launched from WSL, attached through\nthe ROT moniker, reading a user's open parts and removing one appearance. The\nevidence is in\n[appearance/01](entries/appearance/01-read-and-remove-a-part-appearance.md).\nA member found to exist with `GetIDsOfNames` but never run is unverified.\n\nRows marked \"tier 7/8 2026-11-13/14\" come from the Gear-Generator probe's tiers 7 and 8 and\nits end-to-end checks, run on SolidWorks 2026 (revisions 34.0.0 and 34.1.1) and\nSolidWorks 2024 SP5 (32.5.0) on 2026-11-13 and 2026-11-14, Python over pywin32\nlate binding: a skeleton part with an assembly of fixed components, which\nrebuild marks what modified, and gear trains mated so they turn. The evidence is\nin [assemblies/10](entries/assemblies/10-mate-a-gear-train-that-turns.md),\n[assemblies/11](entries/assemblies/11-change-a-mated-gear-train.md),\n[assemblies/12](entries/assemblies/12-rebuild-scope-and-the-save-flag.md),\n[reading/16](entries/reading/16-measure-between-two-selections.md) and the\nadditions to assemblies/01, 02, 05, 06 and documents/02. The decisive runs are\n2026 34.1.1 full run 20261114-081921 and runs 20261114-095421 and\n20261114-105135, and 2024 SP5 runs 20261114-071324, 20261114-073328,\n20261114-102300 and 20261114-111150, each in a SolidWorks\nstarted fresh for it; an earlier 2024 run (20261114-040636) that shared its\nsession with an assembly SolidWorks could not close is superseded by them. The\nresult files stay in the Gear-Generator repository.\n",
+  "preamble": "Every SolidWorks API member used anywhere in this collection, what interface it\nlives on, and whether it has been observed working. Sorted by interface.\n\n**Verified** = run against a real SolidWorks and the result observed.\n**Unverified** = well-formed against the documented surface, never executed.\n\n\"SW 2026 (34.0.0)\" rows come from one probe run (20260914-180426, 33 of 33\nprobes passed) whose code and results are in\n[`code/python/gear_generator/probe/`](code/python/gear_generator/probe/harness.py).\nThey were written from the probe's `--ledger` output and then checked against\nthe probe code: a member a probe listed but never invoked is not marked\nverified. `FixComponent` was not invoked in that run; it was verified in the\nrerun 20260914-183429 (33 of 33 passed), whose results sit beside the first. See [connect/11](entries/connect/11-probe-an-api-member-on-a-live-session.md).\n\nRows marked \"dev runs 2026-09-15\" come from three later development runs of\nthe same probe on SolidWorks 2026 (revision 34.0.0): 20260915-015506,\n20260915-020933 and 20260915-022314, the last passing all 41 probes it ran.\nTheir excerpts are in\n[`probe-log-excerpts-20260915.txt`](code/python/gear_generator/probe/results/probe-log-excerpts-20260915.txt).\nAs before, a member a probe listed but never reached is left unverified.\n\nRows marked \"helical runs 2026-09-15\" come from two full runs of the same\nprobe on SolidWorks 2026 (revision 34.0.0): 20260915-002812, 43 of 43 probes\npassed, after helical and herringbone gears were added, and 20260915-023929,\n54 of 54, after internal, crossed and bevel gears. Their reports and JSON sit\nbeside the earlier results, with the user's documents and profile path\nreplaced by placeholders, and `latest.json` is now 20260915-023929.\n\nRows marked \"Airfoil Converter 2026-09-16\" come from that tool's lofting and\npolling work on SolidWorks 2026, from Python over pywin32: a loft built from\ncode reproduced the user's hand-made loft, its lofts were written to STEP and\nmeasured, and a stutter was traced to the poll. The evidence is in\n[features/12](entries/features/12-guided-loft.md),\n[surfacing/03](entries/surfacing/03-how-a-loft-fills-between-profiles.md),\n[files/04](entries/files/04-export-a-body-to-step.md) and\n[reading/11](entries/reading/11-cheap-change-detection.md). A member that is\nin that code but whose result nobody recorded stays unverified; its tests run\nagainst a fake SolidWorks only.\n\nRows marked \"Airfoil Converter 2026-09-22\" come from a day of experiments on\nSolidWorks 2026 SP0.0 (revision 34.0.0), Windows, Python 3.13 with pywin32,\ndriving a save-as copy of a **real 397-feature part** (six lofts through about\n33 guide curves each, plus splits, inserts and mirrors). Fifty-two numbered\nexperiments, each with its log; the findings are written up in\n[curves/12](entries/curves/12-roll-the-tree-back-before-reloading.md),\n[surfacing/04](entries/surfacing/04-cap-a-refused-loft-into-a-solid.md),\n[reading/12](entries/reading/12-snapshot-suppression-before-you-suppress.md),\n[reading/13](entries/reading/13-measure-a-wall-between-two-bodies.md) and the\nupdates to [curves/06](entries/curves/06-composite-curve.md),\n[curves/08](entries/curves/08-rebuild-once-at-the-end.md) and\n[surfacing/03](entries/surfacing/03-how-a-loft-fills-between-profiles.md). They\nwere carried into the Airfoil Converter's v1.6 and v1.7 releases (commits\nf63df5d, 0db0d66, 8566952, a2c1914, 1bdec01, 7caf687, 8555d5f). A member that\nwas tried and refused is recorded as refused rather than left out.\n\nRows marked \"SW 2024 (32.5.0), 2026-10-01\" come from one session on SolidWorks 2024 SP5 (revision\n32.5.0), Windows Python 3.13 with pywin32 launched from WSL, attached through\nthe ROT moniker, reading a user's open parts and removing one appearance. The\nevidence is in\n[appearance/01](entries/appearance/01-read-and-remove-a-part-appearance.md).\nA member found to exist with `GetIDsOfNames` but never run is unverified.\n\nRows marked \"tier 7/8 2026-11-13/14\" come from the Gear-Generator probe's tiers 7 and 8 and\nits end-to-end checks, run on SolidWorks 2026 (revisions 34.0.0 and 34.1.1) and\nSolidWorks 2024 SP5 (32.5.0) on 2026-11-13 and 2026-11-14, Python over pywin32\nlate binding: a skeleton part with an assembly of fixed components, which\nrebuild marks what modified, and gear trains mated so they turn. The evidence is\nin [assemblies/10](entries/assemblies/10-mate-a-gear-train-that-turns.md),\n[assemblies/11](entries/assemblies/11-change-a-mated-gear-train.md),\n[assemblies/12](entries/assemblies/12-rebuild-scope-and-the-save-flag.md),\n[reading/16](entries/reading/16-measure-between-two-selections.md) and the\nadditions to assemblies/01, 02, 05, 06 and documents/02. The decisive runs are\n2026 34.1.1 full run 20261114-081921 and runs 20261114-095421 and\n20261114-105135, and 2024 SP5 runs 20261114-071324, 20261114-073328,\n20261114-102300 and 20261114-111150, each in a SolidWorks\nstarted fresh for it; an earlier 2024 run (20261114-040636) that shared its\nsession with an assembly SolidWorks could not close is superseded by them. The\nresult files stay in the Gear-Generator repository.\n\nRows marked \"SW 2024 (32.5.0), 2026-11-16\" come from one session on SolidWorks 2024 SP5\n(revision 32.5.0) on 2026-11-15 and 2026-11-16, Windows Python 3.13 with pywin32\nlate binding launched from WSL, editing and checking assemblies a person had\nbuilt: a planetary gearbox with sliding dog-clutch sleeves in four\nconfigurations, a bevel differential with a locking collar in three, and a top\nassembly holding such sub-assemblies, flexible. The evidence is in\n[assemblies/16](entries/assemblies/16-free-a-rotation-without-moving-anything.md),\n[assemblies/17](entries/assemblies/17-turn-a-mechanism-with-a-temporary-drive.md),\n[assemblies/18](entries/assemblies/18-flexible-sub-assemblies.md) and the\nadditions to assemblies/01, 02, 03, 05, 09, 10, 12 and 13, features/02 and\nconnect/10. Its scripts and their output are not kept in this repo; the\nentries quote them.\n",
   "sections": [
     {
       "title": "ISldWorks (the application)",
@@ -131,6 +131,10 @@
       "note": null
     },
     {
+      "title": "IConcentricMateFeatureData (from `IFeature.GetDefinition` on a `MateConcentric`)",
+      "note": null
+    },
+    {
       "title": "IMateEntity2 (from `IMate2.MateEntity(i)`)",
       "note": null
     },
@@ -180,6 +184,14 @@
     },
     {
       "title": "Body faces (from `IPartDoc.GetBodies2` and `IBody2.GetFaces`)",
+      "note": null
+    },
+    {
+      "title": "Solid body tessellation for binary STL",
+      "note": null
+    },
+    {
+      "title": "Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)",
       "note": null
     },
     {
@@ -438,14 +450,18 @@
       "members": [
         "ISldWorks.GetUserPreferenceIntegerValue"
       ],
-      "form": "`GetUserPreferenceIntegerValue`",
-      "purpose": "Read an integer option before changing it, so it can be restored. Used by the `convert-step` script",
+      "form": "`GetUserPreferenceIntegerValue(pref)`",
+      "purpose": "Read an integer option before changing it, so it can be restored. Used by the `convert-step` script. Read `75` `swStepAP` as **203** (AP203) and `142` `swStepExportPreference` as **0** on the installation tested",
       "on": null,
-      "status": "unverified",
-      "note": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-27",
       "provenance": null,
-      "languages": [],
-      "majors": [],
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
       "evidence": []
     },
     {
@@ -596,6 +612,50 @@
       "section": "ISldWorks (the application)",
       "interface": "ISldWorks",
       "members": [
+        "ISldWorks.ActivateDoc"
+      ],
+      "form": "`ActivateDoc(title)`",
+      "purpose": "Made an invisible, loaded part the active document (`ActiveDoc` title matched) in a hidden instance; needed before a native STL export",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), pywin32, 2026-12-04",
+      "provenance": "2026-12-04",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-04-files-07-export-a-part-to-stl-natively-python-34"
+      ]
+    },
+    {
+      "section": "ISldWorks (the application)",
+      "interface": "ISldWorks",
+      "members": [
+        "ISldWorks.OpenDoc"
+      ],
+      "form": "`OpenDoc(path, 1)` on a part already loaded through an assembly",
+      "purpose": "Returned the loaded part but **did not activate it**; `ActiveDoc` stayed the assembly. Opening a part with an in-context reference loaded that assembly and its components invisibly",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), pywin32, 2026-12-04",
+      "provenance": "2026-12-04",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-04-files-07-export-a-part-to-stl-natively-python-34"
+      ]
+    },
+    {
+      "section": "ISldWorks (the application)",
+      "interface": "ISldWorks",
+      "members": [
         "ISldWorks.GetUserPreferenceToggle",
         "ISldWorks.SetUserPreferenceToggle"
       ],
@@ -726,6 +786,26 @@
       "section": "ISldWorks (the application)",
       "interface": "ISldWorks",
       "members": [
+        "ISldWorks.OpenDoc6"
+      ],
+      "form": "`OpenDoc6(path, 1, 1 + 2, \"\", out errors, out warnings)` on a closed part",
+      "purpose": "`2` = `swOpenDocOptions_ReadOnly`, with `1` silent: returned the document, and `IsOpenedReadOnly` then read `True`; its error and warning outs were not read. For a part someone is to look at without changing it",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-27",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "ISldWorks (the application)",
+      "interface": "ISldWorks",
+      "members": [
         "ISldWorks.CloseDoc",
         "ISldWorks.QuitDoc"
       ],
@@ -760,6 +840,118 @@
         34
       ],
       "evidence": []
+    },
+    {
+      "section": "ISldWorks (the application)",
+      "interface": "ISldWorks",
+      "members": [
+        "ISldWorks.OpenDoc7",
+        "ISldWorks.GetOpenDocSpec"
+      ],
+      "form": "`OpenDoc7(spec)` with `GetOpenDocSpec(path)` and `spec.Silent = True`",
+      "purpose": "Open a saved copy silently; returned the document",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 (32.5.0), 2026-11-16",
+      "provenance": "2026-11-16",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "ISldWorks (the application)",
+      "interface": "ISldWorks",
+      "members": [
+        "ISldWorks.LoadFile4",
+        "ISldWorks.GetImportFileData"
+      ],
+      "form": "`LoadFile4(path, \"r\", GetImportFileData(path), ref err)`, compiled C#",
+      "purpose": "Import a STEP of one sheet body. With 3D Interconnect off it made `Surface-Imported1`, type `RefSurface`; returned in 2.2-5.6 s on all 28 calls ([surfacing/05](entries/surfacing/05-replace-an-imported-body-in-place.md), GOTCHAS §131)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34",
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34-stamp"
+      ]
+    },
+    {
+      "section": "ISldWorks (the application)",
+      "interface": "ISldWorks",
+      "members": [
+        "ISldWorks.LoadFile4"
+      ],
+      "form": "`LoadFile4(path, \"r\", Nothing, err)` from pywin32",
+      "purpose": "Made the part, then **never returned** (late- and early-bound, three times); the next `LoadFile4` after an abandoned one answered error 1 and SolidWorks crashed (GOTCHAS §130)",
+      "on": null,
+      "status": "fails",
+      "note": "Observed three times, SW 2026 SP1.1 (34.1.1), 2026-11-30",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-30-files-01-batch-convert-step-python-34-loadfile4-hang"
+      ]
+    },
+    {
+      "section": "ISldWorks (the application)",
+      "interface": "ISldWorks",
+      "members": [
+        "ISldWorks.GetImportFileData",
+        "IImportStepData.MapConfigurationData"
+      ],
+      "form": "`GetImportFileData(path)`, then `MapConfigurationData = false`",
+      "purpose": "For a `.step` path returned an `IImportStepData` (`ImportStepData` in C#); passed on to `LoadFile4` as its import data",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34"
+      ]
+    },
+    {
+      "section": "ISldWorks (the application)",
+      "interface": "ISldWorks",
+      "members": [
+        "ISldWorks.GetProcessID"
+      ],
+      "form": "`GetProcessID()`",
+      "purpose": "SolidWorks' Windows process id; matched the running process",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34"
+      ]
     },
     {
       "section": "IModelDoc2 (a part, assembly or drawing)",
@@ -1347,6 +1539,28 @@
       "section": "IModelDoc2 (a part, assembly or drawing)",
       "interface": "IModelDoc2",
       "members": [
+        "IModelDoc2.SaveAs3"
+      ],
+      "form": "`SaveAs3(path.STL / path.STEP, 0, 3)` on a part",
+      "purpose": "Silent copy export, format from the extension; returned `0`. **STL exports the active document**, not the one called on: with a loaded assembly active it wrote one STL per component and nothing at `path`; STEP exported the part itself ([files/07](entries/files/07-export-a-part-to-stl-natively.md), GOTCHAS §133)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), pywin32, 2026-12-04",
+      "provenance": "2026-12-04",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-04-files-07-export-a-part-to-stl-natively-python-34"
+      ]
+    },
+    {
+      "section": "IModelDoc2 (a part, assembly or drawing)",
+      "interface": "IModelDoc2",
+      "members": [
         "IModelDoc2.GetEquationMgr"
       ],
       "form": "`GetEquationMgr`",
@@ -1396,6 +1610,96 @@
         34
       ],
       "evidence": []
+    },
+    {
+      "section": "IModelDoc2 (a part, assembly or drawing)",
+      "interface": "IModelDoc2",
+      "members": [
+        "IModelDoc2.AddDimension2"
+      ],
+      "form": "`AddDimension2(.020, .025, 0)` with one horizontal sketch line selected",
+      "purpose": "In a new part with the dimension-value prompt disabled, returned a display dimension for a 25 mm line. The closed sketch had one display dimension whose system value read 0.025 m.",
+      "on": null,
+      "status": "verified",
+      "note": "Verified in C# on SW 2024 (32.5.0) and 2026 (34.0.0)",
+      "provenance": "2026-12-01",
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        32,
+        34
+      ],
+      "evidence": [
+        "2026-12-01-sketches-04-dimensions-csharp-32",
+        "2026-12-01-sketches-04-dimensions-csharp-34"
+      ]
+    },
+    {
+      "section": "IModelDoc2 (a part, assembly or drawing)",
+      "interface": "IModelDoc2",
+      "members": [
+        "IModelDoc2.AddDimension2"
+      ],
+      "form": "`AddDimension2(x, y, z)` on a **hidden** part in sketch edit",
+      "purpose": "Crashed SolidWorks in `slduiu.dll` (0xc0000005); the caller got `com_error` -2147417851 after ~12 s. Never run it on an invisible document, nor on a part an open assembly uses (GOTCHAS §120)",
+      "on": null,
+      "status": "fails",
+      "note": "Fails: crashed SolidWorks, SW 2024 SP5 (32.5.0), 2026-11-26",
+      "provenance": "2026-11-26",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": [
+        "2026-11-26-assemblies-15-edit-a-part-the-open-assembly-uses-python-32-b"
+      ]
+    },
+    {
+      "section": "IModelDoc2 (a part, assembly or drawing)",
+      "interface": "IModelDoc2",
+      "members": [
+        "IModelDoc2.EditSketch"
+      ],
+      "form": "`EditSketch` with the sketch feature selected (`Select2(False, 0)`), on a hidden part",
+      "purpose": "Entered the sketch: `GetActiveSketch2` returned it. On a part an open assembly uses this rolls the part back and can lock the assembly (GOTCHAS §120)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 SP5 (32.5.0), 2026-11-26",
+      "provenance": "2026-11-26",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": [
+        "2026-11-26-assemblies-15-edit-a-part-the-open-assembly-uses-python-32-b"
+      ]
+    },
+    {
+      "section": "IModelDoc2 (a part, assembly or drawing)",
+      "interface": "IModelDoc2",
+      "members": [
+        "IModelDoc2.GetActiveSketch2"
+      ],
+      "form": "`GetActiveSketch2`",
+      "purpose": "The sketch being edited, or `None`. Check it is `None` on every part you touched before handing back (GOTCHAS §120)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 SP5 (32.5.0), 2026-11-26",
+      "provenance": "2026-11-26",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": [
+        "2026-11-26-assemblies-15-edit-a-part-the-open-assembly-uses-python-32-b"
+      ]
     },
     {
       "section": "IModelDoc2 (a part, assembly or drawing)",
@@ -1672,6 +1976,166 @@
         34
       ],
       "evidence": []
+    },
+    {
+      "section": "IModelDoc2 (a part, assembly or drawing)",
+      "interface": "IModelDoc2",
+      "members": [
+        "IModelDoc2.ReloadOrReplace"
+      ],
+      "form": "`ReloadOrReplace(False, \"\", True)`",
+      "purpose": "Reload from the file, discarding changes (`ReadOnly`, `ReplaceFileName`, `DiscardChanges`, names from `sldworks.tlb`). Returned 0 and the document read `GetSaveFlag` `False`; used to drop the marks a full rebuild left on 20 untouched documents (GOTCHAS §93). **Throws away real changes too**",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 (32.5.0), 2026-11-16",
+      "provenance": "2026-11-16",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelDoc2 (a part, assembly or drawing)",
+      "interface": "IModelDoc2",
+      "members": [
+        "IModelDoc2.AddConfiguration3"
+      ],
+      "form": "`AddConfiguration3(name, \"\", \"\", 0)` on an assembly",
+      "purpose": "Added a configuration and made it active; returned a configuration object; mates suppressed in the configuration shown came over suppressed",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 (32.5.0), 2026-11-16",
+      "provenance": "2026-11-16",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelDoc2 (a part, assembly or drawing)",
+      "interface": "IModelDoc2",
+      "members": [
+        "IModelDoc2.DeleteDesignTable",
+        "IModelDoc2.DeleteConfiguration2"
+      ],
+      "form": "`DeleteDesignTable()` / `DeleteConfiguration2(name)` on a Toolbox copy",
+      "purpose": "Left the one configuration a component used ([assemblies/09](entries/assemblies/09-keep-an-edited-toolbox-copy.md#turning-a-toolbox-part-into-a-plain-part-from-code))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 (32.5.0), 2026-11-16",
+      "provenance": "2026-11-16",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelDoc2 (a part, assembly or drawing)",
+      "interface": "IModelDoc2",
+      "members": [
+        "IModelDoc2.EditSuppress2"
+      ],
+      "form": "`EditSuppress2` with a mate selected, in an assembly",
+      "purpose": "Returned `True` and suppressed the mate **in the active configuration only**; another configuration kept it on, and it errored there (`GetErrorCode2` 51) once its face was gone. Use `IFeature.SetSuppression2(0, 2, None)` for every configuration (GOTCHAS §122)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 SP5 (32.5.0), 2026-11-24",
+      "provenance": null,
+      "languages": [],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelDoc2 (a part, assembly or drawing)",
+      "interface": "IModelDoc2",
+      "members": [
+        "IModelDoc2.EditRebuild3"
+      ],
+      "form": "`EditRebuild3` on a part after an `IEquationMgr.Equation(i)` put",
+      "purpose": "Applied a bore-diameter global but **left a backlash global's effect off the teeth**: volume unchanged to 0.001 mm³, no errors. `ForceRebuild3(False)` afterwards changed it by about 39 mm³ (GOTCHAS §121)",
+      "on": null,
+      "status": "fails",
+      "note": "Fails, SW 2024 SP5 (32.5.0), 2026-11-24: geometry not updated",
+      "provenance": null,
+      "languages": [],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelDoc2 (a part, assembly or drawing)",
+      "interface": "IModelDoc2",
+      "members": [
+        "IModelDoc2.IsOpenedReadOnly"
+      ],
+      "form": "`IsOpenedReadOnly`",
+      "purpose": "Whether the document was opened read-only; `True` after `OpenDoc6` with option `2`. Read through a helper that calls the member only if it is callable, so whether late binding exposes it as a property get was not checked (GOTCHAS §5 predicts one)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-27",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelDoc2 (a part, assembly or drawing)",
+      "interface": "IModelDoc2",
+      "members": [
+        "IModelDoc2.ShowNamedView2",
+        "IModelDoc2.ViewZoomtofit2"
+      ],
+      "form": "`ShowNamedView2(\"*Isometric\", 7)` then `ViewZoomtofit2()`",
+      "purpose": "Turn the active part's window to the isometric view and fit the model to it; `7` = `swIsometricView`. Neither raised; the view was not read back",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-27",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelDoc2 (a part, assembly or drawing)",
+      "interface": "IModelDoc2",
+      "members": [
+        "IModelDoc2.InsertOffsetSurface"
+      ],
+      "form": "`InsertOffsetSurface(0.0, false)` on one selected face",
+      "purpose": "Distance-0 offset surface, an `OffsetRefSurface` feature with one sheet body; carries the face's user face ID (GOTCHAS §129)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34"
+      ]
     },
     {
       "section": "IModelDocExtension",
@@ -2285,6 +2749,46 @@
       "evidence": []
     },
     {
+      "section": "IModelDocExtension",
+      "interface": "IModelDocExtension",
+      "members": [
+        "IModelDocExtension.SaveAs3"
+      ],
+      "form": "`SaveAs3(path, 0, 1 | 2, null, null, out, out)`",
+      "purpose": "Silent **copy**: wrote the file; the open source stayed open and unmodified; the copy then opened with `OpenDoc7`",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 (32.5.0), 2026-11-16",
+      "provenance": "2026-11-16",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelDocExtension",
+      "interface": "IModelDocExtension",
+      "members": [
+        "IModelDocExtension.GetWhatsWrong"
+      ],
+      "form": "`GetWhatsWrong(out, out, out)` on a top assembly",
+      "purpose": "Listed a sub-assembly **component** (`GetTypeName2` `\"Reference\"`, or a flexible sub-assembly) at code 51, warning `True`, with no mate in error (GOTCHAS §124)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 (32.5.0), 2026-11-16",
+      "provenance": "2026-11-16",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
       "section": "IConfigurationManager (from `IModelDoc2.ConfigurationManager`)",
       "interface": "IConfigurationManager",
       "members": [
@@ -2502,6 +3006,29 @@
         34
       ],
       "evidence": []
+    },
+    {
+      "section": "IPartDoc (a part, cast from IModelDoc2)",
+      "interface": "IPartDoc",
+      "members": [
+        "IPartDoc.CreateFeatureFromBody3"
+      ],
+      "form": "`CreateFeatureFromBody3(body, true, 1)`",
+      "purpose": "A temporary sheet body (an `IBody2.Copy2` copy) as a feature: `RefSurface`, error 0; `1` = `swCreateFeatureBodyCheck`. User face IDs on the body's faces read back on the feature ([surfacing/05](entries/surfacing/05-replace-an-imported-body-in-place.md))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34",
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34-stamp"
+      ]
     },
     {
       "section": "IEquationMgr (from `IModelDoc2.GetEquationMgr`)",
@@ -2919,6 +3446,66 @@
       "majors": [
         32,
         34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IDisplayDimension and IDimension (from a feature)",
+      "interface": "IDimension",
+      "members": [
+        "IDimension.SetSystemValue3"
+      ],
+      "form": "`IDimension.SetSystemValue3(value_m, 1, None)`",
+      "purpose": "The **shown** configuration only (`1` = `swSetValue_InThisConfiguration`); returned 0. Show each configuration, re-fetch the dimension, set, rebuild",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 (32.5.0), 2026-11-16",
+      "provenance": "2026-11-16",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IDisplayDimension and IDimension (from a feature)",
+      "interface": "IDimension",
+      "members": [
+        "IDimension.SetSystemValue3"
+      ],
+      "form": "`IDimension.SetSystemValue3(value_m, 2, [name])`",
+      "purpose": "`2` is `swSetValue_InAllConfigurations`; the name list did not narrow it: four calls read back `[0, 40.5, 0, 0]` mm (GOTCHAS §123)",
+      "on": null,
+      "status": "fails",
+      "note": "Verified not to set that configuration, SW 2024 (32.5.0), 2026-11-16",
+      "provenance": "2026-11-16",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IDisplayDimension and IDimension (from a feature)",
+      "interface": "IDimension",
+      "members": [
+        "IDimension.GetSystemValue3"
+      ],
+      "form": "`IDimension.GetSystemValue3(2, names)` / `GetSystemValue3(1, None)`",
+      "purpose": "One value per name, metres or radians; the shown configuration's value",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 (32.5.0), 2026-11-16",
+      "provenance": "2026-11-16",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
       ],
       "evidence": []
     },
@@ -3370,6 +3957,68 @@
       "evidence": []
     },
     {
+      "section": "IFeatureManager (from `IModelDoc2.FeatureManager`)",
+      "interface": "IFeatureManager",
+      "members": [
+        "IFeatureManager.FeatureCut4"
+      ],
+      "form": "`FeatureCut4(True, False, False, 6, 0, depth, 0, …)`",
+      "purpose": "Mid-plane cut (`swEndCondMidPlane` 6) from a sketch on an offset plane: `depth` is the whole width, centred on the sketch plane (16 mm about Z 13 gave Z 5–21) ([features/02](entries/features/02-cut-extrude.md#a-mid-plane-cut-from-an-offset-plane))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 (32.5.0), 2026-11-16",
+      "provenance": "2026-11-16",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IFeatureManager (from `IModelDoc2.FeatureManager`)",
+      "interface": "IFeatureManager",
+      "members": [
+        "IFeatureManager.FeatureCut4"
+      ],
+      "form": "`FeatureCut4(False, False, False, 9, 9, …)` skimming an existing hole",
+      "purpose": "An 8 mm circle in a 7.9375 mm bore: returned `None`, nothing cut",
+      "on": null,
+      "status": "fails",
+      "note": "Verified not to cut, SW 2024 (32.5.0), 2026-11-15",
+      "provenance": "2026-11-15",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IFeatureManager (from `IModelDoc2.FeatureManager`)",
+      "interface": "IFeatureManager",
+      "members": [
+        "IFeatureManager.InsertReferencePoint"
+      ],
+      "form": "`InsertReferencePoint(swRefPointAlongCurve, swRefPointAlongCurvePercentage, 50, 1)` on a selected edge",
+      "purpose": "A `RefPoint` at 50 % of the edge's arc length. **The value is percent**: `0.5` made a point at 0.5 % without complaint (GOTCHAS §132)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34"
+      ]
+    },
+    {
       "section": "IFeatureFolder (from `GetSpecificFeature2` on an `FtrFolder`)",
       "interface": "IFeatureFolder",
       "members": [
@@ -3688,7 +4337,7 @@
         "IFeature.GetDefinition"
       ],
       "form": "`GetDefinition` on a **mate**",
-      "purpose": "`IGearMateFeatureData` on `MateGearDim`, `IDistanceMateFeatureData` on distance mates; concentric and coincident data answered `MateAlignment`; `MateCoordinate` answered none of the members tried",
+      "purpose": "`IGearMateFeatureData` on `MateGearDim`, `IDistanceMateFeatureData` on distance mates; concentric and coincident data answered `MateAlignment`; a concentric also answers `LockRotation` (GOTCHAS §117); `MateCoordinate` answered none of the members tried",
       "on": null,
       "status": "verified",
       "note": "Verified, SW 2024 SP5 (32.5.0), 2026-10-28",
@@ -3984,6 +4633,87 @@
       "evidence": []
     },
     {
+      "section": "IFeature",
+      "interface": "IFeature",
+      "members": [
+        "IFeature.SetSuppression2"
+      ],
+      "form": "`SetSuppression2(0, 2, None)` on a **mate**",
+      "purpose": "`2` is `swAllConfiguration`: returned `True` and suppressed the mate in both configurations of a two-configuration assembly, `IsSuppressed` `True` in each after `ShowConfiguration2` (GOTCHAS §122)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 SP5 (32.5.0), 2026-11-24",
+      "provenance": null,
+      "languages": [],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IFeature",
+      "interface": "IFeature",
+      "members": [
+        "IFeature.SetSuppression2"
+      ],
+      "form": "`SetSuppression2(0, 1, None)` then `SetSuppression2(2, 1, None)` on a gear mate",
+      "purpose": "Suppress and unsuppress in the **shown** configuration only, around a `Transform2` put that phased teeth per configuration; action `2` is `swUnSuppressDependent`. `IsSuppressed2(2, names)` read `[True, True, False]` after an unsuppress in the third",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 (32.5.0), 2026-11-16",
+      "provenance": "2026-11-16",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IFeature",
+      "interface": "IFeature",
+      "members": [
+        "IFeature.Select2",
+        "IModelDoc2.EditDelete"
+      ],
+      "form": "`Select2(False, 0)` + `IModelDoc2.EditDelete()` on a part's `MateReference` (`PosGroupFolder`)",
+      "purpose": "Deleted a Toolbox mate reference at error 51; the component's error in the assembly went with it (GOTCHAS §127)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 (32.5.0), 2026-11-16",
+      "provenance": "2026-11-16",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IFeature",
+      "interface": "IFeature",
+      "members": [
+        "IFeature.SetBody2"
+      ],
+      "form": "`SetBody2(body, applyUserIds)` on a `RefSurface`",
+      "purpose": "Replace an imported surface feature's body in place. Returned `true` on a **non-base** `CreateFeatureFromBody3` feature and on a STEP-imported base feature (the help says both that it replaces a ref-surface body from imported geometry and that a non-base feature returns false). With `true`, features on faces follow faces with the same user face ID; with `false` the swap succeeds, features on the swapped faces error and an edge sketch goes stale (warning 51) ([surfacing/05](entries/surfacing/05-replace-an-imported-body-in-place.md))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34"
+      ]
+    },
+    {
       "section": "Curve feature data (from `GetDefinition` on a CurveInFile)",
       "interface": null,
       "members": [
@@ -4162,6 +4892,28 @@
         34
       ],
       "evidence": []
+    },
+    {
+      "section": "ISketchManager",
+      "interface": "ISketchManager",
+      "members": [
+        "ISketchManager.InsertSketch"
+      ],
+      "form": "`InsertSketch(True)` to leave a sketch on a **hidden** part",
+      "purpose": "Did not leave it: `GetActiveSketch2` still returned the sketch. `IModelDoc2.EditRebuild3` did clear it (GOTCHAS §120)",
+      "on": null,
+      "status": "fails",
+      "note": "Fails on a hidden part, SW 2024 SP5 (32.5.0), 2026-11-26",
+      "provenance": "2026-11-26",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": [
+        "2026-11-26-assemblies-15-edit-a-part-the-open-assembly-uses-python-32-b"
+      ]
     },
     {
       "section": "ISketchManager",
@@ -4427,6 +5179,28 @@
       "languages": [],
       "majors": [],
       "evidence": []
+    },
+    {
+      "section": "ISketchManager",
+      "interface": "ISketchManager",
+      "members": [
+        "ISketchManager.SketchUseEdge3"
+      ],
+      "form": "`SketchUseEdge3(false, false)` in a 3D sketch, one edge selected",
+      "purpose": "Convert the edge into the sketch; returned `true`, the sketch (`3DProfileFeature`) had the edge's length",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34"
+      ]
     },
     {
       "section": "ISketch (from `ActiveSketch`, or `GetSpecificFeature2` on a sketch feature)",
@@ -4805,14 +5579,18 @@
         "IsLine"
       ],
       "form": "`IsLine`",
-      "purpose": "Whether it is straight",
+      "purpose": "Whether the curve is a line curve. Recorded before as \"whether it is straight\": **a straight two-pole edge held as a degree-1 B-spline read `False`** ([reading/17](entries/reading/17-read-exact-b-spline-geometry.md)), so `False` does not mean curved",
       "on": "ICurve",
-      "status": "verified",
-      "note": "no version recorded",
+      "status": "partly-verified",
+      "note": "Read `False` on a straight B-spline edge, SW 2026 (34.1.1), 2026-11-28; the earlier claim had no version recorded",
       "provenance": null,
       "languages": [],
-      "majors": [],
-      "evidence": []
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
     },
     {
       "section": "Geometry interrogation",
@@ -5169,6 +5947,51 @@
       "evidence": []
     },
     {
+      "section": "Geometry interrogation",
+      "interface": null,
+      "members": [
+        "GetRefPoint"
+      ],
+      "form": "`GetRefPoint()` on the `IRefPoint` from `GetSpecificFeature2`",
+      "purpose": "The reference point as an `IMathPoint`; `ArrayData` gives x, y, z in **metres**",
+      "on": "IRefPoint",
+      "status": "verified",
+      "note": "Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34"
+      ]
+    },
+    {
+      "section": "Geometry interrogation",
+      "interface": null,
+      "members": [
+        "IsCylinder",
+        "CylinderParams"
+      ],
+      "form": "`IsCylinder()`, then `CylinderParams`",
+      "purpose": "Find a cut's cylindrical face and read it: `CylinderParams` gave 7 values, origin x, y, z, axis x, y, z, radius, in **metres**; for a Ø3 mm cut along Y it read radius 1.5 mm, axis (0, 1, 0), origin on the sketched centre",
+      "on": "ISurface",
+      "status": "verified",
+      "note": "Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34"
+      ]
+    },
+    {
       "section": "IMassProperty (from `IModelDocExtension.CreateMassProperty`)",
       "interface": "IMassProperty",
       "members": [
@@ -5278,6 +6101,26 @@
       "languages": [],
       "majors": [
         34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IMathUtility (from `ISldWorks.GetMathUtility`)",
+      "interface": "IMathUtility",
+      "members": [
+        "IMathUtility.CreatePoint"
+      ],
+      "form": "`CreatePoint(VARIANT(VT_ARRAY | VT_R8, [x, y, z]))`",
+      "purpose": "Make a math point to transform. Through pywin32 dynamic dispatch it **raised `com_error` -2147417851** (0x80010105, \"The server threw an exception\") from `__getattr__`; the `DISPATCH_METHOD` route of GOTCHAS §39 was not tried",
+      "on": null,
+      "status": "fails",
+      "note": "Fails through pywin32 dynamic dispatch, SW 2024 SP5 (32.5.0), 2026-11-24",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
       ],
       "evidence": []
     },
@@ -5406,6 +6249,29 @@
         32
       ],
       "evidence": []
+    },
+    {
+      "section": "IBody2 (from `IPartDoc.GetBodies2`)",
+      "interface": "IBody2",
+      "members": [
+        "IBody2.Copy2"
+      ],
+      "form": "`Copy2(true)`",
+      "purpose": "A temporary copy of a sheet body that keeps its user face IDs (`PreserveFaceIDs`), used as the body for `CreateFeatureFromBody3` and `SetBody2`",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34",
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34-stamp"
+      ]
     },
     {
       "section": "IRenderMaterial (from `IModelDocExtension.GetRenderMaterials2`)",
@@ -5868,6 +6734,66 @@
       "evidence": []
     },
     {
+      "section": "IAssemblyDoc (an assembly's document, late-bound)",
+      "interface": "IAssemblyDoc",
+      "members": [
+        "IAssemblyDoc.AddMate5"
+      ],
+      "form": "`AddMate5(0, 2, False, …)` between `Point1@Origin@<component>@<assembly>` and `Point1@Origin`",
+      "purpose": "A plain coincident (`IMate2.Type` 0), not a coordinate-system mate; held the position and left the rotations ([assemblies/16](entries/assemblies/16-free-a-rotation-without-moving-anything.md))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 (32.5.0), 2026-11-16",
+      "provenance": "2026-11-16",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IAssemblyDoc (an assembly's document, late-bound)",
+      "interface": "IAssemblyDoc",
+      "members": [
+        "IAssemblyDoc.AddMate5"
+      ],
+      "form": "`AddMate5(6, 2, False, 0, 0, 0, 1, 1, a, a, a, …)` at the angle two planes already make",
+      "purpose": "Moved nothing and held the relation; used both as a key and as a temporary drive whose value `SetSystemValue3` then changed ([assemblies/17](entries/assemblies/17-turn-a-mechanism-with-a-temporary-drive.md)). Between parts of two flexible sub-assemblies it moved parts or left errors 51",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 (32.5.0), 2026-11-16",
+      "provenance": "2026-11-16",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IAssemblyDoc (an assembly's document, late-bound)",
+      "interface": "IAssemblyDoc",
+      "members": [
+        "IAssemblyDoc.AddMate5"
+      ],
+      "form": "`AddMate5(5, 2, flip, d, d, d, …)` plane to plane",
+      "purpose": "`Flip` `True` put the component at +55.5 mm where `False` put it at −55.5 mm; read `Transform2` back ([assemblies/02](entries/assemblies/02-mates-from-code.md#which-side-a-distance-mate-lands-read-it-back))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 (32.5.0), 2026-11-16",
+      "provenance": "2026-11-16",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
       "section": "IComponent2",
       "interface": "IComponent2",
       "members": [
@@ -6224,6 +7150,66 @@
       "evidence": []
     },
     {
+      "section": "IComponent2",
+      "interface": "IComponent2",
+      "members": [
+        "IComponent2.Solving"
+      ],
+      "form": "`Solving` (read; put by assignment)",
+      "purpose": "`swComponentSolvingOption_e`: 0 rigid, 1 flexible. `sldworks.tlb` (2024) lists only a get, but `c.Solving = 0` then `= 1` read back and changed the solve; the toggle cleared a stuck warning and re-solved the sub-assembly's parts ([assemblies/18](entries/assemblies/18-flexible-sub-assemblies.md))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 (32.5.0), 2026-11-16",
+      "provenance": "2026-11-16",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IComponent2",
+      "interface": "IComponent2",
+      "members": [
+        "IComponent2.FirstFeature"
+      ],
+      "form": "`FirstFeature` on a sub-assembly component",
+      "purpose": "Its `MateGroup` walks like a document's; `GetErrorCode2` there read the mates as the top assembly solves them, which differed from the sub-assembly's own document",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 (32.5.0), 2026-11-16",
+      "provenance": "2026-11-16",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IComponent2",
+      "interface": "IComponent2",
+      "members": [
+        "IComponent2.Transform2"
+      ],
+      "form": "`Transform2` put on a nested component (from `GetRootComponent3(True)` and `GetChildren`)",
+      "purpose": "Put a flexible sub-assembly's parts back where a re-solve had moved them",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 (32.5.0), 2026-11-16",
+      "provenance": "2026-11-16",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
       "section": "IDragOperator (from `IAssemblyDoc.GetDragOperator`)",
       "interface": "IDragOperator",
       "members": [
@@ -6337,6 +7323,30 @@
       "majors": [
         32,
         34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IDragOperator (from `IAssemblyDoc.GetDragOperator`)",
+      "interface": "IDragOperator",
+      "members": [
+        "IDragOperator.CollisionDetectionEnabled",
+        "IDragOperator.DynamicClearanceEnabled",
+        "IDragOperator.TransformType",
+        "IDragOperator.DragMode",
+        "IDragOperator.Drag"
+      ],
+      "form": "`CollisionDetectionEnabled = False`, `DynamicClearanceEnabled = False`, `TransformType` 0–2, `DragMode` 0–2, two `Drag` calls of 5°",
+      "purpose": "On a bevel differential: carried through its gear mates, but turned 1.12° (0.88° with a lock) where 10° was asked, and left warnings 51. On a planetary: every one of nine combinations turned the dragged part exactly 10° and nothing else ([assemblies/05](entries/assemblies/05-test-motion-with-the-drag-operator.md#a-bevel-differential-and-a-planetary-on-2024))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 (32.5.0), 2026-11-16",
+      "provenance": "2026-11-16",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
       ],
       "evidence": []
     },
@@ -6676,6 +7686,28 @@
       "evidence": []
     },
     {
+      "section": "IConcentricMateFeatureData (from `IFeature.GetDefinition` on a `MateConcentric`)",
+      "interface": "IConcentricMateFeatureData",
+      "members": [
+        "IConcentricMateFeatureData.LockRotation"
+      ],
+      "form": "`LockRotation` (property get)",
+      "purpose": "Whether the concentric's Lock rotation box is set. `True` holds the part's spin about the axis, and nothing else about the mate shows it; a mate that asks for the current position is then refused as over-defined (GOTCHAS §117)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 SP5 (32.5.0), 2026-11-26, pywin32 dynamic dispatch",
+      "provenance": "2026-11-26",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": [
+        "2026-11-26-assemblies-06-read-every-mate-python-32"
+      ]
+    },
+    {
       "section": "IMateEntity2 (from `IMate2.MateEntity(i)`)",
       "interface": "IMateEntity2",
       "members": [
@@ -6724,6 +7756,46 @@
       "note": "Verified, SW 2024 SP5 (32.5.0), 2026-10-06",
       "provenance": "2026-10-06",
       "languages": [],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IMateEntity2 (from `IMate2.MateEntity(i)`)",
+      "interface": "IMateEntity2",
+      "members": [
+        "IMateEntity2.Reference"
+      ],
+      "form": "`Reference`",
+      "purpose": "The entity itself; an existing concentric mate's face, then selected with `IFace2.Select4(True, data)` at mark 1 for a gear mate",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 (32.5.0), 2026-11-16",
+      "provenance": "2026-11-16",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IMateEntity2 (from `IMate2.MateEntity(i)`)",
+      "interface": "IMateEntity2",
+      "members": [
+        "IMateEntity2.ReferenceComponent"
+      ],
+      "form": "`ReferenceComponent.Name2` for a part inside a sub-assembly",
+      "purpose": "The path, `Sub-1/Part-1`",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 (32.5.0), 2026-11-16",
+      "provenance": "2026-11-16",
+      "languages": [
+        "pywin32"
+      ],
       "majors": [
         32
       ],
@@ -6841,6 +7913,26 @@
       "languages": [],
       "majors": [
         34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IInterferenceDetectionMgr (from `IAssemblyDoc.InterferenceDetectionManager`)",
+      "interface": "IInterference",
+      "members": [
+        "IInterference.Components"
+      ],
+      "form": "`IInterference.Components`",
+      "purpose": "The two components an interference is between, a tuple of `IComponent2`, by attribute access ([assemblies/03](entries/assemblies/03-interference-detection.md#which-components-an-interference-is-between-in-each-configuration))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 (32.5.0), 2026-11-16",
+      "provenance": "2026-11-16",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
       ],
       "evidence": []
     },
@@ -8349,6 +9441,46 @@
       "evidence": []
     },
     {
+      "section": "Toolbox status and replacing a component",
+      "interface": "IModelDocExtension",
+      "members": [
+        "IModelDocExtension.ToolboxPartType"
+      ],
+      "form": "`IModelDocExtension.ToolboxPartType = 0` (plain assignment)",
+      "purpose": "Also cleared the flag (1 → 0), as the `Invoke` put does",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 (32.5.0), 2026-11-16",
+      "provenance": "2026-11-16",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "Toolbox status and replacing a component",
+      "interface": "IAssemblyDoc",
+      "members": [
+        "IAssemblyDoc.ReplaceComponents2"
+      ],
+      "form": "`IAssemblyDoc.ReplaceComponents2(path, config, False, 0, True)`",
+      "purpose": "`0` = `swReplaceComponentsConfiguration_MatchName`: replaced a Toolbox part with a plain copy, and a stock part with an edited copy; returned `True`, mates re-attached and clean",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 (32.5.0), 2026-11-16",
+      "provenance": "2026-11-16",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
       "section": "ICustomPropertyManager (from `IModelDocExtension.CustomPropertyManager`)",
       "interface": "ICustomPropertyManager",
       "members": [
@@ -8455,6 +9587,712 @@
         32
       ],
       "evidence": []
+    },
+    {
+      "section": "Solid body tessellation for binary STL",
+      "interface": null,
+      "members": [
+        "IBody2.GetTessellation"
+      ],
+      "form": "`GetTessellation(null)`",
+      "purpose": "Creates a tessellation object for a solid body on a loaded part, including an invisible assembly reference.",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SolidWorks 2024 SP5 (32.5.0), seven loaded solid parts",
+      "provenance": "SW-Agent read probe, 2026-11-22",
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": [
+        "2026-11-22-files-06-export-loaded-solid-part-to-stl-csharp-32"
+      ]
+    },
+    {
+      "section": "Solid body tessellation for binary STL",
+      "interface": null,
+      "members": [
+        "ITessellation.MatchType",
+        "ITessellation.CurveChordTolerance",
+        "ITessellation.SurfacePlaneTolerance",
+        "ITessellation.CurveChordAngleTolerance",
+        "ITessellation.SurfacePlaneAngleTolerance",
+        "ITessellation.NeedVertexNormal",
+        "ITessellation.Tessellate"
+      ],
+      "form": "`MatchType` and tolerance properties, `NeedVertexNormal = true`, then `Tessellate()`",
+      "purpose": "Requests topology-matched facets and vertex normals. The run set chord and plane tolerance to 0.00002 m and both angle tolerances to π/36 rad.",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SolidWorks 2024 SP5 (32.5.0), seven loaded solid parts",
+      "provenance": "SW-Agent read probe, 2026-11-22",
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": [
+        "2026-11-22-files-06-export-loaded-solid-part-to-stl-csharp-32"
+      ]
+    },
+    {
+      "section": "Solid body tessellation for binary STL",
+      "interface": null,
+      "members": [
+        "ITessellation.GetFacetCount",
+        "ITessellation.GetFacetFins",
+        "ITessellation.GetFinVertices",
+        "ITessellation.GetVertexCount",
+        "ITessellation.GetVertexPoint",
+        "ITessellation.GetVertexNormal"
+      ],
+      "form": "`GetFacetFins(i)` / `GetFinVertices(j)` / `GetVertexPoint(k)` / `GetVertexNormal(k)` with facet and vertex counts",
+      "purpose": "Reads facet connectivity, metre coordinates and vertex normals for winding and binary STL encoding.",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SolidWorks 2024 SP5 (32.5.0), seven loaded solid parts",
+      "provenance": "SW-Agent read probe, 2026-11-22",
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": [
+        "2026-11-22-files-06-export-loaded-solid-part-to-stl-csharp-32"
+      ]
+    },
+    {
+      "section": "Body faces (from `IPartDoc.GetBodies2` and `IBody2.GetFaces`)",
+      "interface": null,
+      "members": [
+        "IBody2.GetFaces"
+      ],
+      "form": "`IBody2.GetFaces`",
+      "purpose": "The body's faces: 4 on a one-solid loft (two planar ends, two lofted skin faces), through `call` ([connect/02](entries/connect/02-attach-from-python.md))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Body faces (from `IPartDoc.GetBodies2` and `IBody2.GetFaces`)",
+      "interface": null,
+      "members": [
+        "IFace2.GetEdges"
+      ],
+      "form": "`IFace2.GetEdges`",
+      "purpose": "The face's edges: 2 on a planar loft end bounded by a section curve and a trailing-edge line, through `call`",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Body faces (from `IPartDoc.GetBodies2` and `IBody2.GetFaces`)",
+      "interface": null,
+      "members": [
+        "IFace2.GetUVBounds"
+      ],
+      "form": "`IFace2.GetUVBounds`",
+      "purpose": "Four numbers: `[0, 1, 0, 1]` on two lofted skin faces whose knots also ran 0 to 1, so which number is which was not settled",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Body faces (from `IPartDoc.GetBodies2` and `IBody2.GetFaces`)",
+      "interface": null,
+      "members": [
+        "IFace2.FaceInSurfaceSense"
+      ],
+      "form": "`IFace2.FaceInSurfaceSense`",
+      "purpose": "`True` on a planar loft end, `False` on both lofted skin faces",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Body faces (from `IPartDoc.GetBodies2` and `IBody2.GetFaces`)",
+      "interface": null,
+      "members": [
+        "IFace2.IsSame"
+      ],
+      "form": "`IFace2.IsSame(other)`",
+      "purpose": "Whether two face objects are the same face: picked the planar end out of each `IEdge.GetTwoAdjacentFaces2` pair, and matched each skin face to one of the body's `GetFaces`",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Body faces (from `IPartDoc.GetBodies2` and `IBody2.GetFaces`)",
+      "interface": null,
+      "members": [
+        "IFace2.SetFaceId",
+        "IFace2.GetFaceId"
+      ],
+      "form": "`IFace2.SetFaceId(id)` / `IFace2.GetFaceId()`",
+      "purpose": "Stamp and read a user face ID: read back at once, kept through `CreateFeatureFromBody3` and `ForceRebuild3`, copied onto the knit solid and offset surfaces made from the face, **all read 0 after a `SaveAs3` copy was reopened** (GOTCHAS §128, §129; [surfacing/05](entries/surfacing/05-replace-an-imported-body-in-place.md))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34",
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34-stamp"
+      ]
+    },
+    {
+      "section": "Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)",
+      "interface": null,
+      "members": [
+        "IEdge.GetTwoAdjacentFaces2"
+      ],
+      "form": "`IEdge.GetTwoAdjacentFaces2`",
+      "purpose": "The edge's two faces: on each edge of a planar loft end, that end and one skin face",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)",
+      "interface": null,
+      "members": [
+        "IEdge.EdgeInFaceSense"
+      ],
+      "form": "`IEdge.EdgeInFaceSense(face)`",
+      "purpose": "`False` against the planar end and `True` against the skin face, on both edges read",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)",
+      "interface": null,
+      "members": [
+        "IEdge.GetCurveParams3"
+      ],
+      "form": "`IEdge.GetCurveParams3`",
+      "purpose": "The edge on its curve, as an `ICurveParamData`; zero-argument, reached through `call` ([reading/17](entries/reading/17-read-exact-b-spline-geometry.md))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)",
+      "interface": null,
+      "members": [
+        "ICurveParamData.UMinValue",
+        "ICurveParamData.UMaxValue"
+      ],
+      "form": "`ICurveParamData.UMinValue` / `UMaxValue`",
+      "purpose": "The edge's range on its curve's parameter: 0 to 1 on two spline edges, as `ICurve.GetEndParams` read",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)",
+      "interface": null,
+      "members": [
+        "ICurveParamData.StartPoint",
+        "ICurveParamData.EndPoint"
+      ],
+      "form": "`ICurveParamData.StartPoint` / `EndPoint`",
+      "purpose": "The edge's ends, three numbers each, **metres**; `StartPoint` was the curve's `Evaluate2` point at `UMinValue`",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)",
+      "interface": null,
+      "members": [
+        "ICurveParamData.Sense"
+      ],
+      "form": "`ICurveParamData.Sense`",
+      "purpose": "`True` on both edges read, each of whose `StartPoint` was its curve at `UMinValue`",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)",
+      "interface": null,
+      "members": [
+        "ICurveParamData.CurveType",
+        "ICurveParamData.CurveTag"
+      ],
+      "form": "`ICurveParamData.CurveType` / `CurveTag`",
+      "purpose": "`CurveType` 3005 on two spline edges, as `ICurve.Identity`; `CurveTag` an integer, not interpreted",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)",
+      "interface": null,
+      "members": [
+        "ICurve.IsBcurve",
+        "ICurve.IsTrimmedCurve"
+      ],
+      "form": "`ICurve.IsBcurve` / `IsTrimmedCurve`",
+      "purpose": "`IsBcurve` `True` on both edges read, a straight two-pole (degree-1) one and a cubic; `IsTrimmedCurve` `True` on both. The straight one read `IsLine` `False` (see `IsLine` under Geometry interrogation)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)",
+      "interface": null,
+      "members": [
+        "ICurve.GetEndParams"
+      ],
+      "form": "`ICurve.GetEndParams(out start, out end, out isClosed, out isPeriodic)`",
+      "purpose": "Returned `True`, start 0, end 1, `isClosed` and `isPeriodic` `False`, on two open spline edges; the outs as by-reference `VARIANT`s",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)",
+      "interface": null,
+      "members": [
+        "ICurve.GetBCurveParams5"
+      ],
+      "form": "`ICurve.GetBCurveParams5(False, False, False, isClosed)`",
+      "purpose": "The curve's B-spline as SolidWorks holds it, as an `ISplineParamData`, `isClosed` from `GetEndParams`: a degree-1 curve of 2 poles and a cubic of 505, both identical to SolidWorks' own STEP of the part (knots, poles 0.0 mm) ([reading/17](entries/reading/17-read-exact-b-spline-geometry.md))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)",
+      "interface": null,
+      "members": [
+        "ISplineParamData.Dimension",
+        "ISplineParamData.Order",
+        "ISplineParamData.Periodic",
+        "ISplineParamData.ControlPointsCount",
+        "ISplineParamData.KnotPointsCount"
+      ],
+      "form": "`ISplineParamData.Dimension` / `Order` / `Periodic` / `ControlPointsCount` / `KnotPointsCount`",
+      "purpose": "`Dimension` 3 (non-rational); `Order` degree + 1 (2 and 4); `Periodic` an integer, 0; `ControlPointsCount` 2 and 505; `KnotPointsCount` 4 and 509, count + order",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)",
+      "interface": null,
+      "members": [
+        "ISplineParamData.GetControlPoints",
+        "ISplineParamData.GetKnotPoints"
+      ],
+      "form": "`ISplineParamData.GetControlPoints(out points)` / `GetKnotPoints(out knots)`",
+      "purpose": "Returned `True` and filled the out: the control points flat, `Dimension` numbers a point, **metres**; the full knot vector, end knots repeated",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)",
+      "interface": null,
+      "members": [
+        "ISurface.Parameterization2"
+      ],
+      "form": "`ISurface.Parameterization2`",
+      "purpose": "An `ISurfaceParameterizationData` for `GetBSurfParams3`'s `VP0`, which the help says must come from here (GOTCHAS §118); zero-argument, reached through `call`, returned an object on both lofted faces",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)",
+      "interface": null,
+      "members": [
+        "ISurface.GetBSurfParams3"
+      ],
+      "form": "`ISurface.GetBSurfParams3(False, False, vp0, 0.01, out sense)`",
+      "purpose": "The surface's B-spline as SolidWorks holds it, as an `IBSurfParamData`; `vp0` from `Parameterization2`, `Tolerance` in metres. Two bicubic non-rational faces came back identical to SolidWorks' own STEP of the part (knots, poles 0.0 mm), about 0.012 s each; `sense` read `True`, not interpreted ([reading/17](entries/reading/17-read-exact-b-spline-geometry.md))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)",
+      "interface": null,
+      "members": [
+        "ISurface.GetBSurfParams3"
+      ],
+      "form": "`ISurface.GetBSurfParams3(False, False, Nothing, 1e-10, out sense)`",
+      "purpose": "**SolidWorks ended inside the call** after 19.2 s: `0x800706BE`, \"The remote procedure call failed\". Confounded: `Tolerance` was also 1e-10, the part was a copy already open with unsaved changes, and the machine was reported short of memory. Take `VP0` from `Parameterization2` (GOTCHAS §118)",
+      "on": null,
+      "status": "fails",
+      "note": "Observed once, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)",
+      "interface": null,
+      "members": [
+        "IBSurfParamData.UOrder",
+        "IBSurfParamData.VOrder"
+      ],
+      "form": "`IBSurfParamData.UOrder` / `VOrder`",
+      "purpose": "Orders, degree + 1: 4 and 4 on two bicubic faces",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)",
+      "interface": null,
+      "members": [
+        "IBSurfParamData.UKnots",
+        "IBSurfParamData.VKnots"
+      ],
+      "form": "`IBSurfParamData.UKnots` / `VKnots`",
+      "purpose": "The full knot vectors, end knots repeated (8 and 102, 183 and 102 values on two faces). The pole counts are `len(UKnots) - UOrder` and `len(VKnots) - VOrder`",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)",
+      "interface": null,
+      "members": [
+        "IBSurfParamData.ControlPointRowCount",
+        "IBSurfParamData.ControlPointColumnCount"
+      ],
+      "form": "`IBSurfParamData.ControlPointRowCount` / `ControlPointColumnCount`",
+      "purpose": "**`ControlPointColumnCount` held the u pole count and `ControlPointRowCount` the v count** (4 and 98; 179 and 98), the reverse of how the help bounds `GetControlPoints` (GOTCHAS §119)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)",
+      "interface": null,
+      "members": [
+        "IBSurfParamData.ControlPointDimension"
+      ],
+      "form": "`IBSurfParamData.ControlPointDimension`",
+      "purpose": "3 on two non-rational faces; the help gives 4, with a weight, when rational (not seen)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)",
+      "interface": null,
+      "members": [
+        "IBSurfParamData.UPeriodicity",
+        "IBSurfParamData.VPeriodicity"
+      ],
+      "form": "`IBSurfParamData.UPeriodicity` / `VPeriodicity`",
+      "purpose": "`False` on two open faces; a periodic surface was not tried",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)",
+      "interface": null,
+      "members": [
+        "IBSurfParamData.GetControlPoints"
+      ],
+      "form": "`IBSurfParamData.GetControlPoints(row, column)`",
+      "purpose": "**One control point a call, 1-based**, three numbers, **metres**: `row` the u pole 1..n_u, `column` the v pole 1..n_v, counted from the knots. **Out of range, `(0, 0)` included, an empty array and no error** (GOTCHAS §119). 17,542 calls took 28 s",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Edges, curves and B-spline surfaces (from `IFace2.GetEdges` and `IFace2.GetSurface`)",
+      "interface": null,
+      "members": [
+        "ISurface.Evaluate"
+      ],
+      "form": "`ISurface.Evaluate(u, v, 0, 0)`",
+      "purpose": "Six numbers; the first three the point at `(u, v)`, **metres**: a surface rebuilt from `GetBSurfParams3` matched it to 2.4e-13 mm. The other three were not identified",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.1.1), 2026-11-28",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
     }
   ]
 }

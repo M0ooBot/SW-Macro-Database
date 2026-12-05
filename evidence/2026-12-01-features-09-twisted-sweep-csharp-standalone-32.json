@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-01-features-09-twisted-sweep-csharp-standalone-32",
+  "subject": "features-09-twisted-sweep",
+  "language": "csharp-standalone",
+  "swRevision": "32.5.0",
+  "major": 32,
+  "date": "2026-12-01",
+  "method": "probe",
+  "result": "pass",
+  "scope": "partial",
+  "observed": "With a managed null component, AccessSelections returned true. After D1ReverseTwistDir was set to true, ModifyDefinition returned true. The swept-cut gear built at 25 teeth and rebuilt at 40 teeth with one solid and five fully defined sketches. Volumes were 23116.113624 and 63706.087642 cubic millimetres."
+}

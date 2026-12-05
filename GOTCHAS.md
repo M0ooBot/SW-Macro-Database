@@ -523,6 +523,21 @@ plain assignment, with the rotation **by columns** (§10), and read it back.
 SolidWorks 2026 (revision 34.0.0). See
 [assemblies/04](entries/assemblies/04-mates-between-non-parallel-axes.md).
 
+`IMathUtility.CreatePoint` fails as well under late binding, with a different
+error. On SolidWorks 2024 SP5 (32.5.0),
+`utility.CreatePoint(VARIANT(pythoncom.VT_ARRAY | pythoncom.VT_R8, [x, y, z]))`
+from pywin32's dynamic dispatch raised `com_error` **-2147417851** (0x80010105,
+"The server threw an exception"). It was raised inside pywin32's `__getattr__`,
+which fetches the member as a property get before the arguments are applied.
+The `DISPATCH_METHOD` route above was **not tried** on `CreatePoint`. The
+run transformed the point by hand instead, from the component's
+`Transform2.ArrayData` with the rotation stored by columns
+([§10](#10-a-transforms-rotation-is-stored-by-columns)). With `a` the 16
+doubles, rotation `r = a[0:9]`, translation `t = a[9:12]` and scale
+`s = a[12]`:
+`x' = s·(x·r0 + y·r3 + z·r6) + t0`, `y' = s·(x·r1 + y·r4 + z·r7) + t1`,
+`z' = s·(x·r2 + y·r5 + z·r8) + t2`, all in metres.
+
 ## 40. Interference detection: three `Get` members are properties, `Done` is a method
 
 On `IInterferenceDetectionMgr` through late binding, `GetInterferenceCount` and
@@ -921,6 +936,14 @@ no loft at all. Delete in the reverse of building — knit, caps, surface —
 checking each is still there. SolidWorks 2026 SP0.0. See
 [surfacing/04](entries/surfacing/04-cap-a-refused-loft-into-a-solid.md).
 
+The same on SolidWorks 2026 SP1.1 (34.1.1), from C#: `DeleteSelection2(0)`
+(neither `swDelete_Children` nor `swDelete_Absorbed`) on a knit, then on the
+imported cap surface in it, took out the distance-0 offset surfaces made from
+the cap's faces and a reference point on its edge; a 3D sketch with a cap edge
+converted stayed, stale with warning 51. To change such a body without losing
+what is built on it, swap the body inside the feature instead:
+[surfacing/05](entries/surfacing/05-replace-an-imported-body-in-place.md).
+
 ## 68. A surface loft has no feature data
 
 `IFeature.GetDefinition` on a surface loft (`BlendRefSurface`) returns
@@ -1101,6 +1124,11 @@ whose mates were in error (51). Not tried, so neither statement is known to
 reach the other's case: a drag instead of a put; a full rebuild (`ForceRebuild3(False)`) after a show; a put on a component whose gear mate is on in every configuration; a component free to slide as well as turn. Stale handles do not explain the later
 result: a stale handle answers `Transform2` with None, not an old position. See
 [assemblies/13](entries/assemblies/13-assembly-configurations-from-code.md#where-components-stand-in-each-configuration).
+Two later readings on 2024 SP5: a put made with the gear mate suppressed in
+the active configuration only, then unsuppressed, held in that configuration
+([assemblies/13](entries/assemblies/13-assembly-configurations-from-code.md#teeth-in-phase-in-every-configuration));
+and with gear mates on in every configuration, a drive or a drag in one
+configuration moved components in the others (§125).
 
 ## 84. Deleted smart-explode-line segments come back
 
@@ -1193,6 +1221,11 @@ assembly global, and returned `False` while a component failed to rebuild. A
 reading component frames does not. SolidWorks 2026 (34.1.1) and 2024 SP5
 (32.5.0). See
 [assemblies/12](entries/assemblies/12-rebuild-scope-and-the-save-flag.md).
+Marks a full rebuild has already left can be thrown away without writing
+anything: `IModelDoc2.ReloadOrReplace(False, "", True)` on each such part
+returned 0 and left it unmodified (20 documents, a sub-assembly among them, on 2024 SP5). It discards real
+changes too, so use it only on documents nothing changed on purpose. See
+[assemblies/12](entries/assemblies/12-rebuild-scope-and-the-save-flag.md#undoing-a-rebuilds-marks-without-saving-reload-from-disk).
 
 ## 94. Two reference axes cannot be mated concentric
 
@@ -1485,3 +1518,361 @@ On a virtual in-context part with several configurations, `Add2`, `Add3` and
 removed the equation for good. Close without saving to get it back. Never delete
 before an add has worked on that document. SolidWorks 2024 SP5 (32.5.0). See
 [equations/01](entries/equations/01-global-variables-from-code.md#on-a-virtual-in-context-part).
+
+## 117. A concentric mate with Lock rotation set stops the part turning, and a mate dump that skips it looks clean
+
+A concentric mate can carry **Lock rotation** (the check box in its
+PropertyManager). The part then cannot turn about that axis, and nothing in the
+tree says so: the feature is still `MateConcentric`, `IMate2.Type` 1, error code
+0. The walk in [assemblies/06](entries/assemblies/06-read-every-mate.md) does
+not try `LockRotation`, so its dump shows such a mate as answering only
+`MateAlignment`, and a reader concludes the part is free to spin.
+
+What it looked like on SolidWorks 2024 SP5 (32.5.0): a shaft with a D flat sat
+in a bore with a matching flat, the two flats about 120° apart around the axis.
+The shaft was held to the bore by a concentric with Lock rotation set (the shaft
+in one flexible sub-assembly, the bore in another, the concentric at the top
+level). A parallel mate (`AddMate5` type 3) between the two flats, with
+alignment 2 and again with 1, returned status 1 and moved nothing. After
+`ForceRebuild3(True)`, the new mate and the locked concentric read
+`GetErrorCode2` 51, and `GetWhatsWrongCount` read 6. The `EditRebuild3` run
+right after the first add had left every code at 0. Only the forced rebuild
+showed the errors. An angle mate (type 6) set to the flats' **current** angle
+returned status 5 (over-defined), with 51 on it and on the concentric. Deleting
+the added mate brought every code back to 0. Unticking Lock rotation was the fix.
+
+**The tell:** a mate that asks for the position the part is already in is
+refused as over-defined. The freedom it would take is already taken. Before
+suspecting the solver, read `LockRotation` on every `MateConcentric` that
+touches the part:
+
+```python
+d = call(f, "GetDefinition")             # f: a MateConcentric feature
+lock = getattr(d, "LockRotation", "?")
+```
+
+See [assemblies/06](entries/assemblies/06-read-every-mate.md#a-concentrics-lock-rotation)
+for the run.
+
+## 118. `ISurface.GetBSurfParams3` needs its `VP0` from `ISurface.Parameterization2`; with Nothing, SolidWorks ended inside the call
+
+`GetBSurfParams3(WantCubic, WantNonRational, VP0, Tolerance, out Sense)` types
+`VP0` as a plain `IDispatch` in the type library, so Nothing goes through. The
+SolidWorks API help, as quoted by its search index, says: "Before calling this
+method, call ISurface:Parameterization2 to populate VP0", and its C# example
+passes the result of `Parameterization2` with a `Tolerance` of 0.01 ("the allowed
+deviation, in metres; default 0.01").
+
+What happened without it, on SolidWorks 2026 (34.1.1), from Python over pywin32:
+`GetBSurfParams3(False, False, VARIANT(VT_DISPATCH, None), 1e-10, sense)` on a
+lofted B-spline face ran for 19.2 s and then failed with `0x800706BE`, "The
+remote procedure call failed": SolidWorks had ended. **One observation, with
+confounds**: `Tolerance` was also 1e-10 rather than 0.01; the part read was not
+the saved file opened fresh but a copy already open in SolidWorks with unsaved
+changes (opened read-only for viewing, its view changed); another SolidWorks
+session and parallel builds were running, and the machine was reported short of
+memory at the time; and an access violation in `slduiu.dll` was reported logged
+then. None of these was examined further. So Nothing is not proven to be the cause on its own. The
+documented requirement is the fact; the crash is why it is worth obeying.
+
+With `VP0 = surface.Parameterization2` (a zero-argument member, reached by
+attribute access) and `Tolerance` 0.01, the same call on the same face returned
+an `IBSurfParamData` in about 0.01 s in each of the three later runs; in the
+last, the surface it described was exact (the second stopped at
+`GetControlPoints(0, 0)`, the third's check failed on the point layout). Never pass Nothing; if `Parameterization2` returns nothing,
+stop rather than call `GetBSurfParams3`. Code and evidence:
+[entries/reading/17](entries/reading/17-read-exact-b-spline-geometry.md).
+
+## 119. `IBSurfParamData.GetControlPoints` is 1-based, answers an empty array out of range, and on 2026 `Row` runs to `ControlPointColumnCount`
+
+`IBSurfParamData.GetControlPoints(Row, Column)` (from
+`ISurface.GetBSurfParams3`) gives one control point per call. Two things about its
+indices fail silently, seen on SolidWorks 2026 (34.1.1) from Python over pywin32:
+
+- **It is 1-based, and out of range it returns an empty array, not an error.**
+  `GetControlPoints(0, 0)` came back empty.
+- **The bounds are swapped against the counts' names.** The SolidWorks API help, as
+  quoted by its search index, says "1 <= index of row <= ControlPointRowCount",
+  likewise for columns, and that "The U direction of surface is in the row
+  direction". What SolidWorks 2026 did: `ControlPointColumnCount` held the u pole
+  count (`len(UKnots) - UOrder`) and `ControlPointRowCount` the v pole count, and a
+  point came back only for `Row <= ControlPointColumnCount` and
+  `Column <= ControlPointRowCount`. Looping as the help words it gave 16 points from
+  a surface of 4 × 98 poles (counts: 98 rows, 4 columns) and 9,604 from one of
+  179 × 98 (98 rows, 179 columns); every other call returned an empty array.
+  `Row` did index u: a surface rebuilt with `Row` as u matched SolidWorks' own
+  `ISurface.Evaluate` to 2.4e-13 mm, with `Column` as u it was hundreds of
+  millimetres off.
+
+What to do: take the pole counts from the knots, `n_u = len(UKnots) - UOrder` and
+`n_v = len(VKnots) - VOrder`; check that they are the same pair as the two counts;
+loop `Row` 1..`n_u` and `Column` 1..`n_v`; and **fail on any call that does not
+return exactly `ControlPointDimension` numbers**. A reader that appends whatever
+comes back loses most of the surface without a word. Only 2026 was tried; whether
+2024 or 2025 swap the counts too is not known, and other bindings were not tried.
+Code and evidence: [entries/reading/17](entries/reading/17-read-exact-b-spline-geometry.md).
+
+## 120. Editing a part the open assembly uses locks the assembly, and AddDimension2 on a hidden part crashed SolidWorks
+
+Code that edits the sketch or features of a part through that part's own
+document, while an open assembly uses it, left the assembly showing "One of
+the components of this assembly is in rollback state. The assembly is
+inaccessible now." The user could then select nothing and had to restart.
+SolidWorks 2024 SP5 (32.5.0), twice:
+
+- **`InsertRefPlane` and `ChangeSketchPlane`** on a part opened with `OpenDoc6`.
+- **`EditSketch` then `AddDimension2`** on a part open hidden as a reference.
+  This one also **crashed SolidWorks in `slduiu.dll`** (0xc0000005). The call
+  came back as `com_error` -2147417851 (0x80010105, "The server threw an
+  exception").
+
+`ISketchManager.InsertSketch(True)` did not leave the sketch on the hidden
+part. `EditRebuild3` cleared `GetActiveSketch2`, but the lock still appeared
+later.
+
+What to do instead:
+- Do not edit sketches or features of a part an open assembly uses.
+- Change sizes through an existing driving dimension, or ask the user.
+- Treat 0x80010105 as a crash: stop writing, and have the user save and restart.
+
+See [assemblies/15](entries/assemblies/15-edit-a-part-the-open-assembly-uses.md).
+
+## 121. After an `Equation(i)` put, `EditRebuild3` can leave the geometry as it was
+
+On SolidWorks 2024 SP5 (32.5.0), three gear parts each had a backlash global
+changed with the indexed put `IEquationMgr.Equation(i) = text` (the
+`_put_indexed` route in
+[connect/02](entries/connect/02-attach-from-python.md#setting-an-indexed-property)),
+and `Equation(i)` read the new text back in every one. `IModelDoc2.EditRebuild3`
+then ran on each part, with no feature errors and one solid body afterwards, and
+the parts were saved. In one part a bore-diameter global changed in the same
+batch did reach the geometry: the bore measured Ø8.35 mm afterwards. **The
+backlash change did not**: the part's volume read the same to 0.001 mm³ before
+and after (8981.381 mm³ in one part), and nothing reported a problem.
+
+A later pass ran `ForceRebuild3(False)` on each part with nothing else changed.
+Two of the three parts changed volume, by 39.15 mm³ and 39.69 mm³. The third
+part's geometry does not depend on that global, and its volume did not change.
+Parts whose globals had been set by a routine that ends in `ForceRebuild3(False)`
+showed no change under the same check. This run did not check whether the
+difference is that the bore dimension is linked to its global directly while
+the backlash reaches the teeth only through other equations.
+
+After changing equations, rebuild the **part** with `ForceRebuild3(False)`, as
+[equations/01](entries/equations/01-global-variables-from-code.md) does. Do
+not do this on an assembly: see [§93](#93-forcerebuild3false-on-an-assembly-marks-every-component-modified).
+Reading the equation back proves only the text. To notice the problem, measure
+something the change should move, such as the volume from
+[reading/10](entries/reading/10-mass-properties-as-an-oracle.md), before
+and after.
+
+## 122. `EditSuppress2` suppresses a mate in the active configuration only
+
+On SolidWorks 2024 SP5 (32.5.0), a top assembly had two configurations. A
+concentric mate in it was selected with `IFeature.Select2(False, 0)` and
+suppressed with `IModelDoc2.EditSuppress2` (reached by attribute access, see
+[§55](#55-a-zero-argument-member-that-returns-nothing-or-an-array-comes-back-uncalled)). The call returned
+`True` and `IFeature.IsSuppressed` read `True`, and the active configuration
+rebuilt with no mate errors. **The other configuration still had the mate
+on**. When that configuration was checked later, the mate reported
+`GetErrorCode2` 51, because the face it used had since been suppressed in the
+part.
+
+`IFeature.SetSuppression2(0, 2, None)` (2 is `swAllConfiguration`) returned
+`True` and suppressed the mate in both configurations. After
+`ShowConfiguration2` and a rebuild, each configuration read `IsSuppressed`
+`True` and no mate errors.
+
+To change a mate's suppression in every configuration, use
+`SetSuppression2(action, 2, None)` rather than selecting it and calling
+`EditSuppress2`. For named configurations see
+[assemblies/13](entries/assemblies/13-assembly-configurations-from-code.md#a-mates-suppression-per-configuration).
+In either case, read the result back in each configuration.
+
+## 123. `SetSystemValue3(v, 2, [name])` does not set that configuration
+
+`IDimension.SetSystemValue3`'s second argument `2` is
+`swSetValue_InAllConfigurations`; the name list does not narrow it. A distance
+mate's dimension given four values in turn, each as `SetSystemValue3(v, 2,
+[its configuration])`, read back by `GetSystemValue3(2, names)` as
+`[0, 40.5, 0, 0]` mm: the last value, in the active configuration, and 0 for
+the rest (§110). Use `3` with the names, or show each configuration and use `1`
+with `None`, which put 55.5, 55.5, 48.0 and 40.5 mm where they belonged.
+SolidWorks 2024 SP5 (32.5.0). See
+[assemblies/13](entries/assemblies/13-assembly-configurations-from-code.md#a-dimensions-value-in-this-configuration-or-in-all).
+
+## 124. On SolidWorks 2024, mates read warning 51 after a drag, and a flexible sub-assembly can keep one
+
+A drag with the drag operator that did carry through a differential's gear
+mates left every mate of the parts it moved at `GetErrorCode2` 51 with the
+warning flag `True` (eleven mates, and twenty with a lock engaged); putting
+the recorded frames back and `EditRebuild3` cleared them all. In a top
+assembly, a flexible sub-assembly's component stayed in What's Wrong with 51
+(warning) after failed mates near it were deleted; `ForceRebuild3(True)` did
+not clear it, and putting its `IComponent2.Solving` to rigid and back to
+flexible did, **but re-solved its parts to other angles** (175.9°) until their
+frames were put back. As in §95, 51 is the number 2024 gives for many mate
+states; read the warning flag, and record frames before anything that solves.
+SolidWorks 2024 SP5 (32.5.0). See
+[assemblies/05](entries/assemblies/05-test-motion-with-the-drag-operator.md#a-bevel-differential-and-a-planetary-on-2024)
+and [assemblies/18](entries/assemblies/18-flexible-sub-assemblies.md).
+
+## 125. A drive or a drag in one configuration moved components in the others
+
+In an assembly with four configurations and gear mates on in all of them, a
+temporary drive mate turned in one configuration and deleted, and drags undone
+by `Transform2` puts in one configuration, each left components moved in
+**every** configuration, including a gear that the drive did not turn in its
+own configuration; a relative angle that had read 236.6°, 287.9°, 236.6° and
+91.7° across the four read 287.9° in all of them. Re-putting a recorded frame
+for every component in every configuration fixed it, but took two rounds: the
+first round's puts in later configurations disturbed earlier ones once. Which
+step moved the other configurations was not separated. Record every
+configuration's frames before driving or dragging, restore in a loop until a
+verify pass is clean. SolidWorks 2024 SP5 (32.5.0). See
+[assemblies/17](entries/assemblies/17-turn-a-mechanism-with-a-temporary-drive.md#putting-every-configuration-back).
+
+## 126. `cmd.exe /c start "title" …` from WSL puts a "Windows cannot find" box on the screen
+
+The quotes round `start`'s window title did not survive the trip from a WSL
+shell, so `start` took the title for the program, failed, and showed a modal
+"Windows cannot find '<title>'" box on the user's desktop; nothing was
+started. `powershell.exe -NoProfile -Command "Start-Process -FilePath
+python.exe -ArgumentList … -WorkingDirectory … -WindowStyle Hidden"` started
+the same process hidden, with no box. `cmd.exe /c start "" <exe>` (an empty
+title) started SolidWorks but did not return to WSL within 450 s. See
+[connect/10](entries/connect/10-driving-from-outside-windows.md#launching-a-hidden-helper-from-wsl-not-cmdexe-start-title).
+
+## 127. A Toolbox part's own mate reference fails once its face changes, and the component shows error 51
+
+A Toolbox part carries a `MateReference` feature (`GetTypeName2`
+`PosGroupFolder`, in a `MateReferences` folder). After a copy's bore was
+changed, the part's feature walk read it at error 51, and the **assembly's**
+walk read the component itself as a `Reference` feature at error 51, while every
+mate read clean. Deleting the part's `MateReference` (`FeatureByName`,
+`Select2`, `EditDelete()`) cleared both. SolidWorks 2024 SP5 (32.5.0). See
+[assemblies/09](entries/assemblies/09-keep-an-edited-toolbox-copy.md#the-toolbox-mate-reference-that-failed-afterwards).
+
+## 128. A face ID set with `SetFaceId` was gone after the part was saved as a copy and reopened, though it survived a rebuild
+
+The remarks for `IFace2.SetFaceId` and `GetFaceId` in the help installed with
+SolidWorks 2026 say: "Face IDs are saved with the document, but face IDs are
+removed whenever the document is rebuilt." On SolidWorks 2026 SP1.1 (34.1.1),
+from compiled C#, it was the other way round:
+
+- IDs stamped on a body's faces (copied with `IBody2.Copy2(true)`, inserted with
+  `IPartDoc.CreateFeatureFromBody3`) were still there after `ForceRebuild3(false)`
+  in the same session, and SolidWorks had copied them onto the knit solid and
+  the offset surfaces made from those faces (§129).
+- After the part was saved as a copy (`IModelDocExtension.SaveAs3`, silent +
+  copy) and the copy opened with `OpenDoc6`, **every** face of the solid and of
+  four offset sheets read `GetFaceId` 0.
+
+So code that relies on the IDs to map faces in `IFeature.SetBody2(body, true)`
+must keep its own record of which face is which (points on each face, say) and
+stamp the old faces again right before every `SetBody2`; done that way, the
+swap after the reopen worked in full. A swap after a reopen **without**
+re-stamping was not run; with `ApplyUserIds` false (no mapping at all) the swap
+returned true and the features on the swapped faces errored, which is what it
+would be expected to look like. Only a `SaveAs3` copy reopened was tested, not a
+`Save3` of the same document. See
+[entries/surfacing/05](entries/surfacing/05-replace-an-imported-body-in-place.md).
+
+## 129. SolidWorks copies a stamped face ID onto the knit solid and onto offset surfaces of that face, so it is no longer unique
+
+The `SetFaceId` remarks advise checking that an ID is unique in the model
+before setting it. On SolidWorks 2026 SP1.1 (34.1.1), an ID stamped on a face of
+an imported sheet was, after `InsertSewRefSurface` and a few
+`InsertOffsetSurface(0.0, false)` features, on several faces at once: the
+original sheet's face (seen with the tree rolled back past the knit), the
+matching face of the **knit solid**, and the face of **each distance-0 offset
+surface** made from that face. One ID read on 3 faces of the model with the tree
+rolled forward. `InsertSewRefSurface` and `InsertOffsetSurface` carry the IDs
+over by themselves; nothing in the code set them there.
+
+A check of the form "this ID is on at most one face of the model" therefore
+refuses to re-stamp the old faces before `IFeature.SetBody2` as soon as
+anything has been built on them; it stopped the first run here before
+`SetBody2` was reached. Check instead that the ID is on no other face of the
+body being stamped and on no body that is not derived from that feature, and
+record where it is. See
+[entries/surfacing/05](entries/surfacing/05-replace-an-imported-body-in-place.md).
+
+## 130. `LoadFile4` from Python never returned on SolidWorks 2026 SP1.1, and the next import after an abandoned call crashed SolidWorks
+
+On SolidWorks 2026 SP1.1 (34.1.1), from Python 3 over pywin32,
+`ISldWorks.LoadFile4(path, "r", Nothing, err)` on a STEP file of one sheet body
+(late-bound: `Nothing` passed as `VARIANT(VT_DISPATCH, None)` and `err` as
+`VARIANT(VT_BYREF | VT_I4, 0)`; early-bound: `None` and `0`) **imported the file and never returned**:
+SolidWorks showed the new part, stayed idle and answered other clients, and the
+call was still blocked when a watchdog ended the script (after 300 s, 300 s
+and 180 s). This
+happened three times, late-bound (dynamic dispatch) and early-bound (a makepy
+wrapper), with 3D Interconnect on and off.
+
+Worse, after a caller had abandoned a hung `LoadFile4`, the **next**
+`LoadFile4` in that SolidWorks session answered error 1 within 0.1 s and
+SolidWorks crashed within a second (Application Error 1000, `c0000005` in
+`mfc140u.dll`). Twice. A system option changed with `SetUserPreferenceToggle`
+just before was back at its old value after the restart.
+
+From compiled C# (early-bound .NET, one STA thread) on the same machine and
+revision, `LoadFile4(path, "r", importStepData, ref err)`, with the
+`ImportStepData` from `ISldWorks.GetImportFileData(path)`, returned in 2.2-5.6 s on
+all 28 calls, over two runs. **Three things differ** between the routes: the
+binding, the import data (`Nothing` against `ImportStepData`), and the host
+(the C# ran in a worker with a COM message filter and a heartbeat that pumps
+its thread during outgoing calls). These runs do not separate them. Until someone does: import STEP from compiled C# with
+`GetImportFileData`'s data, and after any hung import restart SolidWorks before
+the next one. See
+[entries/files/01](entries/files/01-batch-convert-step.md) and
+[entries/surfacing/05](entries/surfacing/05-replace-an-imported-body-in-place.md).
+
+## 131. With 3D Interconnect on, a STEP opens as a linked `MBimport` feature, not as a plain imported surface
+
+On SolidWorks 2026 SP1.1 (34.1.1), with the system option
+`swMultiCAD_Enable3DInterconnect` (toggle 691) on, which was this install's
+setting, `LoadFile4` of a STEP holding one sheet body made a part whose only
+feature with faces was `<file>.step<1> ->`, `GetTypeName2` **`MBimport`**: 3D
+Interconnect's linked import, the arrow marking an external reference to the
+STEP. With the toggle off (and `swImportAutoRunImportDiagnostics`, 291, off as
+well), the same file came in as `Surface-Imported1`, type **`RefSurface`**, with
+no reference arrow.
+
+Code that expects an imported body it can work on as a plain feature (for
+example `IFeature.SetBody2`, which its help ties to imported geometry) should
+read `GetTypeName2` after the import and stop on `MBimport`. To turn the option
+off from code, read both toggles first with `GetUserPreferenceToggle`, set them
+with `SetUserPreferenceToggle` only around the `LoadFile4` call, and restore and
+read back the originals in `finally`: they are the user's system settings.
+`SetBody2` on an `MBimport` feature was not tried. See
+[entries/surfacing/05](entries/surfacing/05-replace-an-imported-body-in-place.md).
+
+## 132. `InsertReferencePoint` along a curve by percentage takes 0 to 100, and 0.5 puts the point at 0.5 %
+
+`IFeatureManager.InsertReferencePoint(swRefPointAlongCurve, swRefPointAlongCurvePercentage, value, 1)`
+on a selected edge, SolidWorks 2026 SP1.1 (34.1.1), compiled C#: with `value`
+**0.5** it made a reference point without complaint, 0.0050 of the way along the
+edge by arc length (22.5 mm from the midpoint); with **50** it made one at
+0.50000000 of the way, 1e-7 mm from the edge's midpoint. The value is a
+percentage, not a fraction, and a fraction is accepted silently. Read the point
+back (`IRefPoint.GetRefPoint` from `GetSpecificFeature2`, metres) and check it
+against the edge. See
+[entries/surfacing/05](entries/surfacing/05-replace-an-imported-body-in-place.md).
+
+## 133. Native STL export writes the active document, not the one you call SaveAs3 on
+
+On SolidWorks 2026 (34.0.0), `doc.SaveAs3("…\\x.STL", 0, 3)` on a part returned
+`0` but exported whatever document was **active**. An assembly had been loaded
+invisibly by opening a part with an in-context reference to it. After that part
+was closed, the assembly was active, and `ISldWorks.OpenDoc` on a part already
+loaded through it returned the part without activating it. Each STL call then
+wrote one file per assembly component, named `x - <component>-<n>.STL`, and
+nothing at `x.STL`. The `.STEP` call on the same `doc` wrote that part
+correctly, so the two formats disagree.
+
+Before an STL export, call `ISldWorks.ActivateDoc(title)` and check that
+`ISldWorks.ActiveDoc` has the part's title. Afterwards, confirm a file exists at
+the exact path you passed. A `" - "` in the output names is the symptom. Seen
+from pywin32, but the trap is in the translator, not the binding. Details:
+[entries/files/07](entries/files/07-export-a-part-to-stl-natively.md).
