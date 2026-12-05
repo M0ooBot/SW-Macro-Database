@@ -1,11 +1,11 @@
 {
   "schema": 2,
   "description": "SolidWorks automation entries. Each answers one question. Check 'status' before trusting an entry: verified means it ran against the named version ('verified_on' says what was run; 'majors' are the SolidWorks revision majors it ran on, 32 = 2024, 34 = 2026); unverified means it is well-formed against the documented API but was never executed. 'recipe' is the entry's C# recipe, the code SW-Agent runs, with a status of its own.",
-  "count": 106,
+  "count": 113,
   "by_status": {
     "partly-verified": 13,
     "unverified": 4,
-    "verified": 89
+    "verified": 96
   },
   "entries": [
     {
@@ -1685,6 +1685,11 @@
         "tab delimited",
         "CRLF",
         "closed curve",
+        "periodic spline",
+        "seam",
+        "corner at the seam rounded",
+        "GetBCurveParams5",
+        "Periodic",
         "duplicate points",
         "near-duplicate",
         "refused file",
@@ -1696,7 +1701,7 @@
       "api": [],
       "language": [],
       "status": "verified",
-      "verified_on": "SolidWorks 2025 and 2026",
+      "verified_on": "SolidWorks 2025 and 2026 (the periodic closed curve on 2026, 34.0.0)",
       "majors": [
         33,
         34
@@ -1820,7 +1825,9 @@
         "curve points",
         "metres",
         "round trip",
-        "verify"
+        "verify",
+        "GetPointCount counts doubles",
+        "99 for 33 points"
       ],
       "api": [
         "IFeature.GetDefinition",
@@ -1847,6 +1854,11 @@
       "keywords": [
         "InsertCompositeCurve",
         "composite curve",
+        "boundary surface profile",
+        "composite corner angle",
+        "natural end lean",
+        "kink at cut",
+        "pack points at cut",
         "SelectByID2",
         "selection mark",
         "REFERENCECURVES",
@@ -2947,6 +2959,10 @@
       "keywords": [
         "FeatureExtrusion3",
         "extrude",
+        "merge result false",
+        "separate bodies",
+        "ICE",
+        "offset plane direction",
         "boss",
         "blind",
         "swEndCondBlind",
@@ -3436,6 +3452,7 @@
       "answers": "How do I make a solid loft through two curves, held by guide curves, from code, with the same settings as one made in the Loft property page?",
       "keywords": [
         "InsertProtrusionBlend2",
+        "loft does not follow reload without guides",
         "InsertLoftRefSurface2",
         "loft",
         "boss loft",
@@ -3484,6 +3501,139 @@
       "evidence": [
         "2026-11-27-features-12-guided-loft-python-34"
       ],
+      "recipe": null,
+      "superseded_by": null
+    },
+    {
+      "id": "features-13-surface-revolve-from-an-imported-curve",
+      "title": "A surface revolve from an imported curve, that follows the curve",
+      "path": "entries/features/13-surface-revolve-from-an-imported-curve.md",
+      "category": "features",
+      "answers": "How do I revolve an imported curve into a surface from code, and keep the revolve following the curve when it changes?",
+      "keywords": [
+        "InsertRevolvedRefSurface",
+        "revolved surface",
+        "RevolvRefSurf",
+        "surface revolve",
+        "nose",
+        "spinner",
+        "Convert Entities",
+        "SketchUseEdge3",
+        "CreateSpline2",
+        "SimulateNaturalEnds",
+        "sketch spline from points",
+        "revolve an imported curve",
+        "Curve Through XYZ Points in a sketch",
+        "follows reload",
+        "EditSketch",
+        "SetCoords",
+        "rewrite a spline",
+        "Right Plane",
+        "end curvature zero",
+        "G2 joint"
+      ],
+      "api": [
+        "ISketchManager.SketchUseEdge3",
+        "ISketchManager.CreateSpline2",
+        "ISketchManager.CreateCenterLine",
+        "IFeatureManager.InsertRevolvedRefSurface",
+        "ISketch.ModelToSketchTransform",
+        "IModelDoc2.EditSketch",
+        "ISketchPoint.SetCoords",
+        "ISketchSpline.GetPoints2",
+        "IModelDoc2.EditDelete",
+        "ICurve.IsCircle",
+        "ICurve.CircleParams"
+      ],
+      "language": [
+        "python"
+      ],
+      "status": "verified",
+      "verified_on": "SolidWorks 2026 (revision 34.0.0)",
+      "majors": [
+        34
+      ],
+      "evidence": [],
+      "recipe": null,
+      "superseded_by": null
+    },
+    {
+      "id": "features-14-combine-solid-bodies",
+      "title": "Join two solid bodies into one, with Combine Add or a loft that merges",
+      "path": "entries/features/14-combine-solid-bodies.md",
+      "category": "features",
+      "answers": "How do I add one solid body to another from code, so the part ends up as one body?",
+      "keywords": [
+        "InsertCombineFeature",
+        "combine",
+        "Combine Add",
+        "SWBODYADD",
+        "15903",
+        "swBodyOperationType_e",
+        "SOLIDBODY",
+        "selection mark 2",
+        "CombineBodies",
+        "merge result",
+        "Merge True",
+        "multibody",
+        "junction",
+        "fin on fuselage",
+        "one body",
+        "GetFaces empty"
+      ],
+      "api": [
+        "IFeatureManager.InsertCombineFeature",
+        "IModelDocExtension.SelectByID2",
+        "IFeatureManager.InsertProtrusionBlend2",
+        "IPartDoc.GetBodies2",
+        "IBody2.GetMassProperties"
+      ],
+      "language": [
+        "python"
+      ],
+      "status": "verified",
+      "verified_on": "SolidWorks 2026 (revision 34.0.0)",
+      "majors": [
+        34
+      ],
+      "evidence": [],
+      "recipe": null,
+      "superseded_by": null
+    },
+    {
+      "id": "features-15-cut-a-body-with-a-plane",
+      "title": "Cut one solid body with a plane (Cut With Surface)",
+      "path": "entries/features/15-cut-a-body-with-a-plane.md",
+      "category": "features",
+      "answers": "How do I cut just one body of a multibody part by a reference plane from code, and which side does it keep?",
+      "keywords": [
+        "InsertCutSurface",
+        "Cut With Surface",
+        "SurfCut",
+        "cut by a plane",
+        "cut one body",
+        "feature scope",
+        "bodies to cut",
+        "VT_ARRAY VT_DISPATCH",
+        "which side is kept",
+        "flip",
+        "overhang",
+        "multibody"
+      ],
+      "api": [
+        "IFeatureManager.InsertCutSurface",
+        "IFeature.Select2",
+        "IFeatureManager.InsertRefPlane"
+      ],
+      "language": [
+        "python"
+      ],
+      "status": "verified",
+      "verified_on": "SolidWorks 2026 (revision 34.0.0)",
+      "majors": [
+        34
+      ],
+      "evidence": [],
       "recipe": null,
       "superseded_by": null
     },
@@ -4193,6 +4343,8 @@
       "keywords": [
         "polling",
         "poll",
+        "what advances GetUpdateStamp",
+        "rename does not change stamp",
         "change detection",
         "GetUpdateStamp",
         "GetFeatureCount",
@@ -4518,6 +4670,112 @@
       "superseded_by": null
     },
     {
+      "id": "reading-18-read-a-sketch-as-one-ordered-loop",
+      "title": "Read a drawn sketch back as points and tangents in model space, ready to chain into one loop",
+      "path": "entries/reading/18-read-a-sketch-as-one-ordered-loop.md",
+      "category": "reading",
+      "answers": "How do I read a sketch the user drew back as ordered points in model space, with its corners, without editing it?",
+      "keywords": [
+        "read a sketch",
+        "sketch to points",
+        "ordered loop",
+        "chain segments",
+        "GetSketchSegments",
+        "ConstructionGeometry",
+        "construction lines",
+        "centreline",
+        "GetCurve on a sketch segment",
+        "GetEndParams",
+        "unbounded line",
+        "-10000 10000",
+        "arc full circle",
+        "ReverseEvaluate",
+        "GetTessPts with ends",
+        "Evaluate2 tangent",
+        "corner angle",
+        "tangent join",
+        "sketch inference",
+        "automatic relation",
+        "AddToDB",
+        "import a section sketch"
+      ],
+      "api": [
+        "ISketch.GetSketchSegments",
+        "ISketchSegment.ConstructionGeometry",
+        "ISketchSegment.GetType",
+        "ISketchSegment.GetCurve",
+        "ISketchSegment.GetStartPoint2",
+        "ISketchArc.GetRotationDir",
+        "ISketchSpline.GetPoints2",
+        "ICurve.GetEndParams",
+        "ICurve.ReverseEvaluate",
+        "ICurve.Evaluate2",
+        "ICurve.GetTessPts",
+        "ISketch.ModelToSketchTransform",
+        "ISketchManager.AddToDB"
+      ],
+      "language": [
+        "python"
+      ],
+      "status": "verified",
+      "verified_on": "SolidWorks 2026 (revision 34.0.0)",
+      "majors": [
+        34
+      ],
+      "evidence": [],
+      "recipe": null,
+      "superseded_by": null
+    },
+    {
+      "id": "reading-19-bodies-of-a-feature-and-their-tessellation",
+      "title": "Find the bodies a feature made, the feature a body came from, and their triangles",
+      "path": "entries/reading/19-bodies-of-a-feature-and-their-tessellation.md",
+      "category": "reading",
+      "answers": "Which bodies did this feature make, which feature made this body, and how do I get their triangles?",
+      "keywords": [
+        "bodies of a feature",
+        "which body",
+        "which feature made this body",
+        "GetFeatures",
+        "GetBody",
+        "body name",
+        "feature[1]",
+        "feature[2]",
+        "multibody",
+        "keep-in",
+        "tessellation",
+        "GetTessTriangles",
+        "triangles",
+        "mesh",
+        "chord error",
+        "containment",
+        "Merge False",
+        "separate bodies",
+        "ICE"
+      ],
+      "api": [
+        "IFeature.GetFaces",
+        "IFace2.GetBody",
+        "IBody2.Name",
+        "IBody2.GetFeatures",
+        "IPartDoc.GetBodies2",
+        "IFace2.GetTessTriangles",
+        "IBody2.GetMassProperties",
+        "IFeatureManager.FeatureExtrusion3"
+      ],
+      "language": [
+        "python"
+      ],
+      "status": "verified",
+      "verified_on": "SolidWorks 2026 (revision 34.0.0)",
+      "majors": [
+        34
+      ],
+      "evidence": [],
+      "recipe": null,
+      "superseded_by": null
+    },
+    {
       "id": "sketches-01-2d-sketch-as-vba",
       "title": "Generate a 2D sketch as a VBA macro",
       "path": "entries/sketches/01-2d-sketch-as-vba.md",
@@ -4838,7 +5096,9 @@
         "fill",
         "manual steps",
         "recipe",
-        "surface"
+        "surface",
+        "InsertNetBlend2",
+        "from code"
       ],
       "api": [],
       "language": [],
@@ -4862,6 +5122,7 @@
         "front plane",
         "top plane",
         "right plane",
+        "right plane sketch x is -Z",
         "orientation",
         "Y up",
         "Z up",
@@ -5065,6 +5326,126 @@
         "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34",
         "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34-stamp"
       ],
+      "recipe": null,
+      "superseded_by": null
+    },
+    {
+      "id": "surfacing-06-boundary-surface-from-code",
+      "title": "Build a Boundary Surface from code, and what can and cannot be changed afterwards",
+      "path": "entries/surfacing/06-boundary-surface-from-code.md",
+      "category": "surfacing",
+      "answers": "How do I make a Boundary Surface over imported curves from code, and can I change its curves afterwards?",
+      "keywords": [
+        "boundary surface",
+        "InsertNetBlend2",
+        "NetBlend",
+        "net blend",
+        "SetNetBlendCurveData",
+        "SetNetBlendDirectionData",
+        "Boundary-Surface1",
+        "InsertBoundarySurface",
+        "selection mark 8193",
+        "8194",
+        "8192",
+        "direction 1",
+        "direction 2",
+        "profiles and guides",
+        "returns None",
+        "GetLastFeatureAdded",
+        "IBoundaryBossFeatureData",
+        "D1Curves",
+        "D2Curves",
+        "add a profile",
+        "add a guide",
+        "ModifyDefinition caps",
+        "capped solid",
+        "delete and re-insert",
+        "composite profile",
+        "mixed piece count",
+        "edge as profile",
+        "tangency to face",
+        "curvature to face",
+        "end condition ignored",
+        "swBoundaryBossTangencyType_e",
+        "influence 32",
+        "periodic face",
+        "no seam edge",
+        "follows reload"
+      ],
+      "api": [
+        "IFeatureManager.InsertNetBlend2",
+        "IFeatureManager.SetNetBlendCurveData",
+        "IFeatureManager.SetNetBlendDirectionData",
+        "IModelDocExtension.SelectByID2",
+        "IEntity.Select4",
+        "IModelDocExtension.GetLastFeatureAdded",
+        "IModelDoc2.GetFeatureCount",
+        "IFeature.GetDefinition",
+        "IBoundaryBossFeatureData.GetCurvesCount",
+        "IBoundaryBossFeatureData.D1Curves",
+        "IBoundaryBossFeatureData.D2Curves",
+        "IBoundaryBossFeatureData.GetGuideTangencyType",
+        "IBoundaryBossFeatureData.AccessSelections",
+        "IBoundaryBossFeatureData.ReleaseSelectionAccess",
+        "IFeature.ModifyDefinition",
+        "IModelDocExtension.DeleteSelection2"
+      ],
+      "language": [
+        "python"
+      ],
+      "status": "verified",
+      "verified_on": "SolidWorks 2026 (revision 34.0.0)",
+      "majors": [
+        34
+      ],
+      "evidence": [],
+      "recipe": null,
+      "superseded_by": null
+    },
+    {
+      "id": "surfacing-07-trim-a-surface-from-code",
+      "title": "Trim a surface from code, by a curve, a plane, another surface, or mutually",
+      "path": "entries/surfacing/07-trim-a-surface-from-code.md",
+      "category": "surfacing",
+      "answers": "How do I trim one surface by a curve, a plane or another surface from code, and choose which piece to keep?",
+      "keywords": [
+        "trim surface",
+        "PreTrimSurface",
+        "PostTrimSurface",
+        "TrimRefSurface",
+        "mutual trim",
+        "standard trim",
+        "trim tool",
+        "trim by curve",
+        "trim by plane",
+        "trim by edge refused",
+        "pieces to keep",
+        "SelectByRay",
+        "swSelSURFACEBODIES",
+        "75",
+        "SelectByID2 SURFACEBODY point returns False",
+        "selection cleared",
+        "GetFaces empty",
+        "junction",
+        "fairing foot"
+      ],
+      "api": [
+        "IFeatureManager.PreTrimSurface",
+        "IFeatureManager.PostTrimSurface",
+        "IModelDocExtension.SelectByRay",
+        "IModelDocExtension.SelectByID2",
+        "IEntity.Select4",
+        "IFeatureManager.InsertSewRefSurface"
+      ],
+      "language": [
+        "python"
+      ],
+      "status": "verified",
+      "verified_on": "SolidWorks 2026 (revision 34.0.0)",
+      "majors": [
+        34
+      ],
+      "evidence": [],
       "recipe": null,
       "superseded_by": null
     }

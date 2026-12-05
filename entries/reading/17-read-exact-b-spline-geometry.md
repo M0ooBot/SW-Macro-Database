@@ -313,5 +313,7 @@ bound was `ControlPointColumnCount`, not `ControlPointRowCount`.
   STEP this readback was compared with
 - [curves/05 — Read curve points back](../curves/05-read-curve-points-back.md): a
   curve feature's points, rather than an edge's B-spline
+- [curves/01 — The .sldcrv format](../curves/01-sldcrv-file-format.md#closed-curves):
+  a closed curve file read back through `GetBCurveParams5` as periodic (`Periodic` 1)
 - [GOTCHAS.md](../../GOTCHAS.md) §118 (`VP0`), §119 (`GetControlPoints`), §5 and
   §55 (zero-argument members), §39 (`DISPATCH_METHOD`)
