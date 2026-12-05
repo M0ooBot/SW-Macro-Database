@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "preamble": "Every SolidWorks API member used anywhere in this collection, what interface it\nlives on, and whether it has been observed working. Sorted by interface.\n\n**Verified** = run against a real SolidWorks and the result observed.\n**Unverified** = well-formed against the documented surface, never executed.\n\n\"SW 2026 (34.0.0)\" rows come from one probe run (20260914-180426, 33 of 33\nprobes passed) whose code and results are in\n[`code/python/gear_generator/probe/`](code/python/gear_generator/probe/harness.py).\nThey were written from the probe's `--ledger` output and then checked against\nthe probe code: a member a probe listed but never invoked is not marked\nverified. `FixComponent` was not invoked in that run; it was verified in the\nrerun 20260914-183429 (33 of 33 passed), whose results sit beside the first. See [connect/11](entries/connect/11-probe-an-api-member-on-a-live-session.md).\n\nRows marked \"dev runs 2026-09-15\" come from three later development runs of\nthe same probe on SolidWorks 2026 (revision 34.0.0): 20260915-015506,\n20260915-020933 and 20260915-022314, the last passing all 41 probes it ran.\nTheir excerpts are in\n[`probe-log-excerpts-20260915.txt`](code/python/gear_generator/probe/results/probe-log-excerpts-20260915.txt).\nAs before, a member a probe listed but never reached is left unverified.\n\nRows marked \"helical runs 2026-09-15\" come from two full runs of the same\nprobe on SolidWorks 2026 (revision 34.0.0): 20260915-002812, 43 of 43 probes\npassed, after helical and herringbone gears were added, and 20260915-023929,\n54 of 54, after internal, crossed and bevel gears. Their reports and JSON sit\nbeside the earlier results, with the user's documents and profile path\nreplaced by placeholders, and `latest.json` is now 20260915-023929.\n\nRows marked \"Airfoil Converter 2026-09-16\" come from that tool's lofting and\npolling work on SolidWorks 2026, from Python over pywin32: a loft built from\ncode reproduced the user's hand-made loft, its lofts were written to STEP and\nmeasured, and a stutter was traced to the poll. The evidence is in\n[features/12](entries/features/12-guided-loft.md),\n[surfacing/03](entries/surfacing/03-how-a-loft-fills-between-profiles.md),\n[files/04](entries/files/04-export-a-body-to-step.md) and\n[reading/11](entries/reading/11-cheap-change-detection.md). A member that is\nin that code but whose result nobody recorded stays unverified; its tests run\nagainst a fake SolidWorks only.\n\nRows marked \"Airfoil Converter 2026-09-22\" come from a day of experiments on\nSolidWorks 2026 SP0.0 (revision 34.0.0), Windows, Python 3.13 with pywin32,\ndriving a save-as copy of a **real 397-feature part** (six lofts through about\n33 guide curves each, plus splits, inserts and mirrors). Fifty-two numbered\nexperiments, each with its log; the findings are written up in\n[curves/12](entries/curves/12-roll-the-tree-back-before-reloading.md),\n[surfacing/04](entries/surfacing/04-cap-a-refused-loft-into-a-solid.md),\n[reading/12](entries/reading/12-snapshot-suppression-before-you-suppress.md),\n[reading/13](entries/reading/13-measure-a-wall-between-two-bodies.md) and the\nupdates to [curves/06](entries/curves/06-composite-curve.md),\n[curves/08](entries/curves/08-rebuild-once-at-the-end.md) and\n[surfacing/03](entries/surfacing/03-how-a-loft-fills-between-profiles.md). They\nwere carried into the Airfoil Converter's v1.6 and v1.7 releases (commits\nf63df5d, 0db0d66, 8566952, a2c1914, 1bdec01, 7caf687, 8555d5f). A member that\nwas tried and refused is recorded as refused rather than left out.\n\nRows marked \"SW 2024 (32.5.0), 2026-10-01\" come from one session on SolidWorks 2024 SP5 (revision\n32.5.0), Windows Python 3.13 with pywin32 launched from WSL, attached through\nthe ROT moniker, reading a user's open parts and removing one appearance. The\nevidence is in\n[appearance/01](entries/appearance/01-read-and-remove-a-part-appearance.md).\nA member found to exist with `GetIDsOfNames` but never run is unverified.\n\nRows marked \"tier 7/8 2026-11-13/14\" come from the Gear-Generator probe's tiers 7 and 8 and\nits end-to-end checks, run on SolidWorks 2026 (revisions 34.0.0 and 34.1.1) and\nSolidWorks 2024 SP5 (32.5.0) on 2026-11-13 and 2026-11-14, Python over pywin32\nlate binding: a skeleton part with an assembly of fixed components, which\nrebuild marks what modified, and gear trains mated so they turn. The evidence is\nin [assemblies/10](entries/assemblies/10-mate-a-gear-train-that-turns.md),\n[assemblies/11](entries/assemblies/11-change-a-mated-gear-train.md),\n[assemblies/12](entries/assemblies/12-rebuild-scope-and-the-save-flag.md),\n[reading/16](entries/reading/16-measure-between-two-selections.md) and the\nadditions to assemblies/01, 02, 05, 06 and documents/02. The decisive runs are\n2026 34.1.1 full run 20261114-081921 and runs 20261114-095421 and\n20261114-105135, and 2024 SP5 runs 20261114-071324, 20261114-073328,\n20261114-102300 and 20261114-111150, each in a SolidWorks\nstarted fresh for it; an earlier 2024 run (20261114-040636) that shared its\nsession with an assembly SolidWorks could not close is superseded by them. The\nresult files stay in the Gear-Generator repository.\n\nRows marked \"SW 2024 (32.5.0), 2026-11-16\" come from one session on SolidWorks 2024 SP5\n(revision 32.5.0) on 2026-11-15 and 2026-11-16, Windows Python 3.13 with pywin32\nlate binding launched from WSL, editing and checking assemblies a person had\nbuilt: a planetary gearbox with sliding dog-clutch sleeves in four\nconfigurations, a bevel differential with a locking collar in three, and a top\nassembly holding such sub-assemblies, flexible. The evidence is in\n[assemblies/16](entries/assemblies/16-free-a-rotation-without-moving-anything.md),\n[assemblies/17](entries/assemblies/17-turn-a-mechanism-with-a-temporary-drive.md),\n[assemblies/18](entries/assemblies/18-flexible-sub-assemblies.md) and the\nadditions to assemblies/01, 02, 03, 05, 09, 10, 12 and 13, features/02 and\nconnect/10. Its scripts and their output are not kept in this repo; the\nentries quote them.\n",
+  "preamble": "Every SolidWorks API member used anywhere in this collection, what interface it\nlives on, and whether it has been observed working. Sorted by interface.\n\n**Verified** = run against a real SolidWorks and the result observed.\n**Unverified** = well-formed against the documented surface, never executed.\n\n\"SW 2026 (34.0.0)\" rows come from one probe run (20260914-180426, 33 of 33\nprobes passed) whose code and results are in\n[`code/python/gear_generator/probe/`](code/python/gear_generator/probe/harness.py).\nThey were written from the probe's `--ledger` output and then checked against\nthe probe code: a member a probe listed but never invoked is not marked\nverified. `FixComponent` was not invoked in that run; it was verified in the\nrerun 20260914-183429 (33 of 33 passed), whose results sit beside the first. See [connect/11](entries/connect/11-probe-an-api-member-on-a-live-session.md).\n\nRows marked \"dev runs 2026-09-15\" come from three later development runs of\nthe same probe on SolidWorks 2026 (revision 34.0.0): 20260915-015506,\n20260915-020933 and 20260915-022314, the last passing all 41 probes it ran.\nTheir excerpts are in\n[`probe-log-excerpts-20260915.txt`](code/python/gear_generator/probe/results/probe-log-excerpts-20260915.txt).\nAs before, a member a probe listed but never reached is left unverified.\n\nRows marked \"helical runs 2026-09-15\" come from two full runs of the same\nprobe on SolidWorks 2026 (revision 34.0.0): 20260915-002812, 43 of 43 probes\npassed, after helical and herringbone gears were added, and 20260915-023929,\n54 of 54, after internal, crossed and bevel gears. Their reports and JSON sit\nbeside the earlier results, with the user's documents and profile path\nreplaced by placeholders, and `latest.json` is now 20260915-023929.\n\nRows marked \"Airfoil Converter 2026-09-16\" come from that tool's lofting and\npolling work on SolidWorks 2026, from Python over pywin32: a loft built from\ncode reproduced the user's hand-made loft, its lofts were written to STEP and\nmeasured, and a stutter was traced to the poll. The evidence is in\n[features/12](entries/features/12-guided-loft.md),\n[surfacing/03](entries/surfacing/03-how-a-loft-fills-between-profiles.md),\n[files/04](entries/files/04-export-a-body-to-step.md) and\n[reading/11](entries/reading/11-cheap-change-detection.md). A member that is\nin that code but whose result nobody recorded stays unverified; its tests run\nagainst a fake SolidWorks only.\n\nRows marked \"Airfoil Converter 2026-09-22\" come from a day of experiments on\nSolidWorks 2026 SP0.0 (revision 34.0.0), Windows, Python 3.13 with pywin32,\ndriving a save-as copy of a **real 397-feature part** (six lofts through about\n33 guide curves each, plus splits, inserts and mirrors). Fifty-two numbered\nexperiments, each with its log; the findings are written up in\n[curves/12](entries/curves/12-roll-the-tree-back-before-reloading.md),\n[surfacing/04](entries/surfacing/04-cap-a-refused-loft-into-a-solid.md),\n[reading/12](entries/reading/12-snapshot-suppression-before-you-suppress.md),\n[reading/13](entries/reading/13-measure-a-wall-between-two-bodies.md) and the\nupdates to [curves/06](entries/curves/06-composite-curve.md),\n[curves/08](entries/curves/08-rebuild-once-at-the-end.md) and\n[surfacing/03](entries/surfacing/03-how-a-loft-fills-between-profiles.md). They\nwere carried into the Airfoil Converter's v1.6 and v1.7 releases (commits\nf63df5d, 0db0d66, 8566952, a2c1914, 1bdec01, 7caf687, 8555d5f). A member that\nwas tried and refused is recorded as refused rather than left out.\n\nRows marked \"SW 2024 (32.5.0), 2026-10-01\" come from one session on SolidWorks 2024 SP5 (revision\n32.5.0), Windows Python 3.13 with pywin32 launched from WSL, attached through\nthe ROT moniker, reading a user's open parts and removing one appearance. The\nevidence is in\n[appearance/01](entries/appearance/01-read-and-remove-a-part-appearance.md).\nA member found to exist with `GetIDsOfNames` but never run is unverified.\n\nRows marked \"tier 7/8 2026-11-13/14\" come from the Gear-Generator probe's tiers 7 and 8 and\nits end-to-end checks, run on SolidWorks 2026 (revisions 34.0.0 and 34.1.1) and\nSolidWorks 2024 SP5 (32.5.0) on 2026-11-13 and 2026-11-14, Python over pywin32\nlate binding: a skeleton part with an assembly of fixed components, which\nrebuild marks what modified, and gear trains mated so they turn. The evidence is\nin [assemblies/10](entries/assemblies/10-mate-a-gear-train-that-turns.md),\n[assemblies/11](entries/assemblies/11-change-a-mated-gear-train.md),\n[assemblies/12](entries/assemblies/12-rebuild-scope-and-the-save-flag.md),\n[reading/16](entries/reading/16-measure-between-two-selections.md) and the\nadditions to assemblies/01, 02, 05, 06 and documents/02. The decisive runs are\n2026 34.1.1 full run 20261114-081921 and runs 20261114-095421 and\n20261114-105135, and 2024 SP5 runs 20261114-071324, 20261114-073328,\n20261114-102300 and 20261114-111150, each in a SolidWorks\nstarted fresh for it; an earlier 2024 run (20261114-040636) that shared its\nsession with an assembly SolidWorks could not close is superseded by them. The\nresult files stay in the Gear-Generator repository.\n\nRows marked \"SW 2024 (32.5.0), 2026-11-16\" come from one session on SolidWorks 2024 SP5\n(revision 32.5.0) on 2026-11-15 and 2026-11-16, Windows Python 3.13 with pywin32\nlate binding launched from WSL, editing and checking assemblies a person had\nbuilt: a planetary gearbox with sliding dog-clutch sleeves in four\nconfigurations, a bevel differential with a locking collar in three, and a top\nassembly holding such sub-assemblies, flexible. The evidence is in\n[assemblies/16](entries/assemblies/16-free-a-rotation-without-moving-anything.md),\n[assemblies/17](entries/assemblies/17-turn-a-mechanism-with-a-temporary-drive.md),\n[assemblies/18](entries/assemblies/18-flexible-sub-assemblies.md) and the\nadditions to assemblies/01, 02, 03, 05, 09, 10, 12 and 13, features/02 and\nconnect/10. Its scripts and their output are not kept in this repo; the\nentries quote them.\n\nRows marked \"Plane-Builder probes 2026-11-03\" come from one night of probe runs\non SolidWorks 2026 SP0.0 (revision 34.0.0), Windows Python 3.13 with pywin32\ndriven from WSL, building a fuselage-like part from imported curves. Each row\nnames the result record that showed it (`p10_boundary-…`, `p9_creases-…` and so\non: the probe and its timestamp). Two records whose outcome was later corrected,\n`p10c_modify-20261103-040947` and `-041533`, are not cited. The evidence is in\n[surfacing/06](entries/surfacing/06-boundary-surface-from-code.md) and the\nentries it links.\n",
   "sections": [
     {
       "title": "ISldWorks (the application)",
@@ -53,6 +53,10 @@
     {
       "title": "Composite curve feature data (from `IFeature.GetDefinition` on a `CompositeCurve`)",
       "note": "The interface name was not recorded in the source; see [curves/06](entries/curves/06-composite-curve.md)."
+    },
+    {
+      "title": "IBoundaryBossFeatureData (from `IFeature.GetDefinition` on a `NetBlend`)",
+      "note": "A Boundary Surface's feature data. **Read it inside `AccessSelections`**: outside,\nthe tangency, tangent length and influence getters read 0 whatever was set.\n**Never commit it** with `ModifyDefinition` (GOTCHAS §134). See\n[surfacing/06](entries/surfacing/06-boundary-surface-from-code.md).\n\n| Member | Purpose | Status |\n|---|---|---|"
     },
     {
       "title": "ISweepFeatureData (from `IFeature.GetDefinition` on a `Sweep` or `SweepCut`)",
@@ -196,7 +200,7 @@
     },
     {
       "title": "Constants used",
-      "note": "Relations, passed to `AddConstraint` as strings:\n`sgCOINCIDENT`, `sgMIDPOINT`, `sgHORIZONTAL2D`, `sgVERTICAL2D`, `sgPARALLEL`,\n`sgPERPENDICULAR`, `sgTANGENT`, `sgEQUAL`, `sgCONCENTRIC`, `sgCOLINEAR`,\n`sgSYMMETRIC`, `sgFIXED`. Verified by geometry on SW 2026 (34.0.0) through\n`IModelDoc2.SketchAddConstraints`: `sgCOINCIDENT`, `sgHORIZONTAL2D`,\n`sgTANGENT`, `sgSYMMETRIC`, `sgFIXED`, `sgVERTICAL2D`, and `sgSAMELENGTH`, which made two\ncircles' radii equal where **`sgEQUAL` did nothing**. See\n[sketches/03](entries/sketches/03-relation-constants.md).\n\nDimension types (`swDimensionType_e`):\n`swDistanceDim`, `swRadiusDim`, `swDiameterDim`, `swAngularDim`.\n\nSelection type strings for `SelectByID2`: `REFERENCECURVES` for a reference\ncurve; `PLANE` for a reference plane by its tree name; `AXIS` for a reference\naxis; `EXTSKETCHSEGMENT` for a closed sketch's line as `LineN@Sketch`;\n`EXTSKETCHPOINT` for a sketch point by location, or a component's origin as\n`Point1@Origin@<component>@<assembly>`; `SURFACEBODY` for a body by its own `IBody2.Name`,\nwhich is how a knit's inputs are picked (Airfoil Converter 2026-09-22).\n\nSelection marks that decided a feature, SW 2026: loft profiles 1 and loft\nguides 2 (Airfoil Converter 2026-09-16); and on 34.0.0: revolve axis line\n16; `InsertRefPlane` references 0 and 1 in order; loft sections all 1;\nmates 1; circular pattern axis 1 and seed 4; sweep profile 1 and path 4;\nmirror body 256 and plane 2 (body at mark 1 mirrored nothing).\n\nFeature type names from `GetTypeName2`: `CurveInFile`, `CompositeCurve`,\n`FtrFolder`, `RefPlane`. From the 2026-09-22 work: `SewRefSurface` (a knit),\n`PlanarSurface` (a planar cap), `FillRefSurface` (a filled surface), and, on\nthe real part walked there, `Split`, `CombineBodies`, `NetBlend` and `ICE`.\nAlso seen on SW 2026 (34.0.0): `RefAxis`,\n`ProfileFeature` (a sketch), `OriginProfileFeature`, `Extrusion`, `ICE` (a cut),\n`CirPattern`, `EqnFolder`, `MaterialFolder`, `MateGroup`, `MateCoincident`,\n`MateDistanceDim`, `MatePlanarAngleDim`, and from the dev runs of 2026-09-15\n`Revolution`, `BlendCut`, `MoveCopyBody`, and from the helical runs `Sweep`,\n`SweepCut`, `MirrorSolid`. Mates on SW 2024 SP5 (32.5.0): `MateConcentric`,\n`MateCoincident`, **`MateGearDim`** (a gear mate), `MateCoordinate`,\n`MateLimitDistanceDim`, and `FtrFolder` for folder markers under `MateGroup`.\n\nMates from tier 7/8 2026-11-13/14: `MateLock` (a lock mate) and `MateGearDim` on SW 2026 too.\n`swMateType_e` from `swconst.tlb`: `16` lock, `1` concentric, `10` gear;\n`swMateAlign_e` `0` aligned, `1` anti-aligned, `2` closest; `swAddMateError_e`\n`0` `swAddMateError_ErrorUknown`, `1` no error, `5` over-defined assembly (also\n`2` incorrect mate type, `3` incorrect alignment, `4` incorrect selections, `6`\nincorrect gear ratios, never seen); `swFeatureError_e` `46`\n`swFeatureErrorMateOverdefined`, `47` `swFeatureErrorMateIlldefined`;\n`swFeatureSuppressionAction_e` `0` suppress, `1` unsuppress;\n`swInConfigurationOpts_e` `1` this configuration; `swOpenDocOptions_e` `1`\nsilent; `swComponentFullyResolved` `2`, what `IComponent2.GetSuppression2`\nread on every component after a reopen. File warnings and errors seen: `128`\n`swFileLoadWarning_AlreadyOpen`, `65536` `swFileWithSameTitleAlreadyOpen`.\n`IMateEntity2.ReferenceType2` also read `4` (a plane), `5` (an axis) and `0`\n(a whole component, on a lock).\n\n`swMateType_e` (read from `swconst.dll`): `0` coincident, `1` concentric,\n`5` distance, `10` gear, `20` coordinate. `swSelectType_e`: `1` edges, `2`\nfaces, `11` sketch points, `25` external sketch points.\n\n`swGuideCurveInfluence_e`: `0` to next guide (run, and the hand-made loft's\nvalue), `1` to next sharp, `2` to next edge, `3` global (read only).\n`swFeatureSuppressionAction_e`: `0` suppress, `1` unsuppress.\n`swMoveRollbackBarTo_e`, read off this machine's `swconst.tlb` on 2026-09-22:\n`1` End, `2` PreviousPosition (answers `True` and moves nothing on SW 2026),\n`3` BeforeFeature, `4` AfterFeature. `swBodyType_e`: `0` solid, `1` sheet.\n`swInConfigurationOpts_e`: `1` this configuration. `swSaveAsOptions_e`: `1`\nsilent, `2` copy. All read from `swconst.tlb` on SW 2026 by the Airfoil\nConverter; only the influence `0` and the save-as options are behind a\nrecorded run.\n\nLoft type names the Airfoil Converter uses to find its lofts: `Blend` (solid)\nand `BlendRefSurface` (surface). They are the tool's constants; no recorded run\nprinted them.\n\n`swTwistControlType_e`: `8` constant twist along path. `swRefPlaneReferenceConstraints_e`:\n`8` distance, `256` its flip option, `2` perpendicular, `4` coincident. All read from\n`swconst.tlb` and used in calls that ran on SW 2026 (34.0.0).\n\n`swFeatureTreeFolderType_e` for `InsertFeatureTreeFolder2`, by observed\nbehaviour rather than by header: `2` wraps the selection in a new folder, `1`\nmakes a folder that does not contain it, `3` hands back the existing\n`Surface Bodies` folder, `0` does nothing. See\n[curves/11](entries/curves/11-feature-tree-folders.md).\n\nA folder in the feature walk is two features: the folder, and a closing\nsentinel after everything it holds. The sentinel is usually named\n`FolderN___EndTag___` after the folder's first automatic name, but after a part\nis reopened it can be `FolderN___EndTag___0`; do not match it by name\n([curves/11](entries/curves/11-feature-tree-folders.md)).\n\nSelection type numbers seen from `GetSelectedObjectType3`: 1 edge, 2 face,\n3 vertex, 4 plane, 5 axis, 6 reference point, 9 sketch, 24 sketch segment,\n25 sketch point.\n\nNeutral-format errors seen on a `.step`: `2097152` `swFileRequiresRepairError`\nfrom `OpenDoc6`, `1024` `swInvalidFileTypeError` from `GetOpenDocSpec`. See\n[files/01](entries/files/01-batch-convert-step.md).\n\n`swDocumentTypes_e` from `IModelDoc2.GetType`: `1` part and `2` assembly, both\nobserved. The enum also defines a drawing value; it was not seen here.\n\nFile versions, from `VersionHistory` and `GetLatestSupportedFileVersion`:\n`11000` is 2018, `14000` is 2021, `19000` is 2026. These are **not** the\n`RevisionNumber` majors above, where 34 is 2026. Two schemes for one release;\ndo not compare across them.\n\nNumbers read from `swconst.tlb` on SW 2026 with makepy and used in calls that\nran (the behaviour is verified, the member names are the type library's):\n`swDocumentTypes_e` 1 part, 2 assembly; `swUserPreferenceIntegerValue_e`\n47 `swUnitsLinear`, 263 `swUnitSystem`; `swLengthUnit_e` 0 mm, 3 inches;\n`swUnitSystem_e` 5 MMGS; `swUserPreferenceToggle_e` 10 `swInputDimValOnCreate`;\n`swEndConditions_e` 0 blind, 1 through all, 9 through all both;\n`swSaveAsVersion_e` 0 current; `swSaveAsOptions_e` 1 silent;\n`swMateType_e` 0 coincident, 5 distance, 6 angle; `swMateAlign_e` 2 closest;\n`swConstrainedStatus_e` 2 under, 3 fully, 4 over (4 not observed);\n`swRefPlaneReferenceConstraints_e` 2 perpendicular, 4 coincident.\n\nRead from `swconst.chm` installed with SW 2024 ([connect/12](entries/connect/12-read-the-api-help-offline.md))\nand used in calls that ran: `swDisplayStateOpts_e` 1 `swThisDisplayState`\n(2 all, 3 specified, not used); `swViewDisplayMode_e` 5\n`swViewDisplayMode_ShadedWithEdges`, observed (the enum runs 2 to 13)."
+      "note": "Relations, passed to `AddConstraint` as strings:\n`sgCOINCIDENT`, `sgMIDPOINT`, `sgHORIZONTAL2D`, `sgVERTICAL2D`, `sgPARALLEL`,\n`sgPERPENDICULAR`, `sgTANGENT`, `sgEQUAL`, `sgCONCENTRIC`, `sgCOLINEAR`,\n`sgSYMMETRIC`, `sgFIXED`. Verified by geometry on SW 2026 (34.0.0) through\n`IModelDoc2.SketchAddConstraints`: `sgCOINCIDENT`, `sgHORIZONTAL2D`,\n`sgTANGENT`, `sgSYMMETRIC`, `sgFIXED`, `sgVERTICAL2D`, and `sgSAMELENGTH`, which made two\ncircles' radii equal where **`sgEQUAL` did nothing**. See\n[sketches/03](entries/sketches/03-relation-constants.md).\n\nDimension types (`swDimensionType_e`):\n`swDistanceDim`, `swRadiusDim`, `swDiameterDim`, `swAngularDim`.\n\nSelection type strings for `SelectByID2`: `REFERENCECURVES` for a reference\ncurve; `PLANE` for a reference plane by its tree name; `AXIS` for a reference\naxis; `EXTSKETCHSEGMENT` for a closed sketch's line as `LineN@Sketch`;\n`EXTSKETCHPOINT` for a sketch point by location, or a component's origin as\n`Point1@Origin@<component>@<assembly>`; `SURFACEBODY` for a body by its own `IBody2.Name`,\nwhich is how a knit's inputs are picked (Airfoil Converter 2026-09-22).\n\nSelection marks that decided a feature, SW 2026: loft profiles 1 and loft\nguides 2 (Airfoil Converter 2026-09-16); and on 34.0.0: revolve axis line\n16; `InsertRefPlane` references 0 and 1 in order; loft sections all 1;\nmates 1; circular pattern axis 1 and seed 4; sweep profile 1 and path 4;\nmirror body 256 and plane 2 (body at mark 1 mirrored nothing).\n\nFeature type names from `GetTypeName2`: `CurveInFile`, `CompositeCurve`,\n`FtrFolder`, `RefPlane`. From the 2026-09-22 work: `SewRefSurface` (a knit),\n`PlanarSurface` (a planar cap), `FillRefSurface` (a filled surface), and, on\nthe real part walked there, `Split`, `CombineBodies`, `NetBlend` and `ICE`.\nAlso seen on SW 2026 (34.0.0): `RefAxis`,\n`ProfileFeature` (a sketch), `OriginProfileFeature`, `Extrusion`, `ICE` (a cut, **and** an\nextrusion made with Merge off while another body exists, GOTCHAS §143),\n`CirPattern`, `EqnFolder`, `MaterialFolder`, `MateGroup`, `MateCoincident`,\n`MateDistanceDim`, `MatePlanarAngleDim`, and from the dev runs of 2026-09-15\n`Revolution`, `BlendCut`, `MoveCopyBody`, from the Plane-Builder probes of\n2026-11-03 `NetBlend` (a Boundary Surface) and `RevolvRefSurf` (a surface\nrevolve), and from the helical runs `Sweep`,\n`SweepCut`, `MirrorSolid`. Mates on SW 2024 SP5 (32.5.0): `MateConcentric`,\n`MateCoincident`, **`MateGearDim`** (a gear mate), `MateCoordinate`,\n`MateLimitDistanceDim`, and `FtrFolder` for folder markers under `MateGroup`.\nFrom the Plane-Builder probes of 2026-11-03 also `CombineBodies` (Combine Add),\n`TrimRefSurface` (Trim Surface) and `SurfCut` (Cut With Surface).\n\nMates from tier 7/8 2026-11-13/14: `MateLock` (a lock mate) and `MateGearDim` on SW 2026 too.\n`swMateType_e` from `swconst.tlb`: `16` lock, `1` concentric, `10` gear;\n`swMateAlign_e` `0` aligned, `1` anti-aligned, `2` closest; `swAddMateError_e`\n`0` `swAddMateError_ErrorUknown`, `1` no error, `5` over-defined assembly (also\n`2` incorrect mate type, `3` incorrect alignment, `4` incorrect selections, `6`\nincorrect gear ratios, never seen); `swFeatureError_e` `46`\n`swFeatureErrorMateOverdefined`, `47` `swFeatureErrorMateIlldefined`;\n`swFeatureSuppressionAction_e` `0` suppress, `1` unsuppress;\n`swInConfigurationOpts_e` `1` this configuration; `swOpenDocOptions_e` `1`\nsilent; `swComponentFullyResolved` `2`, what `IComponent2.GetSuppression2`\nread on every component after a reopen. File warnings and errors seen: `128`\n`swFileLoadWarning_AlreadyOpen`, `65536` `swFileWithSameTitleAlreadyOpen`.\n`IMateEntity2.ReferenceType2` also read `4` (a plane), `5` (an axis) and `0`\n(a whole component, on a lock).\n\n`swMateType_e` (read from `swconst.dll`): `0` coincident, `1` concentric,\n`5` distance, `10` gear, `20` coordinate. `swSelectType_e`: `1` edges, `2`\nfaces, `11` sketch points, `25` external sketch points.\n\n`swGuideCurveInfluence_e`: `0` to next guide (run, and the hand-made loft's\nvalue), `1` to next sharp, `2` to next edge, `3` global (read only).\n`swFeatureSuppressionAction_e`: `0` suppress, `1` unsuppress.\n`swMoveRollbackBarTo_e`, read off this machine's `swconst.tlb` on 2026-09-22:\n`1` End, `2` PreviousPosition (answers `True` and moves nothing on SW 2026),\n`3` BeforeFeature, `4` AfterFeature. `swBodyType_e`: `0` solid, `1` sheet.\n`swInConfigurationOpts_e`: `1` this configuration. `swSaveAsOptions_e`: `1`\nsilent, `2` copy. All read from `swconst.tlb` on SW 2026 by the Airfoil\nConverter; only the influence `0` and the save-as options are behind a\nrecorded run.\n\nLoft type names the Airfoil Converter uses to find its lofts: `Blend` (solid)\nand `BlendRefSurface` (surface). They are the tool's constants; no recorded run\nprinted them.\n\n`swTwistControlType_e`: `8` constant twist along path. `swRefPlaneReferenceConstraints_e`:\n`8` distance, `256` its flip option, `2` perpendicular, `4` coincident. All read from\n`swconst.tlb` and used in calls that ran on SW 2026 (34.0.0).\n\n`swFeatureTreeFolderType_e` for `InsertFeatureTreeFolder2`, by observed\nbehaviour rather than by header: `2` wraps the selection in a new folder, `1`\nmakes a folder that does not contain it, `3` hands back the existing\n`Surface Bodies` folder, `0` does nothing. See\n[curves/11](entries/curves/11-feature-tree-folders.md).\n\nA folder in the feature walk is two features: the folder, and a closing\nsentinel after everything it holds. The sentinel is usually named\n`FolderN___EndTag___` after the folder's first automatic name, but after a part\nis reopened it can be `FolderN___EndTag___0`; do not match it by name\n([curves/11](entries/curves/11-feature-tree-folders.md)).\n\nSelection type numbers seen from `GetSelectedObjectType3`: 1 edge, 2 face,\n3 vertex, 4 plane, 5 axis, 6 reference point, 9 sketch, 24 sketch segment,\n25 sketch point; and on 2026-11-03 (Plane-Builder probes, `p11_nose-20261103-042911`,\n`-043530`): 26 a reference curve picked as `REFERENCECURVES`, 51\n`swSelREFEDGES` for a **sheet** body's edge, 1 for a solid body's edge.\n\nBoundary Surface constants, from the 2026 API help and used in calls that ran\n(Plane-Builder probes 2026-11-03): `swBoundaryBossTangencyType_e` 0 none,\n3 tangency to face, 4 curvature to face (1 normal to profile and 6 default\nlisted, not used); `swBoundaryBossCurveInfluenceType_e` 32 global, 0 to next\ncurve. Feature type `NetBlend` is a Boundary Surface; default name\n`Boundary-Surface1`.\n\nNeutral-format errors seen on a `.step`: `2097152` `swFileRequiresRepairError`\nfrom `OpenDoc6`, `1024` `swInvalidFileTypeError` from `GetOpenDocSpec`. See\n[files/01](entries/files/01-batch-convert-step.md).\n\n`swDocumentTypes_e` from `IModelDoc2.GetType`: `1` part and `2` assembly, both\nobserved. The enum also defines a drawing value; it was not seen here.\n\nFile versions, from `VersionHistory` and `GetLatestSupportedFileVersion`:\n`11000` is 2018, `14000` is 2021, `19000` is 2026. These are **not** the\n`RevisionNumber` majors above, where 34 is 2026. Two schemes for one release;\ndo not compare across them.\n\nNumbers read from `swconst.tlb` on SW 2026 with makepy and used in calls that\nran (the behaviour is verified, the member names are the type library's):\n`swDocumentTypes_e` 1 part, 2 assembly; `swUserPreferenceIntegerValue_e`\n47 `swUnitsLinear`, 263 `swUnitSystem`; `swLengthUnit_e` 0 mm, 3 inches;\n`swUnitSystem_e` 5 MMGS; `swUserPreferenceToggle_e` 10 `swInputDimValOnCreate`;\n`swEndConditions_e` 0 blind, 1 through all, 9 through all both;\n`swSaveAsVersion_e` 0 current; `swSaveAsOptions_e` 1 silent;\n`swMateType_e` 0 coincident, 5 distance, 6 angle; `swMateAlign_e` 2 closest;\n`swConstrainedStatus_e` 2 under, 3 fully, 4 over (4 not observed);\n`swRefPlaneReferenceConstraints_e` 2 perpendicular, 4 coincident.\n\nRead from `swconst.chm` installed with SW 2024 ([connect/12](entries/connect/12-read-the-api-help-offline.md))\nand used in calls that ran: `swDisplayStateOpts_e` 1 `swThisDisplayState`\n(2 all, 3 specified, not used); `swViewDisplayMode_e` 5\n`swViewDisplayMode_ShadedWithEdges`, observed (the enum runs 2 to 13)."
     }
   ],
   "rows": [
@@ -1741,6 +1745,24 @@
       "section": "IModelDoc2 (a part, assembly or drawing)",
       "interface": "IModelDoc2",
       "members": [
+        "IModelDoc2.GetUpdateStamp"
+      ],
+      "form": "`GetUpdateStamp`, what moves it",
+      "purpose": "Inserts, curve reloads, `ForceRebuild3`, rollbacks, deletes, `EditUndo2`, `HideBody`, `SetSuppression2`; **not** a rename, selection, view, zebra, `Save3`, an idle `EditRebuild3`, or a dimension set before rebuilding ([reading/11](entries/reading/11-cheap-change-detection.md#what-moves-the-stamp))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p3_stamp-20261103-043931`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelDoc2 (a part, assembly or drawing)",
+      "interface": "IModelDoc2",
+      "members": [
         "IModelDoc2.InsertLoftRefSurface2"
       ],
       "form": "`InsertLoftRefSurface2(False, keepTangency, False, 1.0, 0, 0)`",
@@ -1767,6 +1789,42 @@
       "status": "verified",
       "note": "Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22",
       "provenance": "Airfoil Converter 2026-09-22",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelDoc2 (a part, assembly or drawing)",
+      "interface": "IModelDoc2",
+      "members": [
+        "IModelDoc2.EditSketch"
+      ],
+      "form": "`EditSketch`",
+      "purpose": "Open the selected sketch feature for editing; returns `None` and opens it (`ActiveSketch` then not `None`)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-041026`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelDoc2 (a part, assembly or drawing)",
+      "interface": "IModelDoc2",
+      "members": [
+        "IModelDoc2.EditDelete"
+      ],
+      "form": "`EditDelete` in a sketch",
+      "purpose": "Delete the selected sketch spline; returned `None` and the spline was gone",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-041026`",
+      "provenance": "Plane-Builder probes 2026-11-03",
       "languages": [],
       "majors": [
         34
@@ -2451,6 +2509,153 @@
       "status": "verified",
       "note": "Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-23",
       "provenance": "Airfoil Converter 2026-09-23",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelDocExtension",
+      "interface": "IModelDocExtension",
+      "members": [
+        "IModelDocExtension.GetLastFeatureAdded",
+        "IFeatureManager.InsertNetBlend2"
+      ],
+      "form": "`GetLastFeatureAdded` after `IFeatureManager.InsertNetBlend2`",
+      "purpose": "Named the Boundary Surface (`Boundary-Surface1`, `NetBlend`), which the insert itself does not return",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10_boundary-20261103-032408`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelDocExtension",
+      "interface": "IModelDocExtension",
+      "members": [
+        "IModelDocExtension.GetWhatsWrong"
+      ],
+      "form": "`GetWhatsWrong(out, out, out)`, the return",
+      "purpose": "Every feature in error, with codes and warnings. Through pywin32 it returned a bare `True` and left the three arrays in the `VARIANT(VT_BYREF | VT_VARIANT)` outs, empty on a clean part (GOTCHAS §136)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10_boundary-20261103-032408`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelDocExtension",
+      "interface": "IModelDocExtension",
+      "members": [
+        "IModelDocExtension.SelectByID2"
+      ],
+      "form": "`SelectByID2(name, \"REFERENCECURVES\", 0, 0, 0, True, 8192·(i+1)+d, null, 0)`",
+      "purpose": "A curve or composite as Boundary Surface curve `i` of direction `d` (1 profiles, 2 guides); selected type 26 ([surfacing/06](entries/surfacing/06-boundary-surface-from-code.md))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10_boundary-20261103-032408`, `p11_nose-20261103-042911`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelDocExtension",
+      "interface": "IModelDocExtension",
+      "members": [
+        "IModelDocExtension.SelectByID2"
+      ],
+      "form": "`SelectByID2(\"\", \"EDGE\", x, y, z, append, mark, null, 0)`",
+      "purpose": "An edge by a point on it, metres; selected the revolve's edge (type 51) at mark 8193 and built the same Boundary Surface as `IEntity.Select4`. So an edge **can** be picked by `SelectByID2`, by position",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-040333`, `-042950`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelDocExtension",
+      "interface": "IModelDocExtension",
+      "members": [
+        "IModelDocExtension.SelectByID2"
+      ],
+      "form": "`SelectByID2(\"\", \"FACE\", x, y, z, False, 8193, null, 0)`",
+      "purpose": "Selected a revolve's face (type 2); `InsertNetBlend2` then refused it as a profile",
+      "on": null,
+      "status": "verified",
+      "note": "Verified (the selection), SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-042911`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelDocExtension",
+      "interface": "IModelDocExtension",
+      "members": [
+        "IModelDocExtension.SelectByID2"
+      ],
+      "form": "`SelectByID2(bodyName, \"SOLIDBODY\", 0, 0, 0, append, 2, null, 0)`",
+      "purpose": "A solid body by its `IBody2.Name`, at mark 2, for Combine",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p12_junction-20261103-043842`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelDocExtension",
+      "interface": "IModelDocExtension",
+      "members": [
+        "IModelDocExtension.SelectByID2"
+      ],
+      "form": "`SelectByID2(\"\", \"SURFACEBODY\", x, y, z, True, 0, null, 0)`",
+      "purpose": "At a point exactly on the sheet: **returned False every time** (GOTCHAS §145)",
+      "on": null,
+      "status": "fails",
+      "note": "Verified not to work, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p12_junction-20261103-043842`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelDocExtension",
+      "interface": "IModelDocExtension",
+      "members": [
+        "IModelDocExtension.SelectByRay"
+      ],
+      "form": "`SelectByRay(x, y, z, dx, dy, dz, 0.0005, 75, True, mark, 0)`",
+      "purpose": "A sheet body (or piece of one, inside a trim) hit by a ray, metres; type 75 `swSelSURFACEBODIES`. Selected every time where the point form above did not",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p12_junction-20261103-043842`, `p13_fairing-20261103-043914`",
+      "provenance": "Plane-Builder probes 2026-11-03",
       "languages": [],
       "majors": [
         34
@@ -3568,6 +3773,24 @@
       "section": "IFeatureManager (from `IModelDoc2.FeatureManager`)",
       "interface": "IFeatureManager",
       "members": [
+        "IFeatureManager.MoveToFolder"
+      ],
+      "form": "`MoveToFolder(\"PB Curves\", curve, False)`",
+      "purpose": "Re-checked: `False`, nothing moved (GOTCHAS §18)",
+      "on": null,
+      "status": "fails",
+      "note": "Verified not to work, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `pv1_facts-20261103-034206`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IFeatureManager (from `IModelDoc2.FeatureManager`)",
+      "interface": "IFeatureManager",
+      "members": [
         "IFeatureManager.EnableFeatureTree"
       ],
       "form": "`EnableFeatureTree`",
@@ -3594,6 +3817,24 @@
       "status": "verified",
       "note": "Verified, SW 2026 (34.0.0)",
       "provenance": null,
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IFeatureManager (from `IModelDoc2.FeatureManager`)",
+      "interface": "IFeatureManager",
+      "members": [
+        "IFeatureManager.FeatureExtrusion3"
+      ],
+      "form": "`FeatureExtrusion3` with the 18th argument (Merge) `False`",
+      "purpose": "Each extrusion its own body; typed `ICE` when another body existed (GOTCHAS §143). From a plane offset to −Z it still grew toward +Z (GOTCHAS §142)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p6_bodies-20261103-041327`, `-041508`",
+      "provenance": "Plane-Builder probes 2026-11-03",
       "languages": [],
       "majors": [
         34
@@ -3836,6 +4077,168 @@
       "section": "IFeatureManager (from `IModelDoc2.FeatureManager`)",
       "interface": "IFeatureManager",
       "members": [
+        "IFeatureManager.InsertNetBlend2"
+      ],
+      "form": "`InsertNetBlend2(2, n1, n2, False, 0.0001, False, True, True, True, False, -1, -1, False, -1, False, False, -1, False, -1, True, False)`",
+      "purpose": "**A Boundary Surface** (type 2, surface) over the curves selected at `8192·(i+1)+d`: imported curves, composites, or an edge as a profile. **Returns `None` even when it builds**; find it by `GetFeatureCount` and `GetLastFeatureAdded`. Feature type `NetBlend`, default name `Boundary-Surface1`. 0.28–0.4 s. Refused (`None`, no feature) with no direction-2 curves, and with a face as a profile ([surfacing/06](entries/surfacing/06-boundary-surface-from-code.md))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10_boundary-20261103-032408`, `p9_creases-20261103-040239`, `-041135`, `p11_nose-20261103-040531`, `-042911`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IFeatureManager (from `IModelDoc2.FeatureManager`)",
+      "interface": "IFeatureManager",
+      "members": [
+        "IFeatureManager.SetNetBlendCurveData"
+      ],
+      "form": "`SetNetBlendCurveData(dir, index, tangency, draft, length, applyToAll)`",
+      "purpose": "Per-curve data before `InsertNetBlend2`, `dir` 0 or 1; returns `None`. Stored: read back inside `AccessSelections`. **Tangency 3 or 4 on an edge profile did not change the shape** (GOTCHAS §135, cause not established)",
+      "on": null,
+      "status": "partly-verified",
+      "note": "Verified stored; the tangency's effect not observed, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-042911`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IFeatureManager (from `IModelDoc2.FeatureManager`)",
+      "interface": "IFeatureManager",
+      "members": [
+        "IFeatureManager.SetNetBlendDirectionData"
+      ],
+      "form": "`SetNetBlendDirectionData(dir, influence, trim, closed, unused)`",
+      "purpose": "Per-direction data; returns `None`. Influence 32 global, 0 to next curve: direction-2 influence 0 changed the surface",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-042911`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IFeatureManager (from `IModelDoc2.FeatureManager`)",
+      "interface": "IFeatureManager",
+      "members": [
+        "IFeatureManager.InsertBoundarySurface"
+      ],
+      "form": "`InsertBoundarySurface`",
+      "purpose": "**Does not exist**: `GetIDsOfNames` refused it here and on `IModelDoc2`. The Boundary Surface is `InsertNetBlend2`",
+      "on": null,
+      "status": "absent",
+      "note": "Verified absent, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10_boundary-20261103-032408`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IFeatureManager (from `IModelDoc2.FeatureManager`)",
+      "interface": "IFeatureManager",
+      "members": [
+        "IFeatureManager.InsertCombineFeature"
+      ],
+      "form": "`InsertCombineFeature(15903, null, null)`",
+      "purpose": "Combine Add (`swBodyOperationType_e.SWBODYADD` 15903) of the bodies selected as `SOLIDBODY` at mark 2; returns the `CombineBodies` feature, 2 solids → 1. **Its `GetFaces` is empty** (GOTCHAS §146) ([features/14](entries/features/14-combine-solid-bodies.md))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p12_junction-20261103-043842`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IFeatureManager (from `IModelDoc2.FeatureManager`)",
+      "interface": "IFeatureManager",
+      "members": [
+        "IFeatureManager.InsertProtrusionBlend2"
+      ],
+      "form": "`InsertProtrusionBlend2(…, merge True, …)` (15th argument)",
+      "purpose": "The solid loft merged into the existing solid: one body, the combine's volume to 0.1 mm³",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p12_junction-20261103-043842`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IFeatureManager (from `IModelDoc2.FeatureManager`)",
+      "interface": "IFeatureManager",
+      "members": [
+        "IFeatureManager.InsertCutSurface"
+      ],
+      "form": "`InsertCutSurface(False, -1, True, False, VARIANT(VT_ARRAY | VT_DISPATCH, [body]), out err)`",
+      "purpose": "Cut With Surface: the selected plane cuts only the listed body; `SurfCut`, err 0; kept the side the plane's normal points to ([features/15](entries/features/15-cut-a-body-with-a-plane.md))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p12_junction-20261103-035715`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IFeatureManager (from `IModelDoc2.FeatureManager`)",
+      "interface": "IFeatureManager",
+      "members": [
+        "IFeatureManager.PreTrimSurface"
+      ],
+      "form": "`PreTrimSurface(mutual, splitSys, linear, remove)`",
+      "purpose": "Starts a trim with the tools (or the mutual pair) already selected, and **clears the selection** (GOTCHAS §145). `(True, True, False, False)` mutual and `(False, False, False, False)` standard built ([surfacing/07](entries/surfacing/07-trim-a-surface-from-code.md))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p12_junction-20261103-043842`, `p13_fairing-20261103-043914`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IFeatureManager (from `IModelDoc2.FeatureManager`)",
+      "interface": "IFeatureManager",
+      "members": [
+        "IFeatureManager.PostTrimSurface"
+      ],
+      "form": "`PostTrimSurface(True)`",
+      "purpose": "Ends it, keeping the pieces selected after `PreTrimSurface`; returns the `TrimRefSurface`, **whose `GetFaces` is empty** (GOTCHAS §146). With nothing selected before `PreTrimSurface`, returned `None` and made nothing; with another sheet's edge as the tool, made nothing",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p12_junction-20261103-043842`, `-040255`, `p13_fairing-20261103-043914`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IFeatureManager (from `IModelDoc2.FeatureManager`)",
+      "interface": "IFeatureManager",
+      "members": [
         "IFeatureManager.EditRollback"
       ],
       "form": "`EditRollback(action, featureName)`",
@@ -3882,6 +4285,42 @@
       "status": "verified",
       "note": "Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22",
       "provenance": "Airfoil Converter 2026-09-22",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IFeatureManager (from `IModelDoc2.FeatureManager`)",
+      "interface": "IFeatureManager",
+      "members": [
+        "IFeatureManager.InsertRevolvedRefSurface"
+      ],
+      "form": "`InsertRevolvedRefSurface(2π, False, 0, 0)`",
+      "purpose": "A surface revolve of the selected sketch (open profile and one centreline; nothing else selected), a full turn in radians. Feature type `RevolvRefSurf`, one face, one circular edge ([features/13](entries/features/13-surface-revolve-from-an-imported-curve.md)). The last three arguments not varied",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-035854`, `-041026`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IFeatureManager (from `IModelDoc2.FeatureManager`)",
+      "interface": "IFeatureManager",
+      "members": [
+        "IFeatureManager.InsertSewRefSurface"
+      ],
+      "form": "`InsertSewRefSurface(True, False, False, 1e-4, 1e-4)` then `(True, True, False, 1e-4, 1e-4)`",
+      "purpose": "A revolve and a Boundary Surface knitted to one sheet, then with a planar cap to one solid (0 → 1 solid bodies) ([surfacing/04](entries/surfacing/04-cap-a-refused-loft-into-a-solid.md#the-same-knit-on-a-revolve-and-a-boundary-surface))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-035854`",
+      "provenance": "Plane-Builder probes 2026-11-03",
       "languages": [],
       "majors": [
         34
@@ -4124,6 +4563,24 @@
       "section": "IFeature",
       "interface": "IFeature",
       "members": [
+        "IFeature.GetDefinition"
+      ],
+      "form": "`GetDefinition` on a **Boundary Surface** (`NetBlend`)",
+      "purpose": "Returns an object, `IBoundaryBossFeatureData` (below), unlike a surface loft",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10_boundary-20261103-032408`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IFeature",
+      "interface": "IFeature",
+      "members": [
         "IFeature.ModifyDefinition"
       ],
       "form": "`ModifyDefinition(data, doc, component)`",
@@ -4132,6 +4589,24 @@
       "status": "verified",
       "note": "Verified, SW 2026",
       "provenance": null,
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IFeature",
+      "interface": "IFeature",
+      "members": [
+        "IFeature.ModifyDefinition"
+      ],
+      "form": "`ModifyDefinition(data, doc, null)` with a **Boundary Surface's** data",
+      "purpose": "Returned `True` and **turned the open surface into a capped solid**, even with nothing changed, with or without `AccessSelections` (GOTCHAS §134). Never commit it",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10c_modify-20261103-042906`, `-042914`, `-042939`",
+      "provenance": "Plane-Builder probes 2026-11-03",
       "languages": [],
       "majors": [
         34
@@ -4262,6 +4737,24 @@
       "section": "IFeature",
       "interface": "IFeature",
       "members": [
+        "IFeature.Name"
+      ],
+      "form": "`Name` (put) onto a name another feature holds",
+      "purpose": "Dropped silently: the feature kept its default name (`Curve8`); no error (GOTCHAS §8)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `pv1_facts-20261103-034206`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IFeature",
+      "interface": "IFeature",
+      "members": [
         "IFeature.SetSuppression2"
       ],
       "form": "`SetSuppression2(action, 1, None)`",
@@ -4307,6 +4800,26 @@
       "note": "Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22",
       "provenance": "Airfoil Converter 2026-09-22",
       "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IFeature",
+      "interface": "IFeature",
+      "members": [
+        "IFeature.GetErrorCode2"
+      ],
+      "form": "`GetErrorCode2(ByRef bool)`, the out",
+      "purpose": "Through pywin32 it returned the code as a plain int and wrote the warning flag into the VARIANT's `.value` (GOTCHAS §136)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10_boundary-20261103-032408`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [
+        "pywin32"
+      ],
       "majors": [
         34
       ],
@@ -4750,6 +5263,24 @@
       "evidence": []
     },
     {
+      "section": "Curve feature data (from `GetDefinition` on a CurveInFile)",
+      "interface": null,
+      "members": [
+        "GetPointCount"
+      ],
+      "form": "`GetPointCount`",
+      "purpose": "**The number of doubles**, not points: 99 for 33 points, inserted or streamed. Count points from `PointArray`",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `pv1_facts-20261103-034206`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
       "section": "Composite curve feature data (from `IFeature.GetDefinition` on a `CompositeCurve`)",
       "interface": null,
       "members": [
@@ -4797,6 +5328,196 @@
       "status": "verified",
       "note": "Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22",
       "provenance": "Airfoil Converter 2026-09-22",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IBoundaryBossFeatureData (from `IFeature.GetDefinition` on a `NetBlend`)",
+      "interface": "IBoundaryBossFeatureData",
+      "members": [
+        "IBoundaryBossFeatureData.GetCurvesCount"
+      ],
+      "form": "`GetCurvesCount(dir)`",
+      "purpose": "Curves per direction, `dir` 0 or 1: 6 and 4 on a six-section, four-guide surface; also outside `AccessSelections`",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10_boundary-20261103-032408`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IBoundaryBossFeatureData (from `IFeature.GetDefinition` on a `NetBlend`)",
+      "interface": "IBoundaryBossFeatureData",
+      "members": [
+        "IBoundaryBossFeatureData.D1Curves",
+        "IBoundaryBossFeatureData.D2Curves"
+      ],
+      "form": "`D1Curves` / `D2Curves` (get)",
+      "purpose": "The curves, as `IFeature` objects",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10c_modify-20261103-042939`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IBoundaryBossFeatureData (from `IFeature.GetDefinition` on a `NetBlend`)",
+      "interface": "IBoundaryBossFeatureData",
+      "members": [
+        "IBoundaryBossFeatureData.D1Curves",
+        "IBoundaryBossFeatureData.D2Curves"
+      ],
+      "form": "`D1Curves` / `D2Curves` (put)",
+      "purpose": "**Ignored from late-bound Python**: arrays of `IFeature`, `IReferenceCurve` or `IEdge`, as `VARIANT(VT_ARRAY | VT_DISPATCH)` by attribute, as a tuple, or by `Invoke(DISPATCH_PROPERTYPUT)`, 36 puts, none read back changed. Early binding, VBA and selection-manager arrays not tried (GOTCHAS §14)",
+      "on": null,
+      "status": "fails",
+      "note": "Verified not to work from Python, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10c_modify-20261103-042939`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IBoundaryBossFeatureData (from `IFeature.GetDefinition` on a `NetBlend`)",
+      "interface": "IBoundaryBossFeatureData",
+      "members": [
+        "IBoundaryBossFeatureData.D1CurveInfluence",
+        "IBoundaryBossFeatureData.D2CurveInfluence"
+      ],
+      "form": "`D1CurveInfluence` / `D2CurveInfluence`",
+      "purpose": "The per-direction influence: 32 inside access, as set; 0 outside",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-042911`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IBoundaryBossFeatureData (from `IFeature.GetDefinition` on a `NetBlend`)",
+      "interface": "IBoundaryBossFeatureData",
+      "members": [
+        "IBoundaryBossFeatureData.GetGuideTangencyType"
+      ],
+      "form": "`GetGuideTangencyType(dir, i)`",
+      "purpose": "The per-curve end condition: 4, 3 or 0 as set, inside access; 0 outside",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-042911`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IBoundaryBossFeatureData (from `IFeature.GetDefinition` on a `NetBlend`)",
+      "interface": "IBoundaryBossFeatureData",
+      "members": [
+        "IBoundaryBossFeatureData.GetTangentLength",
+        "IBoundaryBossFeatureData.GetTangentInfluence",
+        "IBoundaryBossFeatureData.GetTangentApplyToAll"
+      ],
+      "form": "`GetTangentLength(dir, i)` / `GetTangentInfluence(dir, i)` / `GetTangentApplyToAll(dir, i)`",
+      "purpose": "1.0 / −1.0 (unset) / the `applyToAll` passed, inside access",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-042911`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IBoundaryBossFeatureData (from `IFeature.GetDefinition` on a `NetBlend`)",
+      "interface": "IBoundaryBossFeatureData",
+      "members": [
+        "IBoundaryBossFeatureData.SetGuideTangencyType",
+        "IBoundaryBossFeatureData.SetTangentInfluence",
+        "IBoundaryBossFeatureData.SetTangentLength"
+      ],
+      "form": "`SetGuideTangencyType(dir, i, t)` / `SetTangentInfluence(dir, i, v)` / `SetTangentLength(dir, i, v)`",
+      "purpose": "Stored inside access (read back 4, 1.0, 1.0); the commit that would apply them caps the surface, and the joint did not change",
+      "on": null,
+      "status": "verified",
+      "note": "Verified stored, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-040238`, `-042911`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IBoundaryBossFeatureData (from `IFeature.GetDefinition` on a `NetBlend`)",
+      "interface": "IBoundaryBossFeatureData",
+      "members": [
+        "IBoundaryBossFeatureData.AccessSelections"
+      ],
+      "form": "`AccessSelections(doc, null)`",
+      "purpose": "Opens the selections; rolls the tree back (GOTCHAS §59)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10c_modify-20261103-042859`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IBoundaryBossFeatureData (from `IFeature.GetDefinition` on a `NetBlend`)",
+      "interface": "IBoundaryBossFeatureData",
+      "members": [
+        "IBoundaryBossFeatureData.ReleaseSelectionAccess"
+      ],
+      "form": "`ReleaseSelectionAccess()`",
+      "purpose": "Rolls it forward with the geometry unchanged. Must be **called** (GOTCHAS §55)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10c_modify-20261103-042859`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IBoundaryBossFeatureData (from `IFeature.GetDefinition` on a `NetBlend`)",
+      "interface": "IBoundaryBossFeatureData",
+      "members": [
+        "IBoundaryBossFeatureData.MergeTangentFaces",
+        "IBoundaryBossFeatureData.TrimByD1"
+      ],
+      "form": "`MergeTangentFaces` / `TrimByD1`",
+      "purpose": "Read `True` / `False` on a surface built as in surfacing/06",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10_boundary-20261103-032408`",
+      "provenance": "Plane-Builder probes 2026-11-03",
       "languages": [],
       "majors": [
         34
@@ -4992,6 +5713,24 @@
       "section": "ISketchManager",
       "interface": "ISketchManager",
       "members": [
+        "ISketchManager.AddToDB"
+      ],
+      "form": "`AddToDB = True` while drawing",
+      "purpose": "**Stops sketch inference** moving what code draws: without it a line 2.2° off horizontal was made horizontal, an end moving 0.395 mm (GOTCHAS §141)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p1_sketch_read-20261103-043300`, `-043327`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "ISketchManager",
+      "interface": "ISketchManager",
+      "members": [
         "ISketchManager.CreatePoint"
       ],
       "form": "`CreatePoint(x, y, z)`",
@@ -5144,6 +5883,42 @@
       "provenance": null,
       "languages": [],
       "majors": [],
+      "evidence": []
+    },
+    {
+      "section": "ISketchManager",
+      "interface": "ISketchManager",
+      "members": [
+        "ISketchManager.CreateSpline2"
+      ],
+      "form": "`CreateSpline2(points, simulateNaturalEnds)`",
+      "purpose": "A sketch spline through `VARIANT(VT_ARRAY | VT_R8, [x, y, z, …])` in sketch metres; returns the segment. With `False` the end kept its curvature (0.003055 against 0.003091 /mm)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-041026`, `p1_sketch_read-20261103-041058`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "ISketchManager",
+      "interface": "ISketchManager",
+      "members": [
+        "ISketchManager.SketchUseEdge3"
+      ],
+      "form": "`SketchUseEdge3(False, False)`",
+      "purpose": "Convert Entities: with an imported `CurveInFile` selected (`REFERENCECURVES`, mark 0) in an open sketch, returned `True` and made one spline that **follows later reloads of the curve**. Its end curvature is 0, as the curve's",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-035854`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
       "evidence": []
     },
     {
@@ -5315,6 +6090,60 @@
       "section": "ISketchSegment / ISketchPoint",
       "interface": null,
       "members": [
+        "ConstructionGeometry"
+      ],
+      "form": "`ConstructionGeometry` (read)",
+      "purpose": "True on a `CreateCenterLine` line and on a line set construction; how a reader drops them ([reading/18](entries/reading/18-read-a-sketch-as-one-ordered-loop.md))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p1_sketch_read-20261103-041058`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "ISketchSegment / ISketchPoint",
+      "interface": null,
+      "members": [
+        "GetCurve"
+      ],
+      "form": "`GetCurve` (ISketchSegment)",
+      "purpose": "The segment's `ICurve`, **in sketch space**: a line's is unbounded (`GetEndParams` −10000 … 10000), an arc's the whole circle (0 … 2π, closed, periodic), a spline's 0 … 1",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p1_sketch_read-20261103-041058`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "ISketchSegment / ISketchPoint",
+      "interface": null,
+      "members": [
+        "GetRotationDir"
+      ],
+      "form": "`GetRotationDir` (ISketchArc)",
+      "purpose": "−1 / 1, as drawn by `CreateArc(…, -1 / 1)`",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p1_sketch_read-20261103-041058`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "ISketchSegment / ISketchPoint",
+      "interface": null,
+      "members": [
         "Select4"
       ],
       "form": "`Select4(append, data)`",
@@ -5413,6 +6242,24 @@
       "status": "verified",
       "note": "Verified, SW 2026 (34.0.0)",
       "provenance": null,
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "ISketchSegment / ISketchPoint",
+      "interface": null,
+      "members": [
+        "SetCoords"
+      ],
+      "form": "`SetCoords(x, y, z)` (ISketchPoint)",
+      "purpose": "Move a spline's fit point (from `GetPoints2`) inside `EditSketch`, sketch metres; 25 of 25 `True`, read back within 1.4e-14 mm, and the spline and everything built on it followed",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-041026`",
+      "provenance": "Plane-Builder probes 2026-11-03",
       "languages": [],
       "majors": [
         34
@@ -5524,6 +6371,61 @@
       "interface": "ISelectionMgr",
       "members": [
         "ISelectionMgr.CreateSelectData",
+        "ISelectData.Mark"
+      ],
+      "form": "`CreateSelectData`, with `Mark` 8193",
+      "purpose": "Mark carried into `IEntity.Select4` for an edge as Boundary Surface profile 0; marks read back by `GetSelectedObjectMark` as `[8193, 16385, …, 8194, …]`",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p9_creases-20261103-041135`, `p11_nose-20261103-042911`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "ISelectionMgr",
+      "interface": "ISelectionMgr",
+      "members": [
+        "ISelectionMgr.GetSelectedObjectMark"
+      ],
+      "form": "`GetSelectedObjectMark(index)`",
+      "purpose": "The mark a selected object carries, 1-based index",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-042911`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "ISelectionMgr",
+      "interface": "ISelectionMgr",
+      "members": [
+        "ISelectionMgr.AddSelectionListObject"
+      ],
+      "form": "`AddSelectionListObject(obj, null)`",
+      "purpose": "Select an object handed back by another call (here `D1Curves[0]`); returned `True`, after which `GetSelectedObjectType3` classified it",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-042911`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "ISelectionMgr",
+      "interface": "ISelectionMgr",
+      "members": [
+        "ISelectionMgr.CreateSelectData",
         "ISelectData.Mark",
         "IComponent2.Select4"
       ],
@@ -5596,6 +6498,100 @@
       "section": "Geometry interrogation",
       "interface": null,
       "members": [
+        "IsCircle",
+        "CircleParams"
+      ],
+      "form": "`IsCircle` / `CircleParams`",
+      "purpose": "Whether it is a circle; centre (0–2), axis (3–5), radius (6), **metres**. A revolve's end edge read radius 30.000000000 mm",
+      "on": "ICurve",
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-035854`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "Geometry interrogation",
+      "interface": null,
+      "members": [
+        "GetLength3"
+      ],
+      "form": "`GetLength3(t0, t1)`",
+      "purpose": "Length between two parameters (from `IEdge.GetCurveParams2`): 157.0793 mm for a 32-point closed curve of radius 25 (2π·25 = 157.0796)",
+      "on": "ICurve",
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `pv1_facts-20261103-034206`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "Geometry interrogation",
+      "interface": null,
+      "members": [
+        "GetEndParams"
+      ],
+      "form": "`GetEndParams(out t0, out t1, out closed, out periodic)`",
+      "purpose": "The parameter range; through pywin32 a 5-tuple `(ok, t0, t1, closed, periodic)`",
+      "on": "ICurve",
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p1_sketch_read-20261103-041058`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "Geometry interrogation",
+      "interface": null,
+      "members": [
+        "ReverseEvaluate"
+      ],
+      "form": "`ReverseEvaluate(x, y, z)`",
+      "purpose": "The parameter of a point on the curve; a sketch arc's ends gave its two parameters, a line's 0 and its length in metres",
+      "on": "ICurve",
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p1_sketch_read-20261103-041058`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "Geometry interrogation",
+      "interface": null,
+      "members": [
+        "Evaluate2",
+        "GetTessPts"
+      ],
+      "form": "`Evaluate2(t, 1)` and `GetTessPts(…, start, end)` on a **sketch** curve",
+      "purpose": "Tangents for exact corner angles; points between the segment's own ends (sketch space), following an arc the way it was drawn",
+      "on": "ICurve",
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p1_sketch_read-20261103-041058`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "Geometry interrogation",
+      "interface": null,
+      "members": [
         "GetStartVertex",
         "GetEndVertex"
       ],
@@ -5623,6 +6619,24 @@
       "provenance": null,
       "languages": [],
       "majors": [],
+      "evidence": []
+    },
+    {
+      "section": "Geometry interrogation",
+      "interface": null,
+      "members": [
+        "EvaluateAtPoint"
+      ],
+      "form": "`EvaluateAtPoint(x, y, z)`",
+      "purpose": "**Returned `None`** at points taken off an edge's own curve, on a face that edge bounds (GOTCHAS §140); after projecting the point onto the face with `IFace2.GetClosestPointOn`, the evaluation worked",
+      "on": "ISurface",
+      "status": "verified",
+      "note": "Verified to return `None` there, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-034016`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
       "evidence": []
     },
     {
@@ -5859,6 +6873,24 @@
       "section": "Geometry interrogation",
       "interface": null,
       "members": [
+        "GetTwoAdjacentFaces2"
+      ],
+      "form": "`GetTwoAdjacentFaces2`",
+      "purpose": "The faces either side; on an open edge (one face) two items, the second `None`",
+      "on": "IEdge",
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10_boundary-20261103-032408`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "Geometry interrogation",
+      "interface": null,
+      "members": [
         "GetTessTriangles"
       ],
       "form": "`GetTessTriangles(True)`",
@@ -5867,6 +6899,24 @@
       "status": "verified",
       "note": "Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22",
       "provenance": "Airfoil Converter 2026-09-22",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "Geometry interrogation",
+      "interface": null,
+      "members": [
+        "GetTessTriangles"
+      ],
+      "form": "`GetTessTriangles(True)`, how fine",
+      "purpose": "A box face 2 triangles; a Ø30 × 100 mm cylinder 168 over its 3 faces, its polygon up to **0.042 mm inside** the true radius at the default resolution",
+      "on": "IFace2",
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p6_bodies-20261103-041508`",
+      "provenance": "Plane-Builder probes 2026-11-03",
       "languages": [],
       "majors": [
         34
@@ -5922,6 +6972,79 @@
       "status": "verified",
       "note": "Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-27",
       "provenance": "Airfoil Converter 2026-09-27",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "Geometry interrogation",
+      "interface": null,
+      "members": [
+        "Evaluate2"
+      ],
+      "form": "`Evaluate2(t, 2)`",
+      "purpose": "Point, first and second derivatives (and a status) in its ten doubles, **metres**; on a `CurveInFile` B-spline. Equal tangents and curvature at t = 0 and 1 are what showed a closed curve periodic",
+      "on": "ICurve",
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p9_creases-20261103-040014`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "Geometry interrogation",
+      "interface": null,
+      "members": [
+        "GetBCurveParams5"
+      ],
+      "form": "`GetBCurveParams5(False, False, False, isClosed)`",
+      "purpose": "An `ISplineParamData`: `Periodic` (1 on a closed curve file, 0 on an open one), `Order` 4, `ControlPointsCount`; `GetKnotPoints(VARIANT byref)` leaves its array in the VARIANT",
+      "on": "ICurve",
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p9_creases-20261103-040014`, `-043213`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "Geometry interrogation",
+      "interface": null,
+      "members": [
+        "GetClosestPointOn"
+      ],
+      "form": "`GetClosestPointOn(x, y, z)`",
+      "purpose": "Nearest point on the curve, metres, and its parameter in item 3",
+      "on": "ICurve",
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p9_creases-20261103-040014`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "Geometry interrogation",
+      "interface": null,
+      "members": [
+        "GetSegments",
+        "GetSegmentCount"
+      ],
+      "form": "`GetSegments` / `GetSegmentCount`",
+      "purpose": "Every edge at once, one per composite piece. An array, so through pywin32 it comes back as an uncalled method (GOTCHAS §55)",
+      "on": "IReferenceCurve",
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p9_creases-20261103-040239`",
+      "provenance": "Plane-Builder probes 2026-11-03",
       "languages": [],
       "majors": [
         34
@@ -6182,6 +7305,42 @@
       "section": "IBody2 (from `IPartDoc.GetBodies2`)",
       "interface": "IBody2",
       "members": [
+        "IBody2.GetFeatures"
+      ],
+      "form": "`GetFeatures`",
+      "purpose": "The features that made the body: one each for three extrusions, both bodies of a two-region extrusion naming it ([reading/19](entries/reading/19-bodies-of-a-feature-and-their-tessellation.md))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p6_bodies-20261103-041508`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IBody2 (from `IPartDoc.GetBodies2`)",
+      "interface": "IBody2",
+      "members": [
+        "IBody2.Name"
+      ],
+      "form": "`Name` of a body from a multi-body feature",
+      "purpose": "`<feature>[1]`, `<feature>[2]`",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p6_bodies-20261103-041508`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IBody2 (from `IPartDoc.GetBodies2`)",
+      "interface": "IBody2",
+      "members": [
         "IBody2.GetMassProperties"
       ],
       "form": "`GetMassProperties(1.0)`",
@@ -6380,6 +7539,97 @@
       "languages": [],
       "majors": [
         32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelView (from `IModelDoc2.ActiveView`)",
+      "interface": "IModelView",
+      "members": [
+        "IModelView.DisplayZebraStripes"
+      ],
+      "form": "`DisplayZebraStripes` (put, get)",
+      "purpose": "Zebra stripes on a part's view, through late binding; read back True",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `pz_capture-20261103-032233`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelView (from `IModelDoc2.ActiveView`)",
+      "interface": "IModelView",
+      "members": [
+        "IModelView.Orientation3",
+        "IMathTransform.ArrayData"
+      ],
+      "form": "`Orientation3` → `ArrayData`",
+      "purpose": "The view's orientation; after `ShowNamedView2(\"*Front\", 1)` its rotation was the identity",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `pv1_facts-20261103-034206`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelView (from `IModelDoc2.ActiveView`)",
+      "interface": "IModelView",
+      "members": [
+        "IModelDoc2.SaveBMP"
+      ],
+      "form": "`IModelDoc2.SaveBMP(path, 0, 0)`",
+      "purpose": "The graphics window as drawn, zebra stripes included; returned `True` (GOTCHAS §144)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `pz_capture-20261103-032233`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelView (from `IModelDoc2.ActiveView`)",
+      "interface": "IModelView",
+      "members": [
+        "IModelDocExtension.SaveAs"
+      ],
+      "form": "`IModelDocExtension.SaveAs(path.png, 0, 3, null, out, out)` on a **part**",
+      "purpose": "Returned `True` and wrote the model shaded, **without** the zebra stripes on screen (GOTCHAS §144)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `pz_capture-20261103-032233`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelView (from `IModelDoc2.ActiveView`)",
+      "interface": "IModelView",
+      "members": [
+        "IModelDocExtension.SetUserPreferenceToggle"
+      ],
+      "form": "`IModelDocExtension.SetUserPreferenceToggle(198, 0, True)`",
+      "purpose": "`swViewDisplayHideAllTypes`: hides curves, planes and sketches for a clean picture; set back after",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `pz_capture-20261103-032233`",
+      "provenance": "Plane-Builder probes 2026-11-03",
+      "languages": [],
+      "majors": [
+        34
       ],
       "evidence": []
     },
