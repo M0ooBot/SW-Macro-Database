@@ -137,5 +137,6 @@ open, launching a second may fail on licensing rather than on COM. Attach.
 
 - [connect/01 — Attach from VBScript](01-attach-from-vbscript.md)
 - [connect/03 — Attach from C#](03-attach-from-csharp.md)
+- [files/07 — Export a part to STL natively](../files/07-export-a-part-to-stl-natively.md) — a launched hidden instance from pywin32, its version, and ending it in `finally`
 - [files/01 — Batch-convert STEP](../files/01-batch-convert-step.md) — a batch
   run that had to attach rather than launch

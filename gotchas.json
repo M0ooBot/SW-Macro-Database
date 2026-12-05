@@ -1796,6 +1796,20 @@
         "all"
       ],
       "path": "gotchas/132-insertreferencepoint-along-a-curve-by-percentage.md"
+    },
+    {
+      "number": 133,
+      "id": "G133",
+      "title": "Native STL export writes the active document, not the one you call SaveAs3 on",
+      "always": false,
+      "members": [
+        "IModelDoc2.SaveAs3",
+        "ISldWorks.OpenDoc"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/133-native-stl-export-writes-the-active-document.md"
     }
   ]
 }
