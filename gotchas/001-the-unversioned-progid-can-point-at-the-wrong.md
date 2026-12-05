@@ -44,3 +44,8 @@ the oldest. The ROT moniker attached on the first try.
 One attempt with `.32` failed earlier in the same session, before it later
 worked, and its error message came back empty, so why it failed is not known.
 SolidWorks 2024 SP5 (32.5.0), 2026-10-01.
+
+It moves: on the same machine on 2026-11-03 the unversioned
+`SldWorks.Application` named `{666aaee2-…}`, the 2026 class, with `.32`
+`{afbec3b2-…}` and `.33` `{6af263bb-…}` (registry read, Plane-Builder probe run
+`pv1_facts-20261103-034206`). The table above is a snapshot, not a constant.

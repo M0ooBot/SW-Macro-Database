@@ -14,4 +14,6 @@ change, rename the old one aside (it keeps holding up the loft), make a new one
 under the old name, and tell the user to re-pick it in the loft. Profiles must
 also be cut into the same number of pieces: a three-piece composite lofted only
 to another three-piece composite. SolidWorks 2026. See
-[curves/06](../entries/curves/06-composite-curve.md).
+[curves/06](../entries/curves/06-composite-curve.md). (That last rule is the loft's.
+A Boundary Surface took a one-piece profile against three-piece composites:
+[surfacing/06](../entries/surfacing/06-boundary-surface-from-code.md).)
