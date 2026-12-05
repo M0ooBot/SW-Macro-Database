@@ -132,6 +132,10 @@ entries quote them.
 | `CloseDoc(title)` / `QuitDoc(title)` on an assembly with unsaved changes, its changed parts open in their own windows | Neither asked: the assembly closed in 0.3 s with no window, the parts stayed open and modified and then closed silently one by one; nothing written to disk. On 2024 too | Verified, SW 2026 (34.1.1) and SW 2024 SP5 (32.5.0), tier 7/8 2026-11-13/14 |
 | `CommandInProgress = True` around mating | 18 `AddMate5` calls under it all answered status 1, mate codes 0, nothing moved; a conflicting mate still answered status 5; it read back `True`, then `False` once set back | Verified, SW 2026 (34.1.1) and SW 2024 SP5 (32.5.0), tier 7/8 2026-11-13/14 |
 | `OpenDoc7(spec)` with `GetOpenDocSpec(path)` and `spec.Silent = True` | Open a saved copy silently; returned the document | Verified, SW 2024 (32.5.0), 2026-11-16 |
+| `LoadFile4(path, "r", GetImportFileData(path), ref err)`, compiled C# | Import a STEP of one sheet body. With 3D Interconnect off it made `Surface-Imported1`, type `RefSurface`; returned in 2.2-5.6 s on all 28 calls ([surfacing/05](entries/surfacing/05-replace-an-imported-body-in-place.md), GOTCHAS §131) | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
+| `LoadFile4(path, "r", Nothing, err)` from pywin32 | Made the part, then **never returned** (late- and early-bound, three times); the next `LoadFile4` after an abandoned one answered error 1 and SolidWorks crashed (GOTCHAS §130) | Observed three times, SW 2026 SP1.1 (34.1.1), 2026-11-30 |
+| `GetImportFileData(path)`, then `MapConfigurationData = false` | For a `.step` path returned an `IImportStepData` (`ImportStepData` in C#); passed on to `LoadFile4` as its import data | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
+| `GetProcessID()` | SolidWorks' Windows process id; matched the running process | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
 
 ## IModelDoc2 (a part, assembly or drawing)
 
@@ -199,6 +203,7 @@ entries quote them.
 | `EditRebuild3` on a part after an `IEquationMgr.Equation(i)` put | Applied a bore-diameter global but **left a backlash global's effect off the teeth**: volume unchanged to 0.001 mm³, no errors. `ForceRebuild3(False)` afterwards changed it by about 39 mm³ (GOTCHAS §121) | Fails, SW 2024 SP5 (32.5.0), 2026-11-24: geometry not updated |
 | `IsOpenedReadOnly` | Whether the document was opened read-only; `True` after `OpenDoc6` with option `2`. Read through a helper that calls the member only if it is callable, so whether late binding exposes it as a property get was not checked (GOTCHAS §5 predicts one) | Verified, SW 2026 (34.1.1), 2026-11-27 |
 | `ShowNamedView2("*Isometric", 7)` then `ViewZoomtofit2()` | Turn the active part's window to the isometric view and fit the model to it; `7` = `swIsometricView`. Neither raised; the view was not read back | Verified, SW 2026 (34.1.1), 2026-11-27 |
+| `InsertOffsetSurface(0.0, false)` on one selected face | Distance-0 offset surface, an `OffsetRefSurface` feature with one sheet body; carries the face's user face ID (GOTCHAS §129) | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
 
 ## IModelDocExtension
 
@@ -267,6 +272,7 @@ entries quote them.
 | `GetBodies2(0, False)` / `GetBodies2(1, False)` | Solid bodies, and sheet bodies. `swBodyType_e` **0 solid, 1 sheet**. The count either side of a call is what says whether it made a body | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
 | `GetPartBox(useSystemUnits)` | Axis-aligned bounding box, `x1,y1,z1,x2,y2,z2`. **`true` is metres, `false` converts to the document's units** | Verified, SW 2026 SP1.1 |
 | `FeatureByName(name)` | A feature by name in one call: 0.01 s against 2.9 s for a walk of 559 features, and it found a curve inside a feature-tree folder. Reached on the `IModelDoc2` through late binding ([connect/08](entries/connect/08-find-a-feature-by-name.md)) | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-23 |
+| `CreateFeatureFromBody3(body, true, 1)` | A temporary sheet body (an `IBody2.Copy2` copy) as a feature: `RefSurface`, error 0; `1` = `swCreateFeatureBodyCheck`. User face IDs on the body's faces read back on the feature ([surfacing/05](entries/surfacing/05-replace-an-imported-body-in-place.md)) | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
 
 ## IEquationMgr (from `IModelDoc2.GetEquationMgr`)
 
@@ -335,6 +341,7 @@ entries quote them.
 | `FeatureCircularPattern4` | Listed by the probe, never called | Unverified |
 | `FeatureCut4(True, False, False, 6, 0, depth, 0, …)` | Mid-plane cut (`swEndCondMidPlane` 6) from a sketch on an offset plane: `depth` is the whole width, centred on the sketch plane (16 mm about Z 13 gave Z 5–21) ([features/02](entries/features/02-cut-extrude.md#a-mid-plane-cut-from-an-offset-plane)) | Verified, SW 2024 (32.5.0), 2026-11-16 |
 | `FeatureCut4(False, False, False, 9, 9, …)` skimming an existing hole | An 8 mm circle in a 7.9375 mm bore: returned `None`, nothing cut | Verified not to cut, SW 2024 (32.5.0), 2026-11-15 |
+| `InsertReferencePoint(swRefPointAlongCurve, swRefPointAlongCurvePercentage, 50, 1)` on a selected edge | A `RefPoint` at 50 % of the edge's arc length. **The value is percent**: `0.5` made a point at 0.5 % without complaint (GOTCHAS §132) | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
 
 ## IFeatureFolder (from `GetSpecificFeature2` on an `FtrFolder`)
 
@@ -382,6 +389,7 @@ entries quote them.
 | `SetSuppression2(0, 2, None)` on a **mate** | `2` is `swAllConfiguration`: returned `True` and suppressed the mate in both configurations of a two-configuration assembly, `IsSuppressed` `True` in each after `ShowConfiguration2` (GOTCHAS §122) | Verified, SW 2024 SP5 (32.5.0), 2026-11-24 |
 | `SetSuppression2(0, 1, None)` then `SetSuppression2(2, 1, None)` on a gear mate | Suppress and unsuppress in the **shown** configuration only, around a `Transform2` put that phased teeth per configuration; action `2` is `swUnSuppressDependent`. `IsSuppressed2(2, names)` read `[True, True, False]` after an unsuppress in the third | Verified, SW 2024 (32.5.0), 2026-11-16 |
 | `Select2(False, 0)` + `IModelDoc2.EditDelete()` on a part's `MateReference` (`PosGroupFolder`) | Deleted a Toolbox mate reference at error 51; the component's error in the assembly went with it (GOTCHAS §127) | Verified, SW 2024 (32.5.0), 2026-11-16 |
+| `SetBody2(body, applyUserIds)` on a `RefSurface` | Replace an imported surface feature's body in place. Returned `true` on a **non-base** `CreateFeatureFromBody3` feature and on a STEP-imported base feature (the help says both that it replaces a ref-surface body from imported geometry and that a non-base feature returns false). With `true`, features on faces follow faces with the same user face ID; with `false` the swap succeeds, features on the swapped faces error and an edge sketch goes stale (warning 51) ([surfacing/05](entries/surfacing/05-replace-an-imported-body-in-place.md)) | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
 
 ## Curve feature data (from `GetDefinition` on a CurveInFile)
 
@@ -430,6 +438,7 @@ The interface name was not recorded in the source; see [curves/06](entries/curve
 | `CreateSpline(pointArray)` | A spline through a flat array of triples | Unverified |
 | `CreateEquationSpline2(x, y, "", t1, t2, False, 0, 0, 0, True, True)` | Equation Driven Curve. Document units, **radian trig**; `*180/pi` refused (`None`) | Verified, SW 2026 (34.0.0) |
 | `AddConstraint(name)` | Add a relation to the current selection. `IModelDoc2.SketchAddConstraints` is the form that has run | Unverified |
+| `SketchUseEdge3(false, false)` in a 3D sketch, one edge selected | Convert the edge into the sketch; returned `true`, the sketch (`3DProfileFeature`) had the edge's length | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
 
 ## ISketch (from `ActiveSketch`, or `GetSpecificFeature2` on a sketch feature)
 
@@ -492,6 +501,8 @@ The interface name was not recorded in the source; see [curves/06](entries/curve
 | `GetFirstSegment` / `GetNextSegment` | IReferenceCurve (from `GetSpecificFeature2` on a `CurveInFile` or `CompositeCurve`) | The curve's edges in order: one for an imported curve, one per piece for a composite. `GetCurveParams2` on each gave its ends; a composite's pieces met end to end to 0.0 mm | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-27 |
 | `GetTessPts(chordTol, lengthTol, start, end)` | ICurve | Points along the curve SolidWorks drew, **metres**, three per point; tolerances in metres (1e-7 and 1e-8 used), `start`/`end` from `GetCurveParams2`. How a drawn section was checked flat (5–9e-7 mm off its plane at six decimals) | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-27 |
 | `EnableGraphicsUpdate` | IModelView (from `IModelDoc2.ActiveView`) | Set `False` around a curve reload: it did not make `ModifyDefinition` faster (14.8 s against 9.7 s); put back `True` | Set, SW 2026 SP0.0, Airfoil Converter 2026-09-23 |
+| `GetRefPoint()` on the `IRefPoint` from `GetSpecificFeature2` | IRefPoint | The reference point as an `IMathPoint`; `ArrayData` gives x, y, z in **metres** | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
+| `IsCylinder()`, then `CylinderParams` | ISurface | Find a cut's cylindrical face and read it: `CylinderParams` gave 7 values, origin x, y, z, axis x, y, z, radius, in **metres**; for a Ø3 mm cut along Y it read radius 1.5 mm, axis (0, 1, 0), origin on the sketched centre | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
 
 ## IMassProperty (from `IModelDocExtension.CreateMassProperty`)
 
@@ -526,6 +537,7 @@ The interface name was not recorded in the source; see [curves/06](entries/curve
 | `Select2(append, 0)` and `Select2(append, null)` | **Both raised on a sheet body**: `TypeError: The Python instance can not be converted to a COM object`. A real `SelectData` (which is what made the row above work on a solid body) was **not** retried here; the route taken instead was `SelectByID2` on the body's `Name` as a `"SURFACEBODY"`. `IBody2` has no `Select4` at all | Verified not to work with those two arguments, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
 | `MaterialPropertyValues2` (read) | The body's own nine appearance values. **`None`** on all nine bodies of a part whose only appearance was on the part as a whole | Verified, SW 2024 (32.5.0), 2026-10-01 |
 | `Visible` (read) | `True` on solid bodies, `False` on a hidden sheet body | Verified, SW 2024 (32.5.0), 2026-10-01 |
+| `Copy2(true)` | A temporary copy of a sheet body that keeps its user face IDs (`PreserveFaceIDs`), used as the body for `CreateFeatureFromBody3` and `SetBody2` | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
 
 ## IRenderMaterial (from `IModelDocExtension.GetRenderMaterials2`)
 
@@ -824,6 +836,7 @@ The interface name was not recorded in the source; see [curves/06](entries/curve
 | `IFace2.GetUVBounds` | Four numbers: `[0, 1, 0, 1]` on two lofted skin faces whose knots also ran 0 to 1, so which number is which was not settled | Verified, SW 2026 (34.1.1), 2026-11-28 |
 | `IFace2.FaceInSurfaceSense` | `True` on a planar loft end, `False` on both lofted skin faces | Verified, SW 2026 (34.1.1), 2026-11-28 |
 | `IFace2.IsSame(other)` | Whether two face objects are the same face: picked the planar end out of each `IEdge.GetTwoAdjacentFaces2` pair, and matched each skin face to one of the body's `GetFaces` | Verified, SW 2026 (34.1.1), 2026-11-28 |
+| `IFace2.SetFaceId(id)` / `IFace2.GetFaceId()` | Stamp and read a user face ID: read back at once, kept through `CreateFeatureFromBody3` and `ForceRebuild3`, copied onto the knit solid and offset surfaces made from the face, **all read 0 after a `SaveAs3` copy was reopened** (GOTCHAS §128, §129; [surfacing/05](entries/surfacing/05-replace-an-imported-body-in-place.md)) | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
 
 ## Solid body tessellation for binary STL
 

@@ -1,11 +1,11 @@
 {
   "schema": 2,
   "description": "SolidWorks automation entries. Each answers one question. Check 'status' before trusting an entry: verified means it ran against the named version ('verified_on' says what was run; 'majors' are the SolidWorks revision majors it ran on, 32 = 2024, 34 = 2026); unverified means it is well-formed against the documented API but was never executed. 'recipe' is the entry's C# recipe, the code SW-Agent runs, with a status of its own.",
-  "count": 105,
+  "count": 106,
   "by_status": {
     "partly-verified": 13,
     "unverified": 4,
-    "verified": 88
+    "verified": 89
   },
   "entries": [
     {
@@ -3500,7 +3500,14 @@
         "1024",
         "task scheduler",
         "SLDPRT",
-        "resumable"
+        "resumable",
+        "GetImportFileData",
+        "ImportStepData",
+        "3D Interconnect",
+        "MBimport",
+        "LoadFile4 never returns",
+        "LoadFile4 hangs",
+        "pywin32"
       ],
       "api": [
         "ISldWorks.LoadFile4",
@@ -3519,7 +3526,9 @@
       "majors": [
         34
       ],
-      "evidence": [],
+      "evidence": [
+        "2026-11-30-files-01-batch-convert-step-python-34-loadfile4-hang"
+      ],
       "recipe": null,
       "superseded_by": null
     },
@@ -4988,6 +4997,66 @@
         34
       ],
       "evidence": [],
+      "recipe": null,
+      "superseded_by": null
+    },
+    {
+      "id": "surfacing-05-replace-an-imported-body-in-place",
+      "title": "Replace the body of an imported surface feature in place, so the features built on its faces follow",
+      "path": "entries/surfacing/05-replace-an-imported-body-in-place.md",
+      "category": "surfacing",
+      "answers": "How do I swap the body inside an imported or CreateFeatureFromBody3 surface feature for a new one from code, so offset surfaces, sketches and the knit built on its faces follow the new geometry instead of breaking?",
+      "keywords": [
+        "SetBody2",
+        "ApplyUserIds",
+        "SetFaceId",
+        "GetFaceId",
+        "face ID",
+        "user face ID",
+        "CreateFeatureFromBody3",
+        "Copy2",
+        "PreserveFaceIDs",
+        "replace body",
+        "swap body",
+        "replace imported body",
+        "update imported geometry",
+        "RefSurface",
+        "Surface-Imported",
+        "child features",
+        "dangling",
+        "re-attach",
+        "knit",
+        "SewRefSurface",
+        "OffsetRefSurface",
+        "EditRollback",
+        "delete and re-insert",
+        "wing tip cap"
+      ],
+      "api": [
+        "IFeature.SetBody2",
+        "IFace2.SetFaceId",
+        "IFace2.GetFaceId",
+        "IPartDoc.CreateFeatureFromBody3",
+        "IBody2.Copy2",
+        "ISldWorks.LoadFile4",
+        "ISldWorks.GetImportFileData",
+        "IFeatureManager.EditRollback",
+        "IFeature.IsRolledBack",
+        "IModelDoc2.ForceRebuild3",
+        "IModelDocExtension.DeleteSelection2"
+      ],
+      "language": [
+        "csharp-standalone"
+      ],
+      "status": "verified",
+      "verified_on": "SolidWorks 2026 SP1.1 (34.1.1), C# snippets compiled and run in the SW-Agent worker, 2026-12-01",
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34",
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34-stamp"
+      ],
       "recipe": null,
       "superseded_by": null
     }

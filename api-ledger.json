@@ -863,6 +863,97 @@
       "evidence": []
     },
     {
+      "section": "ISldWorks (the application)",
+      "interface": "ISldWorks",
+      "members": [
+        "ISldWorks.LoadFile4",
+        "ISldWorks.GetImportFileData"
+      ],
+      "form": "`LoadFile4(path, \"r\", GetImportFileData(path), ref err)`, compiled C#",
+      "purpose": "Import a STEP of one sheet body. With 3D Interconnect off it made `Surface-Imported1`, type `RefSurface`; returned in 2.2-5.6 s on all 28 calls ([surfacing/05](entries/surfacing/05-replace-an-imported-body-in-place.md), GOTCHAS §131)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34",
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34-stamp"
+      ]
+    },
+    {
+      "section": "ISldWorks (the application)",
+      "interface": "ISldWorks",
+      "members": [
+        "ISldWorks.LoadFile4"
+      ],
+      "form": "`LoadFile4(path, \"r\", Nothing, err)` from pywin32",
+      "purpose": "Made the part, then **never returned** (late- and early-bound, three times); the next `LoadFile4` after an abandoned one answered error 1 and SolidWorks crashed (GOTCHAS §130)",
+      "on": null,
+      "status": "fails",
+      "note": "Observed three times, SW 2026 SP1.1 (34.1.1), 2026-11-30",
+      "provenance": null,
+      "languages": [
+        "pywin32"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-11-30-files-01-batch-convert-step-python-34-loadfile4-hang"
+      ]
+    },
+    {
+      "section": "ISldWorks (the application)",
+      "interface": "ISldWorks",
+      "members": [
+        "ISldWorks.GetImportFileData",
+        "IImportStepData.MapConfigurationData"
+      ],
+      "form": "`GetImportFileData(path)`, then `MapConfigurationData = false`",
+      "purpose": "For a `.step` path returned an `IImportStepData` (`ImportStepData` in C#); passed on to `LoadFile4` as its import data",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34"
+      ]
+    },
+    {
+      "section": "ISldWorks (the application)",
+      "interface": "ISldWorks",
+      "members": [
+        "ISldWorks.GetProcessID"
+      ],
+      "form": "`GetProcessID()`",
+      "purpose": "SolidWorks' Windows process id; matched the running process",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34"
+      ]
+    },
+    {
       "section": "IModelDoc2 (a part, assembly or drawing)",
       "interface": "IModelDoc2",
       "members": [
@@ -2001,6 +2092,28 @@
       "evidence": []
     },
     {
+      "section": "IModelDoc2 (a part, assembly or drawing)",
+      "interface": "IModelDoc2",
+      "members": [
+        "IModelDoc2.InsertOffsetSurface"
+      ],
+      "form": "`InsertOffsetSurface(0.0, false)` on one selected face",
+      "purpose": "Distance-0 offset surface, an `OffsetRefSurface` feature with one sheet body; carries the face's user face ID (GOTCHAS §129)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34"
+      ]
+    },
+    {
       "section": "IModelDocExtension",
       "interface": "IModelDocExtension",
       "members": [
@@ -2869,6 +2982,29 @@
         34
       ],
       "evidence": []
+    },
+    {
+      "section": "IPartDoc (a part, cast from IModelDoc2)",
+      "interface": "IPartDoc",
+      "members": [
+        "IPartDoc.CreateFeatureFromBody3"
+      ],
+      "form": "`CreateFeatureFromBody3(body, true, 1)`",
+      "purpose": "A temporary sheet body (an `IBody2.Copy2` copy) as a feature: `RefSurface`, error 0; `1` = `swCreateFeatureBodyCheck`. User face IDs on the body's faces read back on the feature ([surfacing/05](entries/surfacing/05-replace-an-imported-body-in-place.md))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34",
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34-stamp"
+      ]
     },
     {
       "section": "IEquationMgr (from `IModelDoc2.GetEquationMgr`)",
@@ -3837,6 +3973,28 @@
       "evidence": []
     },
     {
+      "section": "IFeatureManager (from `IModelDoc2.FeatureManager`)",
+      "interface": "IFeatureManager",
+      "members": [
+        "IFeatureManager.InsertReferencePoint"
+      ],
+      "form": "`InsertReferencePoint(swRefPointAlongCurve, swRefPointAlongCurvePercentage, 50, 1)` on a selected edge",
+      "purpose": "A `RefPoint` at 50 % of the edge's arc length. **The value is percent**: `0.5` made a point at 0.5 % without complaint (GOTCHAS §132)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34"
+      ]
+    },
+    {
       "section": "IFeatureFolder (from `GetSpecificFeature2` on an `FtrFolder`)",
       "interface": "IFeatureFolder",
       "members": [
@@ -4510,6 +4668,28 @@
       "evidence": []
     },
     {
+      "section": "IFeature",
+      "interface": "IFeature",
+      "members": [
+        "IFeature.SetBody2"
+      ],
+      "form": "`SetBody2(body, applyUserIds)` on a `RefSurface`",
+      "purpose": "Replace an imported surface feature's body in place. Returned `true` on a **non-base** `CreateFeatureFromBody3` feature and on a STEP-imported base feature (the help says both that it replaces a ref-surface body from imported geometry and that a non-base feature returns false). With `true`, features on faces follow faces with the same user face ID; with `false` the swap succeeds, features on the swapped faces error and an edge sketch goes stale (warning 51) ([surfacing/05](entries/surfacing/05-replace-an-imported-body-in-place.md))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34"
+      ]
+    },
+    {
       "section": "Curve feature data (from `GetDefinition` on a CurveInFile)",
       "interface": null,
       "members": [
@@ -4975,6 +5155,28 @@
       "languages": [],
       "majors": [],
       "evidence": []
+    },
+    {
+      "section": "ISketchManager",
+      "interface": "ISketchManager",
+      "members": [
+        "ISketchManager.SketchUseEdge3"
+      ],
+      "form": "`SketchUseEdge3(false, false)` in a 3D sketch, one edge selected",
+      "purpose": "Convert the edge into the sketch; returned `true`, the sketch (`3DProfileFeature`) had the edge's length",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34"
+      ]
     },
     {
       "section": "ISketch (from `ActiveSketch`, or `GetSpecificFeature2` on a sketch feature)",
@@ -5721,6 +5923,51 @@
       "evidence": []
     },
     {
+      "section": "Geometry interrogation",
+      "interface": null,
+      "members": [
+        "GetRefPoint"
+      ],
+      "form": "`GetRefPoint()` on the `IRefPoint` from `GetSpecificFeature2`",
+      "purpose": "The reference point as an `IMathPoint`; `ArrayData` gives x, y, z in **metres**",
+      "on": "IRefPoint",
+      "status": "verified",
+      "note": "Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34"
+      ]
+    },
+    {
+      "section": "Geometry interrogation",
+      "interface": null,
+      "members": [
+        "IsCylinder",
+        "CylinderParams"
+      ],
+      "form": "`IsCylinder()`, then `CylinderParams`",
+      "purpose": "Find a cut's cylindrical face and read it: `CylinderParams` gave 7 values, origin x, y, z, axis x, y, z, radius, in **metres**; for a Ø3 mm cut along Y it read radius 1.5 mm, axis (0, 1, 0), origin on the sketched centre",
+      "on": "ISurface",
+      "status": "verified",
+      "note": "Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34"
+      ]
+    },
+    {
       "section": "IMassProperty (from `IModelDocExtension.CreateMassProperty`)",
       "interface": "IMassProperty",
       "members": [
@@ -5978,6 +6225,29 @@
         32
       ],
       "evidence": []
+    },
+    {
+      "section": "IBody2 (from `IPartDoc.GetBodies2`)",
+      "interface": "IBody2",
+      "members": [
+        "IBody2.Copy2"
+      ],
+      "form": "`Copy2(true)`",
+      "purpose": "A temporary copy of a sheet body that keeps its user face IDs (`PreserveFaceIDs`), used as the body for `CreateFeatureFromBody3` and `SetBody2`",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34",
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34-stamp"
+      ]
     },
     {
       "section": "IRenderMaterial (from `IModelDocExtension.GetRenderMaterials2`)",
@@ -9479,6 +9749,30 @@
       ],
       "evidence": [
         "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "Body faces (from `IPartDoc.GetBodies2` and `IBody2.GetFaces`)",
+      "interface": null,
+      "members": [
+        "IFace2.SetFaceId",
+        "IFace2.GetFaceId"
+      ],
+      "form": "`IFace2.SetFaceId(id)` / `IFace2.GetFaceId()`",
+      "purpose": "Stamp and read a user face ID: read back at once, kept through `CreateFeatureFromBody3` and `ForceRebuild3`, copied onto the knit solid and offset surfaces made from the face, **all read 0 after a `SaveAs3` copy was reopened** (GOTCHAS §128, §129; [surfacing/05](entries/surfacing/05-replace-an-imported-body-in-place.md))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34",
+        "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34-stamp"
       ]
     },
     {
