@@ -1727,8 +1727,8 @@
       "path": "gotchas/127-a-toolbox-part-s-own-mate-reference-fails-once-its.md"
     },
     {
-      "number": 128,
-      "id": "G128",
+      "number": 133,
+      "id": "G133",
       "title": "Native STL export writes the active document, not the one you call SaveAs3 on",
       "always": false,
       "members": [
@@ -1738,7 +1738,7 @@
       "languages": [
         "all"
       ],
-      "path": "gotchas/128-native-stl-export-writes-the-active-document.md"
+      "path": "gotchas/133-native-stl-export-writes-the-active-document.md"
     }
   ]
 }

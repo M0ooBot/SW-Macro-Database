@@ -1745,7 +1745,7 @@ mate read clean. Deleting the part's `MateReference` (`FeatureByName`,
 `Select2`, `EditDelete()`) cleared both. SolidWorks 2024 SP5 (32.5.0). See
 [assemblies/09](entries/assemblies/09-keep-an-edited-toolbox-copy.md#the-toolbox-mate-reference-that-failed-afterwards).
 
-## 128. Native STL export writes the active document, not the one you call SaveAs3 on
+## 133. Native STL export writes the active document, not the one you call SaveAs3 on
 
 On SolidWorks 2026 (34.0.0), `doc.SaveAs3("…\\x.STL", 0, 3)` on a part returned
 `0` but exported whatever document was **active**. An assembly had been loaded

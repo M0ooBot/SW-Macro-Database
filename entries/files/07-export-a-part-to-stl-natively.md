@@ -111,7 +111,7 @@ For each of those five, `doc.SaveAs3(…\\x.STL, 0, 3)` returned `0` but wrote
 assembly's STL export. The `.STEP` call on the same `doc`, a moment earlier,
 wrote a single solid of the right part. With `ActivateDoc` and the title check
 in front, each wrote one STL of its own part. See
-[GOTCHAS §128](../../gotchas/128-native-stl-export-writes-the-active-document.md).
+[GOTCHAS §133](../../gotchas/133-native-stl-export-writes-the-active-document.md).
 
 How to notice: list the output folder after each export. A `" - "` in an STL
 name, or a missing file at the exact path you passed, means the wrong document
@@ -179,4 +179,4 @@ with `DispatchEx`. Two runs:
 - [connect/02 — Attach from Python](../connect/02-attach-from-python.md)
 - [connect/05 — Choosing among several installed versions](../connect/05-choosing-among-versions.md)
 - [connect/09 — Launch versus attach](../connect/09-launch-versus-attach.md)
-- [GOTCHAS §128](../../gotchas/128-native-stl-export-writes-the-active-document.md), [§34](../../gotchas/034-saveas3-overwrites-an-existing-file-without-a.md), [§5](../../gotchas/005-in-late-bound-com-a-zero-argument-method-is-a.md)
+- [GOTCHAS §133](../../gotchas/133-native-stl-export-writes-the-active-document.md), [§34](../../gotchas/034-saveas3-overwrites-an-existing-file-without-a.md), [§5](../../gotchas/005-in-late-bound-com-a-zero-argument-method-is-a.md)
