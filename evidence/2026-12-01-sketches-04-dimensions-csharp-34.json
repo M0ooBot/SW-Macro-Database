@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-01-sketches-04-dimensions-csharp-34",
+  "subject": "sketches-04-dimensions",
+  "language": "csharp",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-01",
+  "method": "probe",
+  "result": "pass",
+  "scope": "partial",
+  "observed": "In a new part, the initial swInputDimValOnCreate was true and CommandInProgress was false. With the prompt false and CommandInProgress true, a C# callback selected one horizontal sketch line spanning 0.025 m. IModelDoc2.AddDimension2 returned a DisplayDimension. After closing the sketch, its feature returned one display dimension and no next dimension. GetDimension2(0).SystemValue read 0.025 m. The probe read the value without assigning it. After both scopes exited, an independent query read the original preference (true) and CommandInProgress (false)."
+}
