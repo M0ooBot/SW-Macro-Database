@@ -98,12 +98,15 @@ this file in a release), or read [manifest.json](manifest.json) for the whole se
 | Repeat a feature around an axis | [features/03 — Circular pattern](entries/features/03-circular-pattern.md) |
 | Find an extrusion's depth or a pattern's count to name or link | [features/04 — Read a feature's dimensions](entries/features/04-read-a-features-dimensions.md) |
 | Revolve a profile about a centreline, choosing the axis line | [features/05 — Revolve](entries/features/05-revolve.md) |
+| Revolve an imported curve into a surface, and keep it following the curve | [features/13 — A surface revolve from an imported curve](entries/features/13-surface-revolve-from-an-imported-curve.md) |
 | Make a plane square to a sketch line at its end, and know which way its sketch faces | [features/06 — Reference plane normal to a line](entries/features/06-reference-plane-normal-to-a-line.md) |
 | Cut a loft between two sketched sections | [features/07 — Loft cut](entries/features/07-loft-cut.md) |
 | Make a plane at a distance from another, on the side I choose, driven by a global | [features/08 — Offset reference plane](entries/features/08-offset-reference-plane.md) |
 | Sweep a profile along a line with a twist, and choose its hand | [features/09 — Twisted sweep](entries/features/09-twisted-sweep.md) |
 | Cut along a path with a twist (a helical tooth space), and pattern it | [features/10 — Swept cut](entries/features/10-swept-cut.md) |
 | Mirror a body about a plane into one body (a herringbone) | [features/11 — Mirror a body](entries/features/11-mirror-body.md) |
+| Join two solid bodies into one (Combine Add), or loft one merged into another | [features/14 — Join two solid bodies into one](entries/features/14-combine-solid-bodies.md) |
+| Cut only one body of a multibody part at a plane | [features/15 — Cut a body with a plane](entries/features/15-cut-a-body-with-a-plane.md) |
 | Loft through curves along guide curves, with a hand-made loft's settings | [features/12 — Insert a guided loft](entries/features/12-guided-loft.md) |
 | Make a reference axis along a sketch line | [features/03 — Circular pattern](entries/features/03-circular-pattern.md) |
 
@@ -176,13 +179,17 @@ this file in a release), or read [manifest.json](manifest.json) for the whole se
 | Save a part as STL with the native translator | [files/07 — Export a part to STL with SolidWorks' own translator](entries/files/07-export-a-part-to-stl-natively.md) |
 | Find out what the user just clicked | [reading/04 — Read the selection](entries/reading/04-read-the-selection.md) |
 | Convert sketch coordinates to model coordinates | [reading/05 — Sketch to model transform](entries/reading/05-sketch-to-model-transform.md) |
+| Read a drawn sketch back as an ordered outline in model space, with its corners | [reading/18 — Read a sketch as one ordered loop](entries/reading/18-read-a-sketch-as-one-ordered-loop.md) |
+| Stop sketch inference moving lines I draw from code | [reading/18 — Read a sketch as one ordered loop](entries/reading/18-read-a-sketch-as-one-ordered-loop.md), and [GOTCHAS §141](GOTCHAS.md) |
 | Watch the active sketch while the user works | [reading/06 — Live sketch monitor](entries/reading/06-live-sketch-monitor.md) |
 | Make a failing call tell me why | [reading/07 — Report the feature type on failure](entries/reading/07-report-feature-type-on-failure.md) |
 | Read the dimensions and equations of an existing part | [reading/08 — Dimensions and equations](entries/reading/08-dimensions-and-equations.md) |
 | Check that a generated file is the size it should be | [reading/09 — Bounding box as a check](entries/reading/09-bounding-box.md) |
 | Check that a feature changed the solid the way I meant | [reading/10 — Mass properties as an oracle](entries/reading/10-mass-properties-as-an-oracle.md) |
 | Poll for changes every second without making SolidWorks stutter | [reading/11 — Cheap change detection](entries/reading/11-cheap-change-detection.md) |
+| Know which operations move `GetUpdateStamp` (a rename does not) | [reading/11 — Cheap change detection](entries/reading/11-cheap-change-detection.md#what-moves-the-stamp) |
 | Suppress one body feature without losing everything built on it | [reading/12 — Snapshot suppression before you suppress](entries/reading/12-snapshot-suppression-before-you-suppress.md) |
+| Find which bodies a feature made, or which feature made a body, and get their triangles | [reading/19 — The bodies a feature made](entries/reading/19-bodies-of-a-feature-and-their-tessellation.md) |
 | Measure the wall between two surfaces without exporting anything | [reading/13 — Measure a wall between two bodies](entries/reading/13-measure-a-wall-between-two-bodies.md) |
 | Get one body's volume, where `IMassProperty` will not take bodies | [reading/13 — Measure a wall between two bodies](entries/reading/13-measure-a-wall-between-two-bodies.md) |
 | Find out afterwards what a program did to a part, when it kept no log | [reading/14 — The journal records API calls](entries/reading/14-the-journal-records-api-calls.md) |
@@ -203,19 +210,26 @@ this file in a release), or read [manifest.json](manifest.json) for the whole se
 
 | I want to… | Entry |
 |---|---|
-| Turn imported curves into a surface | [surfacing/01 — The boundary surface recipe](entries/surfacing/01-boundary-surface-recipe.md) |
+| Turn imported curves into a surface | [surfacing/06 — Build a Boundary Surface from code](entries/surfacing/06-boundary-surface-from-code.md); by hand, [surfacing/01 — The boundary surface recipe](entries/surfacing/01-boundary-surface-recipe.md) |
+| Build a Boundary Surface over curves, composites or an edge from code (`InsertNetBlend2`) | [surfacing/06 — Build a Boundary Surface from code](entries/surfacing/06-boundary-surface-from-code.md) |
+| Add or remove a profile or guide on an existing Boundary Surface | [surfacing/06 — Build a Boundary Surface from code](entries/surfacing/06-boundary-surface-from-code.md#adding-or-removing-a-curve-delete-and-insert-again) |
+| Know why Curvature to Face did nothing on a Boundary Surface made from code | [surfacing/06 — Build a Boundary Surface from code](entries/surfacing/06-boundary-surface-from-code.md#what-it-does-not-do), and [GOTCHAS §135](GOTCHAS.md) |
 | Land geometry the right way up | [surfacing/02 — Axis conventions](entries/surfacing/02-axis-conventions.md) |
 | See how a loft's accuracy scaled with the number of guides, in one measured case | [surfacing/03 — How a loft fills between two profiles](entries/surfacing/03-how-a-loft-fills-between-profiles.md) |
 | Get a solid out of a loft SolidWorks refuses as a solid | [surfacing/04 — Cap a refused loft into a solid](entries/surfacing/04-cap-a-refused-loft-into-a-solid.md) |
 | Put a flat face across the end of a surface, and knit sheets into a solid | [surfacing/04 — Cap a refused loft into a solid](entries/surfacing/04-cap-a-refused-loft-into-a-solid.md) |
 | Swap an imported surface's body for new geometry so the features built on its faces follow (`SetBody2`, face IDs) | [surfacing/05 — Replace an imported body in place](entries/surfacing/05-replace-an-imported-body-in-place.md) |
+| Knit a revolve to a Boundary Surface, cap it and make a solid | [surfacing/04 — Cap a refused loft into a solid](entries/surfacing/04-cap-a-refused-loft-into-a-solid.md#the-same-knit-on-a-revolve-and-a-boundary-surface) |
+| Trim a surface by a curve, a plane or another surface, or two surfaces against each other | [surfacing/07 — Trim a surface from code](entries/surfacing/07-trim-a-surface-from-code.md) |
+| Pick which piece of a surface to keep, when `SelectByID2` at a point selects nothing | [surfacing/07 — Trim a surface from code](entries/surfacing/07-trim-a-surface-from-code.md), and [GOTCHAS §145](GOTCHAS.md) |
+| Know why a loft did not come back after reloading its curves | [GOTCHAS §147](GOTCHAS.md), and [features/12 — Insert a guided loft](entries/features/12-guided-loft.md) |
 | Find out why a solid loft is refused while its surface builds — check the curve files' decimals first | [curves/01 — The .sldcrv format](entries/curves/01-sldcrv-file-format.md), then [surfacing/03 — How a loft fills between two profiles](entries/surfacing/03-how-a-loft-fills-between-profiles.md) |
 | Loft through many sections with guides that SolidWorks accepts, and how accurate that was | [surfacing/03 — How a loft fills between two profiles](entries/surfacing/03-how-a-loft-fills-between-profiles.md) |
 
 ## Index by language
 
 - **VBScript** — connect/01, connect/07, connect/08, connect/09, curves/02, curves/04, curves/07, curves/08, reading/07
-- **Python (pywin32)** — connect/02, connect/05, connect/06, connect/10, connect/11, appearance/01, curves/02, curves/04, curves/05, curves/06, curves/10, curves/11, curves/12, documents/01, documents/02, equations/01, equations/02, sketches/02, sketches/03, sketches/04, sketches/07, sketches/10, features/01 through 12, assemblies/01 through 17, drawings/01 through 10, reading/04, reading/05, reading/10, reading/11, reading/12, reading/13, reading/15, reading/16, surfacing/04, files/04, files/05
+- **Python (pywin32)** — connect/02, connect/05, connect/06, connect/10, connect/11, appearance/01, curves/02, curves/04, curves/05, curves/06, curves/10, curves/11, curves/12, documents/01, documents/02, equations/01, equations/02, sketches/02, sketches/03, sketches/04, sketches/07, sketches/10, features/01 through 15, assemblies/01 through 17, drawings/01 through 10, reading/04, reading/05, reading/10, reading/11, reading/12, reading/13, reading/15, reading/16, reading/18, reading/19, surfacing/04, surfacing/06, surfacing/07, files/04, files/05
 - **VBA** — connect/04, sketches/01 through 06, curves/03, files/01, files/02
 - **C# (.NET 8)** — connect/03, connect/06, connect/09, reading/01, reading/02, reading/03, reading/06, reading/08, reading/09, files/01, files/02, files/03, surfacing/05
 
