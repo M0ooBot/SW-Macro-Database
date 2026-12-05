@@ -3291,6 +3291,8 @@
         "twist angle",
         "radians",
         "D1ReverseTwistDir",
+        "DispatchWrapper",
+        "managed null",
         "reverse twist",
         "twist direction",
         "helix",
@@ -3318,14 +3320,19 @@
         "IMassProperty.CenterOfMass"
       ],
       "language": [
-        "python"
+        "python",
+        "csharp-standalone"
       ],
       "status": "verified",
       "verified_on": "SolidWorks 2026 (revision 34.0.0)",
       "majors": [
         34
       ],
-      "evidence": [],
+      "evidence": [
+        "2026-12-01-features-09-twisted-sweep-csharp-standalone-34-wrapper",
+        "2026-12-01-features-09-twisted-sweep-csharp-standalone-32",
+        "2026-12-01-features-09-twisted-sweep-csharp-standalone-34"
+      ],
       "recipe": null,
       "superseded_by": null
     },
