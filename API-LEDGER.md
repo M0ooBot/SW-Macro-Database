@@ -92,6 +92,15 @@ additions to assemblies/01, 02, 03, 05, 09, 10, 12 and 13, features/02 and
 connect/10. Its scripts and their output are not kept in this repo; the
 entries quote them.
 
+Rows marked "Plane-Builder probes 2026-11-03" come from one night of probe runs
+on SolidWorks 2026 SP0.0 (revision 34.0.0), Windows Python 3.13 with pywin32
+driven from WSL, building a fuselage-like part from imported curves. Each row
+names the result record that showed it (`p10_boundary-…`, `p9_creases-…` and so
+on: the probe and its timestamp). Two records whose outcome was later corrected,
+`p10c_modify-20261103-040947` and `-041533`, are not cited. The evidence is in
+[surfacing/06](entries/surfacing/06-boundary-surface-from-code.md) and the
+entries it links.
+
 ## ISldWorks (the application)
 
 | Member | Purpose | Status |
@@ -184,8 +193,11 @@ entries quote them.
 | `GetActiveSketch2` | The sketch being edited, or `None`. Check it is `None` on every part you touched before handing back (GOTCHAS §120) | Verified, SW 2024 SP5 (32.5.0), 2026-11-26 |
 | `GetFeatureCount` | How many features; half of a cheap change key. Its **change** across an insert says how many features the insert made (552 → 553 for one curve, rolled back or not); a different count from a full listing's, which includes sub-features (552 against 559) | Verified, SW 2026, Airfoil Converter 2026-09-16 and 2026-09-23 |
 | `GetUpdateStamp` | A number that moves when the model changes and stood still while it was only orbited; with `GetFeatureCount`, under a millisecond | Verified, SW 2026, Airfoil Converter 2026-09-16 |
+| `GetUpdateStamp`, what moves it | Inserts, curve reloads, `ForceRebuild3`, rollbacks, deletes, `EditUndo2`, `HideBody`, `SetSuppression2`; **not** a rename, selection, view, zebra, `Save3`, an idle `EditRebuild3`, or a dimension set before rebuilding ([reading/11](entries/reading/11-cheap-change-detection.md#what-moves-the-stamp)) | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p3_stamp-20261103-043931` |
 | `InsertLoftRefSurface2(False, keepTangency, False, 1.0, 0, 0)` | Surface loft through the curves at mark 1 along those at mark 2; returns nothing useful, so judge by the tree. A fallback where a solid was refused; that such a surface was made was observed, the arguments' meanings were not examined | Partly verified, SW 2026, Airfoil Converter 2026-09-16 |
 | `EditRebuild3` | Rebuild what changed. **0.8 s against `ForceRebuild3(False)`'s 25 s** on a 397-feature part, geometry identical to twelve digits. **Returns `False` whenever any feature in the part is in error**, including ones that were already in error, so its answer is not "did not run" (GOTCHAS §58) | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
+| `EditSketch` | Open the selected sketch feature for editing; returns `None` and opens it (`ActiveSketch` then not `None`) | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-041026` |
+| `EditDelete` in a sketch | Delete the selected sketch spline; returned `None` and the spline was gone | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-041026` |
 | `FeatureByPositionReverse(0)` | The last feature in the tree. Ask it `IsRolledBack` rather than believe `EditRollback` | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
 | `InsertPlanarRefSurface` | A planar surface across the **selected edges**. **No arguments**; reads the selection, returns a bool, 0.2 s. Refuses a reference or composite curve as a boundary, in 0.0 s. Feature type `PlanarSurface`. Can cap a sliver's loop instead of the end and still answer `True` (GOTCHAS §60) | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
 | `InsertLoftRefSurface2(False, keepTangency, False, 1.0, 0, 0)` | The surface loft again: made the loft at every offset where the solid was refused, 10–15 s, and is the first step of a capped solid ([surfacing/04](entries/surfacing/04-cap-a-refused-loft-into-a-solid.md)). The arguments' meanings were still not examined | Partly verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
@@ -228,6 +240,14 @@ entries quote them.
 | `SaveAs3(path, 0, 1, null, null, out, out)` | Save as, silently. Returned plain `True`, not a tuple. **Overwrites an existing file** | Verified, SW 2026 (34.0.0) |
 | `CreateMassProperty` | An `IMassProperty` for the document | Verified, SW 2026 (34.0.0) |
 | `GetLastFeatureAdded` | The feature the last insert made. Named the new curve in 0.010 s after `InsertCurveFile`, with the tree forward and with the bar rolled back (where the new feature is not the last in the tree). With `GetFeatureCount` either side, replaces diffing two listings of the tree ([curves/02](entries/curves/02-insert-curve-from-file.md)) | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-23 |
+| `GetLastFeatureAdded` after `IFeatureManager.InsertNetBlend2` | Named the Boundary Surface (`Boundary-Surface1`, `NetBlend`), which the insert itself does not return | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10_boundary-20261103-032408` |
+| `GetWhatsWrong(out, out, out)`, the return | Every feature in error, with codes and warnings. Through pywin32 it returned a bare `True` and left the three arrays in the `VARIANT(VT_BYREF \| VT_VARIANT)` outs, empty on a clean part (GOTCHAS §136) | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10_boundary-20261103-032408` |
+| `SelectByID2(name, "REFERENCECURVES", 0, 0, 0, True, 8192·(i+1)+d, null, 0)` | A curve or composite as Boundary Surface curve `i` of direction `d` (1 profiles, 2 guides); selected type 26 ([surfacing/06](entries/surfacing/06-boundary-surface-from-code.md)) | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10_boundary-20261103-032408`, `p11_nose-20261103-042911` |
+| `SelectByID2("", "EDGE", x, y, z, append, mark, null, 0)` | An edge by a point on it, metres; selected the revolve's edge (type 51) at mark 8193 and built the same Boundary Surface as `IEntity.Select4`. So an edge **can** be picked by `SelectByID2`, by position | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-040333`, `-042950` |
+| `SelectByID2("", "FACE", x, y, z, False, 8193, null, 0)` | Selected a revolve's face (type 2); `InsertNetBlend2` then refused it as a profile | Verified (the selection), SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-042911` |
+| `SelectByID2(bodyName, "SOLIDBODY", 0, 0, 0, append, 2, null, 0)` | A solid body by its `IBody2.Name`, at mark 2, for Combine | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p12_junction-20261103-043842` |
+| `SelectByID2("", "SURFACEBODY", x, y, z, True, 0, null, 0)` | At a point exactly on the sheet: **returned False every time** (GOTCHAS §145) | Verified not to work, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p12_junction-20261103-043842` |
+| `SelectByRay(x, y, z, dx, dy, dz, 0.0005, 75, True, mark, 0)` | A sheet body (or piece of one, inside a trim) hit by a ray, metres; type 75 `swSelSURFACEBODIES`. Selected every time where the point form above did not | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p12_junction-20261103-043842`, `p13_fairing-20261103-043914` |
 | `GetRenderMaterials2(1, None)` | The appearances applied to the document, as `IRenderMaterial`s; `1` is `swThisDisplayState`. Gave one for a part with a part-level `color.p2m`, none for parts with no appearance | Verified, SW 2024 (32.5.0), 2026-10-01 |
 | `GetRenderMaterialsCount2(1, None)` | How many; 1 and 0 for the same parts | Verified, SW 2024 (32.5.0), 2026-10-01 |
 | `DeleteDisplayStateSpecificRenderMaterial(ids1, ids2)` | Delete appearances by ID. **Two arrays**, the first IDs and the second IDs, each `VT_ARRAY \| VT_I4`. One combined array `[11, 0]` returned `False`; `[11]`, `[0]` returned `True` and the count went to 0. **Must be invoked with `DISPATCH_METHOD`**: by attribute access it ran with no arguments and gave `'bool' object is not callable` ([GOTCHAS §55, §70](GOTCHAS.md)) | Verified, SW 2024 (32.5.0), 2026-10-01 |
@@ -318,8 +338,10 @@ entries quote them.
 | `InsertFeatureTreeFolder2(type)` | Folder around the current selection. Pass `2`; see the constants below | Verified, SW 2026 |
 | `InsertFeatureTreeFolder2(2)` with **mates** selected | `swFeatureTreeFolder_Containing` (2, read from `swconst.tlb`; 1 `EmptyBefore`, 3 `Mold`) made a folder in the `MateGroup`, and again a folder inside it. In the walk: each folder and each `…___EndTag___` an `FtrFolder`, the mates as ordinary siblings (nested: outer, its mate, inner, its mate, `Folder2___EndTag___`, `Folder1___EndTag___`), the same after a save and reopen; `FeatureByName` found the mates inside. `SetSuppression2` on the folder suppressed its mates and unsuppressing it brought them back ([assemblies/06](entries/assemblies/06-read-every-mate.md)) | Verified, SW 2026 (34.1.1) and SW 2024 SP5 (32.5.0), tier 7/8 2026-11-13/14 |
 | `MoveToFolder(folder, feature, moveAfter)` | Would add a feature to an existing folder. **Returned `False` and did nothing, every way it was tried** | Verified not to work, SW 2026 |
+| `MoveToFolder("PB Curves", curve, False)` | Re-checked: `False`, nothing moved (GOTCHAS §18) | Verified not to work, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `pv1_facts-20261103-034206` |
 | `EnableFeatureTree` | Whether the tree is live; read `True` while the above failed. Set `False` (with `EnableFeatureTreeWindow = False`), a curve reload's `ModifyDefinition` took 12.2 s against 9.7 s with it on: no help there ([curves/12](entries/curves/12-roll-the-tree-back-before-reloading.md)) | Verified, SW 2026; set, SW 2026 SP0.0 2026-09-23 |
 | `FeatureExtrusion3` (23 arguments) | Blind boss from the selected sketch, depth in metres; returns the feature | Verified, SW 2026 (34.0.0) |
+| `FeatureExtrusion3` with the 18th argument (Merge) `False` | Each extrusion its own body; typed `ICE` when another body existed (GOTCHAS §143). From a plane offset to −Z it still grew toward +Z (GOTCHAS §142) | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p6_bodies-20261103-041327`, `-041508` |
 | `FeatureCut4` (27 arguments) | Cut from the selected sketch. **Through all in the default direction returned `None`**; both directions (end condition 9) cut | Verified, SW 2026 (34.0.0) |
 | `FeatureCircularPattern5` (14 arguments) | Pattern the feature at mark 4 about the axis at mark 1; two `"NULL"` strings. On twisted cuts the fifth argument (geometry pattern) `True` made the same solid and rebuilt in about half the time (helical runs 2026-09-15) | Verified, SW 2026 (34.0.0) |
 | `FeatureRevolve2` (20 arguments) | Revolve the selected sketch a full turn (radians) about its centreline, or about the line at mark 16; returns a `Revolution` | Verified, SW 2026 (34.0.0), dev runs 2026-09-15 |
@@ -333,9 +355,20 @@ entries quote them.
 | `InsertProtrusionBlend2` (18 arguments) | Solid loft through the curves at mark 1, in order, along the guides at mark 2: `False, keepTangency, False, 1.0, 0, 0, 1.0, 1.0, False, False, False, 0.0, 0.0, 0, merge, False, True, guideInfluence`. With tangency on and influence `0` (To next guide) it **reproduced a hand-made loft exactly**. Some solids were refused where the same surface loft was made | Verified, SW 2026, Airfoil Converter 2026-09-16 |
 | `GetFeatures(False)` | Every feature, sub-features included, in one call; about half the time of a `FirstFeature`/`GetNextFeature` walk. Order and folder end tags not checked | Verified, SW 2026, Airfoil Converter 2026-09-16 |
 | `InsertMirrorFeature2(True, False, True, False, 0)` | Mirror the body at mark 256 about the plane at mark 2, merged into one `MirrorSolid` body. **With the body at mark 1 it returned `None`** (GOTCHAS §47) | Verified, SW 2026 (34.0.0), helical runs 2026-09-15 |
+| `InsertNetBlend2(2, n1, n2, False, 0.0001, False, True, True, True, False, -1, -1, False, -1, False, False, -1, False, -1, True, False)` | **A Boundary Surface** (type 2, surface) over the curves selected at `8192·(i+1)+d`: imported curves, composites, or an edge as a profile. **Returns `None` even when it builds**; find it by `GetFeatureCount` and `GetLastFeatureAdded`. Feature type `NetBlend`, default name `Boundary-Surface1`. 0.28–0.4 s. Refused (`None`, no feature) with no direction-2 curves, and with a face as a profile ([surfacing/06](entries/surfacing/06-boundary-surface-from-code.md)) | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10_boundary-20261103-032408`, `p9_creases-20261103-040239`, `-041135`, `p11_nose-20261103-040531`, `-042911` |
+| `SetNetBlendCurveData(dir, index, tangency, draft, length, applyToAll)` | Per-curve data before `InsertNetBlend2`, `dir` 0 or 1; returns `None`. Stored: read back inside `AccessSelections`. **Tangency 3 or 4 on an edge profile did not change the shape** (GOTCHAS §135, cause not established) | Verified stored; the tangency's effect not observed, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-042911` |
+| `SetNetBlendDirectionData(dir, influence, trim, closed, unused)` | Per-direction data; returns `None`. Influence 32 global, 0 to next curve: direction-2 influence 0 changed the surface | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-042911` |
+| `InsertBoundarySurface` | **Does not exist**: `GetIDsOfNames` refused it here and on `IModelDoc2`. The Boundary Surface is `InsertNetBlend2` | Verified absent, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10_boundary-20261103-032408` |
+| `InsertCombineFeature(15903, null, null)` | Combine Add (`swBodyOperationType_e.SWBODYADD` 15903) of the bodies selected as `SOLIDBODY` at mark 2; returns the `CombineBodies` feature, 2 solids → 1. **Its `GetFaces` is empty** (GOTCHAS §146) ([features/14](entries/features/14-combine-solid-bodies.md)) | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p12_junction-20261103-043842` |
+| `InsertProtrusionBlend2(…, merge True, …)` (15th argument) | The solid loft merged into the existing solid: one body, the combine's volume to 0.1 mm³ | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p12_junction-20261103-043842` |
+| `InsertCutSurface(False, -1, True, False, VARIANT(VT_ARRAY \| VT_DISPATCH, [body]), out err)` | Cut With Surface: the selected plane cuts only the listed body; `SurfCut`, err 0; kept the side the plane's normal points to ([features/15](entries/features/15-cut-a-body-with-a-plane.md)) | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p12_junction-20261103-035715` |
+| `PreTrimSurface(mutual, splitSys, linear, remove)` | Starts a trim with the tools (or the mutual pair) already selected, and **clears the selection** (GOTCHAS §145). `(True, True, False, False)` mutual and `(False, False, False, False)` standard built ([surfacing/07](entries/surfacing/07-trim-a-surface-from-code.md)) | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p12_junction-20261103-043842`, `p13_fairing-20261103-043914` |
+| `PostTrimSurface(True)` | Ends it, keeping the pieces selected after `PreTrimSurface`; returns the `TrimRefSurface`, **whose `GetFaces` is empty** (GOTCHAS §146). With nothing selected before `PreTrimSurface`, returned `None` and made nothing; with another sheet's edge as the tool, made nothing | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p12_junction-20261103-043842`, `-040255`, `p13_fairing-20261103-043914` |
 | `EditRollback(action, featureName)` | Move the rollback bar. `swMoveRollbackBarTo_e` **1 End, 2 PreviousPosition, 3 BeforeFeature, 4 AfterFeature**, read off this machine's `swconst.tlb`. `4` with a name 0.1–0.3 s, `1` with `""` 0.8–25 s. **`2` answers `True` and moves nothing** (GOTCHAS §57); `3` not tried | Verified for 1 and 4, verified not to work for 2, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
 | `GetRollbackBarPosition` | Where the bar is. **Not reachable through pywin32 late binding**: attribute access raised `AttributeError: <unknown>.GetRollbackBarPosition` | Verified not to work from Python, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
 | `InsertSewRefSurface(True, tryToFormSolid, False, 1e-4, 1e-4)` | Knit the selected surface bodies; tolerances in **metres** (1e-4 m = 0.1 mm). 0.2–8.4 s. Feature type `SewRefSurface`. **With `tryToFormSolid` `True` it can sew a sheet and still make a feature** — count the solid bodies (GOTCHAS §61). Deleting it leaves the sheets it knitted in the tree | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
+| `InsertRevolvedRefSurface(2π, False, 0, 0)` | A surface revolve of the selected sketch (open profile and one centreline; nothing else selected), a full turn in radians. Feature type `RevolvRefSurf`, one face, one circular edge ([features/13](entries/features/13-surface-revolve-from-an-imported-curve.md)). The last three arguments not varied | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-035854`, `-041026` |
+| `InsertSewRefSurface(True, False, False, 1e-4, 1e-4)` then `(True, True, False, 1e-4, 1e-4)` | A revolve and a Boundary Surface knitted to one sheet, then with a planar cap to one solid (0 → 1 solid bodies) ([surfacing/04](entries/surfacing/04-cap-a-refused-loft-into-a-solid.md#the-same-knit-on-a-revolve-and-a-boundary-surface)) | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-035854` |
 | `InsertFillSurface2(3, 0, boundaries, contacts, null, null)` | A filled surface over edges. Capped the same ends as the planar surface. **Needs typed arrays**: `VARIANT(VT_ARRAY\|VT_DISPATCH, edges)` and `VARIANT(VT_ARRAY\|VT_I4, [0]*n)`. Five other argument forms — a `SelectData`, Python tuples, a typed null, "read the selection", and the obsolete `InsertFillSurface` — returned `None` in 3.9–4.5 s each | Verified in that one form, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
 | `InsertProtrusionBlend2` (18 arguments) | Also: **a refused solid returns `Nothing` with no feature, no error and no dialog**, after 7–9.5 s. On one wing it refused at 1.30–1.40 mm of inward offset and built at 1.25 and 1.45–1.60, from the same code; one guide curve was responsible ([surfacing/03](entries/surfacing/03-how-a-loft-fills-between-profiles.md)) | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
 | `FeatureCut3` | Listed by the probe, never called | Unverified |
@@ -359,7 +392,9 @@ entries quote them.
 | `GetNextFeature` | Next sibling in the tree | Verified |
 | `GetTypeName2` | Type string, e.g. `"CurveInFile"`, `"CompositeCurve"` | Verified |
 | `GetDefinition` | Feature data you can modify. **Returns `Nothing` on a surface loft (`BlendRefSurface`)**, an object on a solid loft (`Blend`) — so a surface loft's profiles cannot be edited through it (GOTCHAS §68) | Verified; `Nothing` on `BlendRefSurface`, SW 2026 SP0.0, Airfoil Converter 2026-09-27 |
+| `GetDefinition` on a **Boundary Surface** (`NetBlend`) | Returns an object, `IBoundaryBossFeatureData` (below), unlike a surface loft | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10_boundary-20261103-032408` |
 | `ModifyDefinition(data, doc, component)` | Commit modified feature data | Verified, SW 2026 |
+| `ModifyDefinition(data, doc, null)` with a **Boundary Surface's** data | Returned `True` and **turned the open surface into a capped solid**, even with nothing changed, with or without `AccessSelections` (GOTCHAS §134). Never commit it | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10c_modify-20261103-042906`, `-042914`, `-042939` |
 | `GetSpecificFeature2` | The concrete feature behind a reference plane; on an `FtrFolder`, the `IFeatureFolder`; on a sketch feature, the `ISketch` | Verified |
 | `GetParents` | The features this one is built on. On a composite curve, the curves it joins, in **0.001 s** and without the rollback `AccessSelections` makes (12.9 s); order not promised, so compare as a set ([curves/06](entries/curves/06-composite-curve.md)) | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-23 |
 | `Select2(append, mark)` | Select this feature. Works where `SelectByID2` with `"BODYFEATURE"` returned `False`. Judge by the selection count | Verified, SW 2026 |
@@ -367,9 +402,11 @@ entries quote them.
 | `SetSuppression2(action, 1, None)` | Suppress (`0`) or unsuppress (`1`) in this configuration, to export one loft at a time. In the code whose STEP files were measured, but whether it accepted the bare `None` and isolated the body was not recorded | Unverified, Airfoil Converter 2026-09-16 |
 | `IsRolledBack` | Whether this feature is below the rollback bar. A genuine `bool` through late binding, and the thing to trust where `EditRollback`'s return cannot be | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
 | `IsSuppressed` | Whether it is suppressed. A property get, answers a `bool` | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
+| `Name` (put) onto a name another feature holds | Dropped silently: the feature kept its default name (`Curve8`); no error (GOTCHAS §8) | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `pv1_facts-20261103-034206` |
 | `SetSuppression2(action, 1, None)` | Suppress (`0`) or unsuppress (`1`) in this configuration. The bare `None` **is** accepted here. **It cascades**: on one part it suppressed 74 features built on the one asked for, and unsuppressing that one restored none of them (GOTCHAS §62) | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
 | `GetFaces` | The faces a feature made. A property get. The route to a feature's **body**, which a feature does not offer: take a face and ask it | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
 | `GetErrorCode2(ByRef bool)` | A feature's error code, `0` for clean, with a by-ref warning flag passed as `VARIANT(VT_BYREF \| VT_BOOL, False)`. Read `1` on each of a part's 13 pre-existing failures | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
+| `GetErrorCode2(ByRef bool)`, the out | Through pywin32 it returned the code as a plain int and wrote the warning flag into the VARIANT's `.value` (GOTCHAS §136) | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10_boundary-20261103-032408` |
 | `SetSuppression2(action, 1, None)` on a **mate** | Suppress (`0`) or unsuppress (`1`) one mate under `MateGroup`; `IsSuppressed` read `True` then `False`. No cascade seen on mates ([assemblies/05](entries/assemblies/05-test-motion-with-the-drag-operator.md)) | Verified, SW 2024 SP5 (32.5.0), 2026-10-06 |
 | `GetDefinition` on a **mate** | `IGearMateFeatureData` on `MateGearDim`, `IDistanceMateFeatureData` on distance mates; concentric and coincident data answered `MateAlignment`; a concentric also answers `LockRotation` (GOTCHAS §117); `MateCoordinate` answered none of the members tried | Verified, SW 2024 SP5 (32.5.0), 2026-10-28 |
 | `GetErrorCode2(ByRef bool)` on a **mate** | `0` on a solved mate; **51** with the warning flag `True` on mates left unsolved after a `Transform2` put and rebuild (GOTCHAS §73) | Verified, SW 2024 SP5 (32.5.0), 2026-10-06 |
@@ -398,6 +435,7 @@ entries quote them.
 |---|---|---|
 | `LoadPointsFromFile(path)` | Replace the points from a file, in place | Verified, SW 2026 |
 | `PointArray` | The points it holds, flat, in metres | Verified, SW 2026 |
+| `GetPointCount` | **The number of doubles**, not points: 99 for 33 points, inserted or streamed. Count points from `PointArray` | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `pv1_facts-20261103-034206` |
 
 ## Composite curve feature data (from `IFeature.GetDefinition` on a `CompositeCurve`)
 
@@ -408,6 +446,29 @@ The interface name was not recorded in the source; see [curves/06](entries/curve
 | `AccessSelections(doc, null)` | Open the definition's selections for reading. Returned `True` in 0.1 s — and **rolled the model back to just before the feature**, which the help documents and which is easy to read past (GOTCHAS §59) | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
 | `GetEntitiesToJoin(ByRef types)` | The curves the composite joins, as objects with `Name`, in join order; `types` passed as `VARIANT(VT_BYREF \| VT_VARIANT, None)`. Three curves back off a three-piece composite, whole read 3.2–4.5 s | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
 | `ReleaseSelectionAccess` | Close them again, in a `finally`; rolls the tree forward again in 0.9 s. **A `Sub`, so late binding hands it over as an uncalled method object** — call it with parentheses (GOTCHAS §55) | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
+
+## IBoundaryBossFeatureData (from `IFeature.GetDefinition` on a `NetBlend`)
+
+A Boundary Surface's feature data. **Read it inside `AccessSelections`**: outside,
+the tangency, tangent length and influence getters read 0 whatever was set.
+**Never commit it** with `ModifyDefinition` (GOTCHAS §134). See
+[surfacing/06](entries/surfacing/06-boundary-surface-from-code.md).
+
+| Member | Purpose | Status |
+|---|---|---|
+
+| Member | Purpose | Status |
+|---|---|---|
+| `GetCurvesCount(dir)` | Curves per direction, `dir` 0 or 1: 6 and 4 on a six-section, four-guide surface; also outside `AccessSelections` | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10_boundary-20261103-032408` |
+| `D1Curves` / `D2Curves` (get) | The curves, as `IFeature` objects | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10c_modify-20261103-042939` |
+| `D1Curves` / `D2Curves` (put) | **Ignored from late-bound Python**: arrays of `IFeature`, `IReferenceCurve` or `IEdge`, as `VARIANT(VT_ARRAY \| VT_DISPATCH)` by attribute, as a tuple, or by `Invoke(DISPATCH_PROPERTYPUT)`, 36 puts, none read back changed. Early binding, VBA and selection-manager arrays not tried (GOTCHAS §14) | Verified not to work from Python, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10c_modify-20261103-042939` |
+| `D1CurveInfluence` / `D2CurveInfluence` | The per-direction influence: 32 inside access, as set; 0 outside | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-042911` |
+| `GetGuideTangencyType(dir, i)` | The per-curve end condition: 4, 3 or 0 as set, inside access; 0 outside | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-042911` |
+| `GetTangentLength(dir, i)` / `GetTangentInfluence(dir, i)` / `GetTangentApplyToAll(dir, i)` | 1.0 / −1.0 (unset) / the `applyToAll` passed, inside access | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-042911` |
+| `SetGuideTangencyType(dir, i, t)` / `SetTangentInfluence(dir, i, v)` / `SetTangentLength(dir, i, v)` | Stored inside access (read back 4, 1.0, 1.0); the commit that would apply them caps the surface, and the joint did not change | Verified stored, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-040238`, `-042911` |
+| `AccessSelections(doc, null)` | Opens the selections; rolls the tree back (GOTCHAS §59) | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10c_modify-20261103-042859` |
+| `ReleaseSelectionAccess()` | Rolls it forward with the geometry unchanged. Must be **called** (GOTCHAS §55) | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10c_modify-20261103-042859` |
+| `MergeTangentFaces` / `TrimByD1` | Read `True` / `False` on a surface built as in surfacing/06 | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10_boundary-20261103-032408` |
 
 ## ISweepFeatureData (from `IFeature.GetDefinition` on a `Sweep` or `SweepCut`)
 
@@ -428,6 +489,7 @@ The interface name was not recorded in the source; see [curves/06](entries/curve
 | `Insert3DSketch2(rebuild)` | **Not a member of `ISketchManager`**: a late-bound call raised `AttributeError: <unknown>.Insert3DSketch2`. This ledger first listed it here as the way to open a 3D sketch; use `Insert3DSketch` | Verified absent, SW 2026 (34.1.1), 2026-11-14 |
 | `ActiveSketch` | The sketch being edited, or `Nothing` after closing. The Airfoil Converter refuses to select anything while it is not `None` (GOTCHAS §51) | Verified, SW 2026 (34.0.0) |
 | `AddToDB` / `DisplayWhenAdded` | Set `True` / `False` while drawing, restored after; `AddToDB` read back | Verified, SW 2026 (34.0.0) |
+| `AddToDB = True` while drawing | **Stops sketch inference** moving what code draws: without it a line 2.2° off horizontal was made horizontal, an end moving 0.395 mm (GOTCHAS §141) | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p1_sketch_read-20261103-043300`, `-043327` |
 | `CreatePoint(x, y, z)` | A sketch point, in metres | Verified, SW 2026 (34.0.0) |
 | `CreateLine(x1, y1, z1, x2, y2, z2)` | A line, in metres. In a 3D sketch too, with real z; the line's segment selected as `"Line1@<sketch>"`, `EXTSKETCHSEGMENT`, made a reference axis with `InsertAxis2(True)` ([sketches/02](entries/sketches/02-3d-sketch-as-vba.md)) | Verified, SW 2026 (34.0.0); in a 3D sketch SW 2026 (34.1.1) and SW 2024 SP5 (32.5.0), 2026-11-14 |
 | `CreateLine2(x1, y1, z1, x2, y2, z2)` | A line, in metres | Unverified |
@@ -437,6 +499,8 @@ The interface name was not recorded in the source; see [curves/06](entries/curve
 | `CreateCircleByRadius(cx, cy, cz, r)` | A circle | Verified, SW 2026 (34.0.0) |
 | `CreateCircle(cx, cy, cz, px, py, pz)` | A circle through a point | Verified, SW 2026 (34.0.0) |
 | `CreateSpline(pointArray)` | A spline through a flat array of triples | Unverified |
+| `CreateSpline2(points, simulateNaturalEnds)` | A sketch spline through `VARIANT(VT_ARRAY \| VT_R8, [x, y, z, …])` in sketch metres; returns the segment. With `False` the end kept its curvature (0.003055 against 0.003091 /mm) | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-041026`, `p1_sketch_read-20261103-041058` |
+| `SketchUseEdge3(False, False)` | Convert Entities: with an imported `CurveInFile` selected (`REFERENCECURVES`, mark 0) in an open sketch, returned `True` and made one spline that **follows later reloads of the curve**. Its end curvature is 0, as the curve's | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-035854` |
 | `CreateEquationSpline2(x, y, "", t1, t2, False, 0, 0, 0, True, True)` | Equation Driven Curve. Document units, **radian trig**; `*180/pi` refused (`None`) | Verified, SW 2026 (34.0.0) |
 | `AddConstraint(name)` | Add a relation to the current selection. `IModelDoc2.SketchAddConstraints` is the form that has run | Unverified |
 | `SketchUseEdge3(false, false)` in a 3D sketch, one edge selected | Convert the edge into the sketch; returned `true`, the sketch (`3DProfileFeature`) had the edge's length | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
@@ -456,12 +520,16 @@ The interface name was not recorded in the source; see [curves/06](entries/curve
 | `GetStartPoint2` / `GetEndPoint2` | A segment's endpoints, as selectable objects | Verified, SW 2026 (34.0.0) |
 | `GetCenterPoint2` | An arc or circle centre | Verified, SW 2026 (34.0.0) |
 | `ConstructionGeometry` | Toggle construction. Verified on a line; availability on a bare point varies by version | Verified on a line, SW 2026 (34.0.0) |
+| `ConstructionGeometry` (read) | True on a `CreateCenterLine` line and on a line set construction; how a reader drops them ([reading/18](entries/reading/18-read-a-sketch-as-one-ordered-loop.md)) | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p1_sketch_read-20261103-041058` |
+| `GetCurve` (ISketchSegment) | The segment's `ICurve`, **in sketch space**: a line's is unbounded (`GetEndParams` −10000 … 10000), an arc's the whole circle (0 … 2π, closed, periodic), a spline's 0 … 1 | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p1_sketch_read-20261103-041058` |
+| `GetRotationDir` (ISketchArc) | −1 / 1, as drawn by `CreateArc(…, -1 / 1)` | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p1_sketch_read-20261103-041058` |
 | `Select4(append, data)` | Add to the selection. From Python, `data` a typed null dispatch. Failed once on a new sketch point, not reproduced in 14 trials (GOTCHAS §36) | Verified, SW 2026 (34.0.0) |
 | `X` / `Y` / `Z` | A sketch point's coordinates, in **sketch** space | Verified |
 | `GetType` | 0 line, 1 arc (a circle reads 1), 3 spline | Verified, SW 2026 (34.0.0) |
 | `GetLength` | Length in metres | Verified, SW 2026 (34.0.0) |
 | `GetRadius` (ISketchArc) | Radius in metres, arcs and circles | Verified, SW 2026 (34.0.0) |
 | `GetPoints2` (ISketchSpline) | The spline's points as sketch point objects, not doubles | Verified, SW 2026 (34.0.0) |
+| `SetCoords(x, y, z)` (ISketchPoint) | Move a spline's fit point (from `GetPoints2`) inside `EditSketch`, sketch metres; 25 of 25 `True`, read back within 1.4e-14 mm, and the spline and everything built on it followed | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-041026` |
 | `GetName` (ISketchSegment) | The segment's name, e.g. `'Line2'`, for `SelectByID2` after the sketch closes | Verified, SW 2026 (34.0.0), dev runs 2026-09-15 |
 
 ## ISelectionMgr
@@ -473,6 +541,9 @@ The interface name was not recorded in the source; see [curves/06](entries/curve
 | `GetSelectedObjectType3(index, mark)` | A `swSelectType_e` number | Verified |
 | `GetSelectedObjectsSketch(index)` | The sketch a selected entity belongs to | Verified |
 | `CreateSelectData` | A selection data object; set `Mark` on it before `IBody2.Select2` | Verified, SW 2026 (34.0.0), run 20260915-015506 and helical runs 2026-09-15 |
+| `CreateSelectData`, with `Mark` 8193 | Mark carried into `IEntity.Select4` for an edge as Boundary Surface profile 0; marks read back by `GetSelectedObjectMark` as `[8193, 16385, …, 8194, …]` | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p9_creases-20261103-041135`, `p11_nose-20261103-042911` |
+| `GetSelectedObjectMark(index)` | The mark a selected object carries, 1-based index | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-042911` |
+| `AddSelectionListObject(obj, null)` | Select an object handed back by another call (here `D1Curves[0]`); returned `True`, after which `GetSelectedObjectType3` classified it | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-042911` |
 | `CreateSelectData` with `Mark = 1`, for `IComponent2.Select4` | Whole components selected at mark 1 for a lock mate; also for `Select4` on the object `GetCorresponding` returned | Verified, SW 2026 (34.0.0, 34.1.1) and SW 2024 SP5 (32.5.0), tier 7/8 2026-11-13/14 |
 
 ## Geometry interrogation
@@ -482,8 +553,14 @@ The interface name was not recorded in the source; see [curves/06](entries/curve
 | `GetPoint` | IVertex, IRefPoint | A point's coordinates, in metres | Verified |
 | `GetCurve` | IEdge, ISketchSegment | The underlying curve | Verified |
 | `IsLine` | ICurve | Whether the curve is a line curve. Recorded before as "whether it is straight": **a straight two-pole edge held as a degree-1 B-spline read `False`** ([reading/17](entries/reading/17-read-exact-b-spline-geometry.md)), so `False` does not mean curved | Read `False` on a straight B-spline edge, SW 2026 (34.1.1), 2026-11-28; the earlier claim had no version recorded |
+| `IsCircle` / `CircleParams` | ICurve | Whether it is a circle; centre (0–2), axis (3–5), radius (6), **metres**. A revolve's end edge read radius 30.000000000 mm | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-035854` |
+| `GetLength3(t0, t1)` | ICurve | Length between two parameters (from `IEdge.GetCurveParams2`): 157.0793 mm for a 32-point closed curve of radius 25 (2π·25 = 157.0796) | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `pv1_facts-20261103-034206` |
+| `GetEndParams(out t0, out t1, out closed, out periodic)` | ICurve | The parameter range; through pywin32 a 5-tuple `(ok, t0, t1, closed, periodic)` | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p1_sketch_read-20261103-041058` |
+| `ReverseEvaluate(x, y, z)` | ICurve | The parameter of a point on the curve; a sketch arc's ends gave its two parameters, a line's 0 and its length in metres | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p1_sketch_read-20261103-041058` |
+| `Evaluate2(t, 1)` and `GetTessPts(…, start, end)` on a **sketch** curve | ICurve | Tangents for exact corner angles; points between the segment's own ends (sketch space), following an arc the way it was drawn | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p1_sketch_read-20261103-041058` |
 | `GetStartVertex` / `GetEndVertex` | IEdge | An edge's ends | Verified |
 | `GetSurface` | IFace2 | The underlying surface | Verified |
+| `EvaluateAtPoint(x, y, z)` | ISurface | **Returned `None`** at points taken off an edge's own curve, on a face that edge bounds (GOTCHAS §140); after projecting the point onto the face with `IFace2.GetClosestPointOn`, the evaluation worked | Verified to return `None` there, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p11_nose-20261103-034016` |
 | `IsPlane` | ISurface | Whether it is planar | Verified |
 | `PlaneParams` | ISurface | Normal first, then a root point | Verified |
 | `Transform` → `ArrayData` | IRefPlane feature | Sixteen doubles: rotation **by columns**, translation, scale | Verified |
@@ -497,10 +574,16 @@ The interface name was not recorded in the source; see [curves/06](entries/curve
 | `Identity` | ICurve | The curve type; **3005 for a spline** | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
 | `Evaluate2(t, 0)` | ICurve | The point at parameter `t`, in metres, in its first three items. Used to sample two fitted splines either side of a crease | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
 | `Select4(append, selectData)` | IEntity (an IEdge here) | Add an edge to the selection; `selectData` from `ISelectionMgr.CreateSelectData`, no mark needed. **The only route for an edge**, which has no name for `SelectByID2` | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
+| `GetTwoAdjacentFaces2` | IEdge | The faces either side; on an open edge (one face) two items, the second `None` | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p10_boundary-20261103-032408` |
 | `GetTessTriangles(True)` | IFace2 | The face's tessellation, a flat array of doubles, three per vertex, **in metres** with `True`. **Comes back as an uncalled method object** (GOTCHAS §55) | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
+| `GetTessTriangles(True)`, how fine | IFace2 | A box face 2 triangles; a Ø30 × 100 mm cylinder 168 over its 3 faces, its polygon up to **0.042 mm inside** the true radius at the default resolution | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p6_bodies-20261103-041508` |
 | `GetClosestPointOn(x, y, z)` | IFace2 | The nearest point of that face to a point, **metres in and out**, first three items. Per face, so a distance to a body is the minimum over its faces. Checked by measuring a point back to its own face: 0.000000 mm | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
 | `GetFirstSegment` / `GetNextSegment` | IReferenceCurve (from `GetSpecificFeature2` on a `CurveInFile` or `CompositeCurve`) | The curve's edges in order: one for an imported curve, one per piece for a composite. `GetCurveParams2` on each gave its ends; a composite's pieces met end to end to 0.0 mm | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-27 |
 | `GetTessPts(chordTol, lengthTol, start, end)` | ICurve | Points along the curve SolidWorks drew, **metres**, three per point; tolerances in metres (1e-7 and 1e-8 used), `start`/`end` from `GetCurveParams2`. How a drawn section was checked flat (5–9e-7 mm off its plane at six decimals) | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-27 |
+| `Evaluate2(t, 2)` | ICurve | Point, first and second derivatives (and a status) in its ten doubles, **metres**; on a `CurveInFile` B-spline. Equal tangents and curvature at t = 0 and 1 are what showed a closed curve periodic | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p9_creases-20261103-040014` |
+| `GetBCurveParams5(False, False, False, isClosed)` | ICurve | An `ISplineParamData`: `Periodic` (1 on a closed curve file, 0 on an open one), `Order` 4, `ControlPointsCount`; `GetKnotPoints(VARIANT byref)` leaves its array in the VARIANT | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p9_creases-20261103-040014`, `-043213` |
+| `GetClosestPointOn(x, y, z)` | ICurve | Nearest point on the curve, metres, and its parameter in item 3 | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p9_creases-20261103-040014` |
+| `GetSegments` / `GetSegmentCount` | IReferenceCurve | Every edge at once, one per composite piece. An array, so through pywin32 it comes back as an uncalled method (GOTCHAS §55) | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p9_creases-20261103-040239` |
 | `EnableGraphicsUpdate` | IModelView (from `IModelDoc2.ActiveView`) | Set `False` around a curve reload: it did not make `ModifyDefinition` faster (14.8 s against 9.7 s); put back `True` | Set, SW 2026 SP0.0, Airfoil Converter 2026-09-23 |
 | `GetRefPoint()` on the `IRefPoint` from `GetSpecificFeature2` | IRefPoint | The reference point as an `IMathPoint`; `ArrayData` gives x, y, z in **metres** | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
 | `IsCylinder()`, then `CylinderParams` | ISurface | Find a cut's cylindrical face and read it: `CylinderParams` gave 7 values, origin x, y, z, axis x, y, z, radius, in **metres**; for a Ø3 mm cut along Y it read radius 1.5 mm, axis (0, 1, 0), origin on the sketched centre | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
@@ -534,6 +617,8 @@ The interface name was not recorded in the source; see [curves/06](entries/curve
 | `IPartDoc.GetBodies2(0, True)` | The part's solid bodies; `len` of it counted one body after a cut | Verified, SW 2026 (34.0.0), dev runs 2026-09-15 |
 | `Select2(append, selectData)` | Select the body, at the mark set on `ISelectionMgr.CreateSelectData` | Verified at mark 1, SW 2026 (34.0.0), run 20260915-015506; at mark 256, appended, for a mirror, helical runs 2026-09-15 |
 | `Name` | The body's own name, which is how `SelectByID2` picks it as a `"SURFACEBODY"` | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
+| `GetFeatures` | The features that made the body: one each for three extrusions, both bodies of a two-region extrusion naming it ([reading/19](entries/reading/19-bodies-of-a-feature-and-their-tessellation.md)) | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p6_bodies-20261103-041508` |
+| `Name` of a body from a multi-body feature | `<feature>[1]`, `<feature>[2]` | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `p6_bodies-20261103-041508` |
 | `GetMassProperties(1.0)` | Twelve doubles; **item 3 is the volume, in cubic metres**. The route to one body's volume, where `IMassProperty.AddBodies` could not be called. Item 4 read once as an area in square metres; the rest were not identified | Verified for item 3, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
 | `Select2(append, 0)` and `Select2(append, null)` | **Both raised on a sheet body**: `TypeError: The Python instance can not be converted to a COM object`. A real `SelectData` (which is what made the row above work on a solid body) was **not** retried here; the route taken instead was `SelectByID2` on the body's `Name` as a `"SURFACEBODY"`. `IBody2` has no `Select4` at all | Verified not to work with those two arguments, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
 | `MaterialPropertyValues2` (read) | The body's own nine appearance values. **`None`** on all nine bodies of a part whose only appearance was on the part as a whole | Verified, SW 2024 (32.5.0), 2026-10-01 |
@@ -555,6 +640,11 @@ The interface name was not recorded in the source; see [curves/06](entries/curve
 | Member | Purpose | Status |
 |---|---|---|
 | `DisplayMode` (read) | The view's display style as `swViewDisplayMode_e`. Read `5`, `swViewDisplayMode_ShadedWithEdges` | Verified, SW 2024 (32.5.0), 2026-10-01 |
+| `DisplayZebraStripes` (put, get) | Zebra stripes on a part's view, through late binding; read back True | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `pz_capture-20261103-032233` |
+| `Orientation3` → `ArrayData` | The view's orientation; after `ShowNamedView2("*Front", 1)` its rotation was the identity | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `pv1_facts-20261103-034206` |
+| `IModelDoc2.SaveBMP(path, 0, 0)` | The graphics window as drawn, zebra stripes included; returned `True` (GOTCHAS §144) | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `pz_capture-20261103-032233` |
+| `IModelDocExtension.SaveAs(path.png, 0, 3, null, out, out)` on a **part** | Returned `True` and wrote the model shaded, **without** the zebra stripes on screen (GOTCHAS §144) | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `pz_capture-20261103-032233` |
+| `IModelDocExtension.SetUserPreferenceToggle(198, 0, True)` | `swViewDisplayHideAllTypes`: hides curves, planes and sketches for a clean picture; set back after | Verified, SW 2026 (34.0.0), Plane-Builder probes 2026-11-03, `pz_capture-20261103-032233` |
 
 ## IDimension / IDisplayDimension
 
@@ -906,13 +996,18 @@ Feature type names from `GetTypeName2`: `CurveInFile`, `CompositeCurve`,
 `PlanarSurface` (a planar cap), `FillRefSurface` (a filled surface), and, on
 the real part walked there, `Split`, `CombineBodies`, `NetBlend` and `ICE`.
 Also seen on SW 2026 (34.0.0): `RefAxis`,
-`ProfileFeature` (a sketch), `OriginProfileFeature`, `Extrusion`, `ICE` (a cut),
+`ProfileFeature` (a sketch), `OriginProfileFeature`, `Extrusion`, `ICE` (a cut, **and** an
+extrusion made with Merge off while another body exists, GOTCHAS §143),
 `CirPattern`, `EqnFolder`, `MaterialFolder`, `MateGroup`, `MateCoincident`,
 `MateDistanceDim`, `MatePlanarAngleDim`, and from the dev runs of 2026-09-15
-`Revolution`, `BlendCut`, `MoveCopyBody`, and from the helical runs `Sweep`,
+`Revolution`, `BlendCut`, `MoveCopyBody`, from the Plane-Builder probes of
+2026-11-03 `NetBlend` (a Boundary Surface) and `RevolvRefSurf` (a surface
+revolve), and from the helical runs `Sweep`,
 `SweepCut`, `MirrorSolid`. Mates on SW 2024 SP5 (32.5.0): `MateConcentric`,
 `MateCoincident`, **`MateGearDim`** (a gear mate), `MateCoordinate`,
 `MateLimitDistanceDim`, and `FtrFolder` for folder markers under `MateGroup`.
+From the Plane-Builder probes of 2026-11-03 also `CombineBodies` (Combine Add),
+`TrimRefSurface` (Trim Surface) and `SurfCut` (Cut With Surface).
 
 Mates from tier 7/8 2026-11-13/14: `MateLock` (a lock mate) and `MateGearDim` on SW 2026 too.
 `swMateType_e` from `swconst.tlb`: `16` lock, `1` concentric, `10` gear;
@@ -966,7 +1061,16 @@ is reopened it can be `FolderN___EndTag___0`; do not match it by name
 
 Selection type numbers seen from `GetSelectedObjectType3`: 1 edge, 2 face,
 3 vertex, 4 plane, 5 axis, 6 reference point, 9 sketch, 24 sketch segment,
-25 sketch point.
+25 sketch point; and on 2026-11-03 (Plane-Builder probes, `p11_nose-20261103-042911`,
+`-043530`): 26 a reference curve picked as `REFERENCECURVES`, 51
+`swSelREFEDGES` for a **sheet** body's edge, 1 for a solid body's edge.
+
+Boundary Surface constants, from the 2026 API help and used in calls that ran
+(Plane-Builder probes 2026-11-03): `swBoundaryBossTangencyType_e` 0 none,
+3 tangency to face, 4 curvature to face (1 normal to profile and 6 default
+listed, not used); `swBoundaryBossCurveInfluenceType_e` 32 global, 0 to next
+curve. Feature type `NetBlend` is a Boundary Surface; default name
+`Boundary-Surface1`.
 
 Neutral-format errors seen on a `.step`: `2097152` `swFileRequiresRepairError`
 from `OpenDoc6`, `1024` `swInvalidFileTypeError` from `GetOpenDocSpec`. See

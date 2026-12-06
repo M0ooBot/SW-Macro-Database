@@ -43,6 +43,11 @@ One attempt with `.32` failed earlier in the same session, before it later
 worked, and its error message came back empty, so why it failed is not known.
 SolidWorks 2024 SP5 (32.5.0), 2026-10-01.
 
+It moves: on the same machine on 2026-11-03 the unversioned
+`SldWorks.Application` named `{666aaee2-…}`, the 2026 class, with `.32`
+`{afbec3b2-…}` and `.33` `{6af263bb-…}` (registry read, Plane-Builder probe run
+`pv1_facts-20261103-034206`). The table above is a snapshot, not a constant.
+
 ## 2. The API is in metres, always
 
 The file format takes a `mm` suffix and honours it. The API does not take
@@ -63,6 +68,11 @@ Radians for angles, on the same principle. See
 Calling it on `IFeatureManager` raises **error 438, object doesn't support
 this property or method**, which reads like the method does not exist. It
 does. It is on `IModelDoc2`.
+
+From pywin32 the same mistake is `AttributeError: <unknown>.InsertCurveFile`,
+and `GetIDsOfNames` on `IFeatureManager` refuses the name; on `IModelDoc2` it
+returned True and made one `CurveInFile`. SolidWorks 2026 (34.0.0),
+Plane-Builder probe run `pv1_facts-20261103-034206`.
 
 ## 4. A bare `None` is a type mismatch for an absent COM object
 
@@ -120,7 +130,11 @@ from `oleaut32.dll` yourself, or walk the Running Object Table via
 
 Set `feature.Name = "S9"` when an `S9` already exists and you get `S91` or
 similar, with no error. A record holding a name that does not exist is a
-silent failure. **Always read the name back:**
+silent failure. On SolidWorks 2026 (34.0.0) the rename was simply dropped: a
+curve renamed to a name another curve held kept its **default** name,
+`Curve8`, again with no error, and `FeatureByName` still found the other one
+(Plane-Builder probe run `pv1_facts-20261103-034206`). **Always read the name
+back:**
 
 ```python
 feature.Name = new
@@ -175,6 +189,15 @@ Adding a curve to a surface or loft that already exists still is.) An automatic 
 looks connected and is not, which is a quieter failure than a missing curve.
 This is why insertion should be opt-in.
 
+A Boundary Surface made from code is no exception. Its feature data
+(`IBoundaryBossFeatureData`) lists the curves as `D1Curves` / `D2Curves`, but
+36 puts of a longer or shorter array from late-bound Python were ignored, and
+committing the data capped the surface (§134). Early binding, VBA and arrays from
+the selection manager were not tried. Deleting the surface and inserting it
+again from code with the new lists works (0.4 s), and takes anything built on
+it along. SolidWorks 2026 (34.0.0), run `p10c_modify-20261103-042939`. See
+[surfacing/06](entries/surfacing/06-boundary-surface-from-code.md).
+
 ## 15. Never text-merge SolidWorks binaries
 
 Part, assembly and drawing files are opaque binaries. In git, mark them binary
@@ -213,6 +236,11 @@ The only call that puts features in a folder is
 folder. So an arrangement is rebuilt rather than patched. This is affordable
 because deleting a folder deletes only the folder: everything it held stays
 where it was. See [curves/11](entries/curves/11-feature-tree-folders.md).
+
+Still so on SolidWorks 2026 (34.0.0) on 2026-11-03: `MoveToFolder("PB Curves",
+"PB_S2_extra", False)` returned `False` and the folder still held 7. Deleting the
+folder and wrapping all eight again worked (Plane-Builder probe run
+`pv1_facts-20261103-034206`).
 
 ## 19. A folder is two features in the tree
 
@@ -342,6 +370,11 @@ units.** A global of 30 linked to a dimension is 30 mm in a millimetre part and
 document's units and set them:
 `IModelDocExtension.SetUserPreferenceInteger(263, 0, 5)` (swUnitSystem, MMGS)
 worked. See [documents/01](entries/documents/01-new-part-from-template.md).
+
+It is per machine and per session, not a fixed fact of 2026: on another 2026
+session (34.0.0, 2026-11-03) `GetDocumentTemplate` returned the 2026 folder's
+`MMGS 8 Decimals.prtdot` (Plane-Builder probe run
+`p10_boundary-20261103-032408`). Read the units every time either way.
 
 ## 26. The Equation Manager says no with -1, not an exception
 
@@ -669,7 +702,9 @@ change, rename the old one aside (it keeps holding up the loft), make a new one
 under the old name, and tell the user to re-pick it in the loft. Profiles must
 also be cut into the same number of pieces: a three-piece composite lofted only
 to another three-piece composite. SolidWorks 2026. See
-[curves/06](entries/curves/06-composite-curve.md).
+[curves/06](entries/curves/06-composite-curve.md). (That last rule is the loft's.
+A Boundary Surface took a one-piece profile against three-piece composites:
+[surfacing/06](entries/surfacing/06-boundary-surface-from-code.md).)
 
 ## 50. The order guides are picked in can change the loft
 
@@ -855,6 +890,14 @@ cut into — one edge per piece is what an end of a two-profile loft is.
 SolidWorks 2026 SP0.0. See
 [surfacing/04](entries/surfacing/04-cap-a-refused-loft-into-a-solid.md).
 
+Allow a few tenths of a percent the other way: a cap on a closed 48-point curve
+measured **+0.25 %** over the area of the polygon through its points (5,735.43
+against 5,720.97 mm²), because the spline bulges outside the chords. Against the
+analytic section it was −0.0012 % (`p11_nose-20261103-035854`) and +0.002 %
+(a cap that also closed a fairing's end, `p13_fairing-20261103-043914`).
+SolidWorks 2026 (34.0.0), Plane-Builder probe run `p12_junction-20261103-043842`
+for the polygon comparison.
+
 ## 61. A knit asked for a solid can sew a sheet and still make a feature
 
 `IFeatureManager.InsertSewRefSurface(True, True, False, 1e-4, 1e-4)` — with
@@ -915,6 +958,20 @@ nose and 0.5 % light. Draw a smooth nose as one curve; cut only where there is
 a real corner. SolidWorks 2026 SP0.0. See
 [surfacing/03](entries/surfacing/03-how-a-loft-fills-between-profiles.md).
 
+**This applies to open curve files only.** A closed file, first row repeated as
+the last, is drawn as a periodic spline with no ends, so its seam is smooth
+(§137). Every piece of a composite is open, though, so every cut pays it, and it
+is more than a flat spot: the two natural ends lean in and the joint is a
+**kink**. Cutting a smooth 15–22 mm radius at a sample point turned 23.0° at
+about 9 mm point spacing, 10.3° at 4.4 mm, 1.21° at 0.54 mm and 0.30° at
+0.135 mm, roughly linear in the spacing, with the curvature at the joint exactly
+0 every time. At a real corner with curved sides it makes the corner wrong: a
+23.9° chine came out 30.2°. Pack points toward every cut on both sides.
+SolidWorks 2026 (34.0.0), Plane-Builder probe runs `p9_creases-20261103-040649`
+and `-040239`. See [curves/06](entries/curves/06-composite-curve.md#a-composites-corner-is-set-by-its-pieces-ends).
+A profile converted into a sketch from an open curve file keeps the zero end
+curvature: [features/13](entries/features/13-surface-revolve-from-an-imported-curve.md).
+
 ## 66. Diffing the tree around every insert costs two full listings
 
 Finding what `InsertCurveFile` (or any insert that returns a boolean) made by
@@ -952,6 +1009,9 @@ profiles and guides cannot be changed through its definition — keep the
 profile count and names constant and reload the curves instead, which a loft
 follows. SolidWorks 2026 SP0.0. See
 [features/12](entries/features/12-guided-loft.md).
+
+A Boundary Surface (`NetBlend`) is different: `GetDefinition` returns
+`IBoundaryBossFeatureData`. That is not a way in either; see §14 and §134.
 
 ## 69. The journal records a program's calls, but not all of them, and not always as made
 
@@ -1876,3 +1936,266 @@ Before an STL export, call `ISldWorks.ActivateDoc(title)` and check that
 the exact path you passed. A `" - "` in the output names is the symptom. Seen
 from pywin32, but the trap is in the translator, not the binding. Details:
 [entries/files/07](entries/files/07-export-a-part-to-stl-natively.md).
+
+## 134. `ModifyDefinition` on a Boundary Surface turns it into a capped solid
+
+`IFeature.ModifyDefinition(data, doc, null)` with a Boundary Surface's own
+feature data (`IBoundaryBossFeatureData` from `GetDefinition`) returned `True`,
+raised nothing, left `GetErrorCode2` at 0 — and turned the open sheet into a
+**solid**: faces 1 → 3 (two planar end caps), sheet bodies 1 → 0, solid bodies
+0 → 1, area 188,544.5 → 202,844.4 mm². It does so **with nothing changed**, and
+with or without `AccessSelections` first. `AccessSelections` followed by
+`ReleaseSelectionAccess()` alone left the surface as it was. The data has no
+property for surface against solid or for capped ends; its readable properties
+were the same before and after. On a Boundary Surface built against a revolve,
+the same commit swallowed a face the revolve's size into the new solid as well.
+
+Read a Boundary Surface's data if you need to, but never commit it, and count
+bodies after any `ModifyDefinition` on one.
+
+It can also fail outright. On a Boundary Surface whose two direction-1 curves
+were both edges, `SetGuideTangencyType` then `ModifyDefinition` returned
+**False** — with and without `AccessSelections` — and left the feature at
+`GetErrorCode2` 1 with **0 faces** (`p13_fairing-20261103-041711`, `-041920`).
+
+SolidWorks 2026 (34.0.0), runs
+`p10c_modify-20261103-042859` (access and release: unchanged),
+`-042906` (modify only: capped), `-042914` (access and modify: capped),
+`p11_nose-20261103-040238`. See
+[surfacing/06](entries/surfacing/06-boundary-surface-from-code.md). The same
+family as §61: a call that answers success and changes the body type.
+
+## 135. A Boundary Surface's Tangency or Curvature to Face set from code never reaches the feature
+
+**Observed, cause not established.** A Boundary Surface made from code with a
+revolve's end edge as its first profile, and
+`IFeatureManager.SetNetBlendCurveData(0, 0, 4, …)` (curvature to face) or
+`(0, 0, 3, …)` (tangency to face), built with error 0 and came out identical to
+six digits to tangency 0: the same 2.1029° kink across the joint. The value was
+stored: read inside `AccessSelections`,
+`IBoundaryBossFeatureData.GetGuideTangencyType(0, 0)` gave 4 or 3. No lever
+tried applied it: `applyToAll` False, plain marks, the edge picked by point,
+five setter call styles, a solid's edge instead of a sheet's, and the condition
+written afterwards with `SetGuideTangencyType` and committed (which also hit
+§134). The direction influence in `SetNetBlendDirectionData` **does** change the
+shape, so the call's data is used.
+
+Two traps sit in front of this one. Outside `AccessSelections` every getter
+reads 0 whatever was set, which looks like "not stored"; and the per-curve
+`GetTangentInfluence` reads −1.0 until set, separately from the per-direction
+`D1CurveInfluence`.
+
+**The PropertyManager check (by hand, 2026-11-03).** On such a part, Edit
+Feature showed the edge's end condition as **None**, although
+`GetGuideTangencyType(0, 0)` read 4. So that getter does not report what the
+feature applies, and the value from code never reached it. Set by hand to
+Curvature To Face, SolidWorks warned *"The guide or profile curve's tangent at
+the constrained point(s) does not match the tangent of the constraint. The
+discrepancy will be propagated."* On one part the condition stuck and the joint
+got worse: 1.52° at the guides, unchanged, and 3.04° between them, from 2.10°.
+On another it silently reverted to None. The conflict is the **guides**: they
+are open curve files, so their natural ends lean at the joint (§65).
+
+**What works instead (G1, not G2).** Leave the condition at None and make the
+geometry agree. Write the revolve's profile as a sketch spline
+(`CreateSpline2`, which keeps the end slope), and add profiles packed just aft
+of the joint (+0.3, 1, 3, 10, 30 mm), with the guides through their rows. The
+kink fell to 0.017°, against 1.87° unpacked. A curvature step of about
+0.003 /mm remains. Packing only the guides' rows removed the step at the
+guides (0.003°) but left 0.62° between them.
+A second fixture behaved the same: a fairing with tangency or curvature to
+face on both its direction-1 edges was identical to seven digits to one with
+none, with 16 or 64 sections (a 3.2–4.7° kink at both edges).
+SolidWorks 2026 (34.0.0), runs `p11_nose-20261103-035854`, `-040039`,
+`-040333`, `-040739`, `-042911`, `-042950`, `-043530`;
+`p13_fairing-20261103-042019`, `-042108`; the hand check
+`p11_handcheck-*` and the packed geometry `p11_nose-20261103-115242`,
+`-115417` (Plane-Builder results). See
+[surfacing/06](entries/surfacing/06-boundary-surface-from-code.md#what-it-does-not-do).
+
+## 136. `GetErrorCode2` and `GetWhatsWrong` put their outs in the VARIANTs, not in a tuple
+
+Through pywin32, `IFeature.GetErrorCode2(VARIANT(VT_BYREF | VT_BOOL, False))`
+returned the error code as a **plain int** and wrote the warning flag into the
+VARIANT's `.value`; code that unpacks a tuple fails or reads the wrong thing.
+`IModelDocExtension.GetWhatsWrong` with three `VARIANT(VT_BYREF | VT_VARIANT,
+None)` outs returned a bare `True`, with the features, codes and warnings in the
+three VARIANTs (all empty on a part with nothing wrong). Accept both forms:
+
+```python
+def error_of(self, feature: Any) -> Dict[str, Any]:
+    """``IFeature.GetErrorCode2``: 0 is clean (API-LEDGER, Airfoil Converter)."""
+    flag = out_bool()
+    res = call(feature, "GetErrorCode2", flag)
+    if isinstance(res, tuple):
+        code, warning = int(res[0]), bool(res[1])
+    else:  # pywin32 writes the by-reference out into the VARIANT, and returns the code alone
+        code, warning = int(res), bool(flag.value)
+    return {"feature": str(call(feature, "Name")), "type": str(call(feature, "GetTypeName2")),
+            "code": code, "warning": warning}
+```
+
+SolidWorks 2026 (34.0.0), the Plane-Builder probe harness, run
+`p10_boundary-20261103-032408`. The run's record keeps the normalised result,
+so which form came back is from the write-up of that run, not the record. See
+[surfacing/06](entries/surfacing/06-boundary-surface-from-code.md). The `whats_wrong` reader in
+[assemblies/02](entries/assemblies/02-mates-from-code.md) accepts both forms the same way.
+
+## 137. A closed curve file is periodic, and a corner at its seam is rounded away
+
+Repeat the first row as the last and SolidWorks 2026 fits one **periodic**
+cubic through the loop, not an open spline that happens to close. The seam is
+always G2. So a corner placed at the seam row — a V keel, say — is not kept at
+any angle: corners of 16–102° all came out with a 0.000° turn, the curve
+swinging up to 0.88 mm outside the V, and a Boundary Surface over those sections
+had no keel at all. A guide lying exactly on the corner did not help. Cut the
+section at the corner into open pieces and join them, or end the file 0.0001 mm
+short of closing (that gave a natural, clamped spline and kept the corner). Do
+not assume a closed file's seam behaves like the end of an open one, in either
+direction. SolidWorks 2026 (34.0.0), Plane-Builder probe runs
+`p9_creases-20261103-040014` and `-043213`. See
+[curves/01](entries/curves/01-sldcrv-file-format.md#closed-curves).
+
+## 138. On the Right Plane, sketch x is model −Z
+
+A sketch on the Right Plane reads, through `ModelToSketchTransform` by columns
+(§10), sketch x = model **−Z**, sketch y = +Y, normal +X. A point drawn at
+sketch x = +60 mm is at model Z = −60. [surfacing/02](entries/surfacing/02-axis-conventions.md)
+said "Z right" until 2026-11-03; code written from that table puts a profile on
+the Right Plane mirrored front to back. Put model points through the sketch's
+own transform rather than mapping axes by hand. SolidWorks 2026 (34.0.0),
+Plane-Builder probe run `p11_nose-20261103-035854`.
+
+## 139. An edge held across a delete and rebuild goes stale: `RPC_E_DISCONNECTED`
+
+An `IEdge` fetched before a feature was deleted and the part rebuilt raised
+**`0x80010108 RPC_E_DISCONNECTED`, "The object invoked has disconnected from its
+clients"** on its next `Select4`. Nothing was wrong with SolidWorks, which
+carried on with the next probe. Fetching the edge again after the change fixed
+it. Do not keep `IEdge` (or face) objects across a delete, an insert or a
+rebuild; keep what finds them (the feature, and where the edge is) and look them
+up again. SolidWorks 2026 (34.0.0), Plane-Builder probe runs
+`p9_creases-20261103-040530` (failed) and `-041135` (the edge fetched again per
+attempt: built).
+
+The same family as §108 and §113, where component handles and mate entities go
+stale after a configuration change.
+
+## 140. `ISurface.EvaluateAtPoint` returned `None` on points off the face's own edge
+
+Points read off an edge's curve (`IEdge.GetCurve`, `GetCurveParams2`,
+`ICurve.Evaluate2`) and handed to `ISurface.EvaluateAtPoint` of a face that edge
+bounds came back `None`, and the code that indexed the result
+raised `TypeError: 'NoneType' object is not subscriptable`. Projecting each
+point onto the face first with `IFace2.GetClosestPointOn`, and evaluating
+there, worked. Check for `None` before indexing anything `EvaluateAtPoint`
+returns. Why those points were refused (a tolerance, or the edge lying on the
+face's boundary) was not established. SolidWorks 2026 (34.0.0), Plane-Builder
+probe run `p11_nose-20261103-034016`.
+
+## 141. Sketch inference moves lines drawn from code
+
+With a sketch open, `ISketchManager.CreateLine` for a line 2.2° off horizontal
+made it **exactly horizontal**: SolidWorks added a Horizontal relation, as it
+would for a user's mouse, and one end moved 0.395 mm. Nothing reported it; the
+sketch read back 0.395 mm off what was drawn and its corner 50.0° instead of
+47.763°. With `ISketchManager.AddToDB = True` while drawing (restored after)
+the same calls came out exactly as given. Lines far from horizontal or vertical
+were not moved. Set `AddToDB` for any sketch drawn from computed points, and
+read it back if it matters. SolidWorks 2026 (34.0.0), Plane-Builder probe runs
+`p1_sketch_read-20261103-043300` (moved) and `-043327` (with `AddToDB`). See
+[reading/18](entries/reading/18-read-a-sketch-as-one-ordered-loop.md).
+
+## 142. An extrusion from a plane offset to −Z still grows toward +Z
+
+`InsertRefPlane(8 | 256, d, …)` from the Front plane puts the plane at Z = −d,
+but its sketch still faces +Z, and `FeatureExtrusion3` with the arguments of
+[features/01](entries/features/01-boss-extrude.md) extrudes along the sketch
+normal. A box sketched at Z = −150 to be 200 mm deep came out from −150 to
+**+50**, out through the front of the part, with no error. The flip moves the
+plane; it does not turn its sketch over. Sketch on the face the body grows away
+from in +Z, or check a body's extent after making it. SolidWorks 2026
+(34.0.0), Plane-Builder probe runs `p6_bodies-20261103-041327` and `-041508`.
+
+## 143. An extrusion kept as its own body is typed `ICE`, like a cut
+
+`FeatureExtrusion3` with Merge (the eighteenth argument) `False`, made while
+another solid body existed, reported `GetTypeName2` **`ICE`** — the type name
+a cut extrude has — and still added a solid body. The first such extrusion in
+the part, made with no body there yet, was `Extrusion`. Code that tells bosses
+from cuts by type name, or finds "the extrusions", gets these wrong. Ask the
+feature for its faces and bodies instead
+([reading/19](entries/reading/19-bodies-of-a-feature-and-their-tessellation.md)).
+SolidWorks 2026 (34.0.0), Plane-Builder probe run `p6_bodies-20261103-041508`.
+
+## 144. Saving a part view as PNG drops the zebra stripes; `SaveBMP` keeps them
+
+With `IModelView.DisplayZebraStripes = True` (it reads back True) on a part,
+`IModelDocExtension.SaveAs(path.png, 0, 3, null, out, out)` returned `True` and
+wrote a shaded picture **without** the stripes; so did a `.jpg` three seconds
+later. `IModelDoc2.SaveBMP(path, 0, 0)` wrote the graphics window as drawn,
+stripes included (a 3440 × 1241 BMP); convert it yourself. To hide curves,
+planes and sketches for the shot, `IModelDocExtension.SetUserPreferenceToggle(198,
+0, True)` (`swViewDisplayHideAllTypes`, read from `swconst.tlb`), and put it back
+after. SolidWorks 2026 (34.0.0), Plane-Builder probe run
+`pz_capture-20261103-032233`; the stripes' presence and absence were judged by
+looking at the files. Turning on zebra stripes and saving the window changes the
+user's view: do it only on a document your program owns.
+
+## 145. Pick a surface body by ray, not by point; and `PreTrimSurface` clears the selection
+
+`IModelDocExtension.SelectByID2("", "SURFACEBODY", x, y, z, …)` at a point
+lying exactly on a sheet (projected onto it with `IFace2.GetClosestPointOn`)
+returned **False** every time and selected nothing.
+`IModelDocExtension.SelectByRay(start, direction, 0.0005, 75, True, mark, 0)` —
+type 75 `swSelSURFACEBODIES`, from 3 mm before the point — selected the same
+body every time. By name (`SelectByID2(body.Name, "SURFACEBODY", 0, 0, 0, …)`)
+works when you want the whole body; a piece of a body about to be trimmed has
+no name, so the ray it is.
+
+In the same command, `IFeatureManager.PreTrimSurface` **empties the
+selection** (2 → 0): the tools are selected before it, the pieces after it.
+With nothing selected before it, `PostTrimSurface` made no feature. SolidWorks
+2026 (34.0.0), Plane-Builder probe runs `p12_junction-20261103-043842` and
+`-040255`. See [surfacing/07](entries/surfacing/07-trim-a-surface-from-code.md).
+
+## 146. Combine and Trim features report no faces
+
+`IFeature.GetFaces` on a `CombineBodies` feature and on a `TrimRefSurface`
+feature returned **nothing** (0 faces) while each had done its job: the combine
+had made one solid of two, the trim had removed 5,058.8 mm² of sheet. A check
+that a feature "made faces" — the usual cheap test — deleted good trims in one
+run. Judge these by the bodies: count them, and sum the sheets' areas before
+and after. SolidWorks 2026 (34.0.0), Plane-Builder probe runs
+`p12_junction-20261103-043842` and `-040027`. See
+[features/14](entries/features/14-combine-solid-bodies.md),
+[surfacing/07](entries/surfacing/07-trim-a-surface-from-code.md).
+
+## 147. A loft without guide curves does not reliably follow reloaded profiles
+
+**Observed, cause not established.** A loft through two closed profiles and
+nothing else, solid or surface, was reloaded in place from shape A to shape B
+and back to A. Every curve's stored `PointArray` equalled its file, every
+feature read `GetErrorCode2` 0 and `EditRebuild3` returned True — and the loft
+was not back on A: up to **10.33 mm** off, the body 16,500 mm³ light.
+`ForceRebuild3(False)`, and reopening the part and forcing a rebuild, changed
+nothing. On a second pair of shapes it did not even follow A → B (0.83 mm off).
+**The same loft with two guide curves through the profiles' own leading- and
+trailing-edge rows came back exactly**: volume equal to 8e-11, in five
+route-runs on both pairs. A Boundary Surface over the fuselage curves in the same
+parts came back exactly every time; one with leading- and trailing-edge guides
+over the fin came back to its own 0.03 mm.
+
+Nothing reports this; only measuring the surface after the push does. Give a
+loft that will be reloaded guide curves, and measure it after each push.
+[curves/04](entries/curves/04-reload-curve-in-place.md)'s "the loft followed"
+was a loft with guides.
+
+A related caution from the same runs: **fresh builds of the same files are not
+bit-identical.** One combined part measured 5,479,315.146 and 5,479,316.598 mm³
+built twice from the same curves (guided), and 5,479,200.165 and 5,479,276.9
+unguided. Compare a reloaded part with a fresh build to about 2e-6, not 1e-9.
+SolidWorks 2026 (34.0.0), Plane-Builder probe runs
+`p12_junction-20261103-040514`, `-040701`, `-041027` (the failures),
+`-044202` (the second pair, unguided), `-043842`, `-043955`, `-044130`,
+`-041351` (guided). See [features/12](entries/features/12-guided-loft.md).

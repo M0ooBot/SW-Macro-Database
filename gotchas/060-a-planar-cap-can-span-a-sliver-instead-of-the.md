@@ -17,3 +17,11 @@ count the edges of the end loop against the number of pieces the profile is
 cut into — one edge per piece is what an end of a two-profile loft is.
 SolidWorks 2026 SP0.0. See
 [surfacing/04](../entries/surfacing/04-cap-a-refused-loft-into-a-solid.md).
+
+Allow a few tenths of a percent the other way: a cap on a closed 48-point curve
+measured **+0.25 %** over the area of the polygon through its points (5,735.43
+against 5,720.97 mm²), because the spline bulges outside the chords. Against the
+analytic section it was −0.0012 % (`p11_nose-20261103-035854`) and +0.002 %
+(a cap that also closed a fairing's end, `p13_fairing-20261103-043914`).
+SolidWorks 2026 (34.0.0), Plane-Builder probe run `p12_junction-20261103-043842`
+for the polygon comparison.

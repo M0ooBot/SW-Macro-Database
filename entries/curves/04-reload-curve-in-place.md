@@ -29,6 +29,14 @@ so everything referring to it carries on referring to it.
 Confirmed on a real part: all 12 curves refreshed, `ForceRebuild3` returned
 True, the boundary surface rebuilt with no reference re-picked.
 
+The same holds for a Boundary Surface made **from code**
+([surfacing/06](../surfacing/06-boundary-surface-from-code.md)). On SolidWorks
+2026 (34.0.0), ten curves under one were reloaded from a different shape with
+the tree rolled back first ([curves/12](12-roll-the-tree-back-before-reloading.md)):
+3.1 s, one `EditRebuild3` (True, 0.1 s), the surface's `GetErrorCode2` 0, and
+the surface then lay on the new curves to 0.017 mm, 20.6 mm from where it had
+been. Plane-Builder probe run `p10_boundary-20261103-032408`, 2026-11-03.
+
 The same holds for a loft. On SolidWorks 2026 a loft already in the part,
 built from code on imported curves and composites of them
 ([features/12](../features/12-guided-loft.md)), followed its curves when they
@@ -36,6 +44,15 @@ were reloaded this way, so the tool leaves an existing loft exactly as it is
 rather than rebuilding it. The one change reloading cannot carry is a change in
 *how many* curves there are: see [curves/06](06-composite-curve.md) for a
 composite whose pieces change.
+
+**Those lofts had guide curves.** A loft through two closed profiles and no
+guides, reloaded from shape A to B and back on SolidWorks 2026 (34.0.0), did
+not come back to A — up to 10.33 mm off, with every curve's stored points exact
+and every feature at error 0 — and on another pair of shapes did not follow
+A → B. With guides through the profiles' leading- and trailing-edge rows it
+came back exactly. Cause not established. Measure a loft after reloading it
+([GOTCHAS §147](../../GOTCHAS.md)). Plane-Builder probe runs
+`p12_junction-20261103-041027` and `-044202`.
 
 ## The three calls
 
@@ -182,5 +199,6 @@ interface PushState {
 - [curves/12 — Roll the tree back before reloading](12-roll-the-tree-back-before-reloading.md) — what this costs on a big part, and how to stop paying it
 - [connect/08 — Find a feature by name](../connect/08-find-a-feature-by-name.md)
 - [features/12 — Insert a guided loft](../features/12-guided-loft.md) — a loft that follows reloaded curves
+- [surfacing/06 — Build a Boundary Surface from code](../surfacing/06-boundary-surface-from-code.md) — a boundary surface that follows reloaded curves
 - [`code/vbscript/ImportCurves.vbs`](../../code/vbscript/ImportCurves.vbs)
 - [surfacing/05 — Replace an imported body in place](../surfacing/05-replace-an-imported-body-in-place.md) — the same idea for an imported surface body

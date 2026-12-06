@@ -1810,6 +1810,197 @@
         "all"
       ],
       "path": "gotchas/133-native-stl-export-writes-the-active-document.md"
+    },
+    {
+      "number": 134,
+      "id": "G134",
+      "title": "`ModifyDefinition` on a Boundary Surface turns it into a capped solid",
+      "always": false,
+      "members": [
+        "IFeature.ModifyDefinition",
+        "IBoundaryBossFeatureData.AccessSelections"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/134-modifydefinition-on-a-boundary-surface-turns-it.md"
+    },
+    {
+      "number": 135,
+      "id": "G135",
+      "title": "A Boundary Surface's Tangency or Curvature to Face set from code never reaches the feature",
+      "always": false,
+      "members": [
+        "IFeatureManager.SetNetBlendCurveData",
+        "IBoundaryBossFeatureData.GetGuideTangencyType",
+        "IBoundaryBossFeatureData.SetGuideTangencyType"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/135-a-boundary-surface-s-tangency-or-curvature-to.md"
+    },
+    {
+      "number": 136,
+      "id": "G136",
+      "title": "`GetErrorCode2` and `GetWhatsWrong` put their outs in the VARIANTs, not in a tuple",
+      "always": false,
+      "members": [
+        "IFeature.GetErrorCode2",
+        "IModelDocExtension.GetWhatsWrong"
+      ],
+      "languages": [
+        "pywin32"
+      ],
+      "path": "gotchas/136-geterrorcode2-and-getwhatswrong-put-their-outs.md"
+    },
+    {
+      "number": 137,
+      "id": "G137",
+      "title": "A closed curve file is periodic, and a corner at its seam is rounded away",
+      "always": false,
+      "members": [
+        "IModelDoc2.InsertCurveFile"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/137-a-closed-curve-file-is-periodic-and-a-corner-at.md"
+    },
+    {
+      "number": 138,
+      "id": "G138",
+      "title": "On the Right Plane, sketch x is model −Z",
+      "always": false,
+      "members": [
+        "ISketch.ModelToSketchTransform"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/138-on-the-right-plane-sketch-x-is-model-z.md"
+    },
+    {
+      "number": 139,
+      "id": "G139",
+      "title": "An edge held across a delete and rebuild goes stale: `RPC_E_DISCONNECTED`",
+      "always": false,
+      "members": [
+        "IEntity.Select4"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/139-an-edge-held-across-a-delete-and-rebuild-goes.md"
+    },
+    {
+      "number": 140,
+      "id": "G140",
+      "title": "`ISurface.EvaluateAtPoint` returned `None` on points off the face's own edge",
+      "always": false,
+      "members": [
+        "ISurface.EvaluateAtPoint"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/140-isurface-evaluateatpoint-returned-none-on-points.md"
+    },
+    {
+      "number": 141,
+      "id": "G141",
+      "title": "Sketch inference moves lines drawn from code",
+      "always": false,
+      "members": [
+        "ISketchManager.CreateLine"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/141-sketch-inference-moves-lines-drawn-from-code.md"
+    },
+    {
+      "number": 142,
+      "id": "G142",
+      "title": "An extrusion from a plane offset to −Z still grows toward +Z",
+      "always": false,
+      "members": [
+        "IFeatureManager.FeatureExtrusion3",
+        "IFeatureManager.InsertRefPlane"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/142-an-extrusion-from-a-plane-offset-to-z-still.md"
+    },
+    {
+      "number": 143,
+      "id": "G143",
+      "title": "An extrusion kept as its own body is typed `ICE`, like a cut",
+      "always": false,
+      "members": [
+        "IFeature.GetTypeName2",
+        "IFeatureManager.FeatureExtrusion3"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/143-an-extrusion-kept-as-its-own-body-is-typed-ice.md"
+    },
+    {
+      "number": 144,
+      "id": "G144",
+      "title": "Saving a part view as PNG drops the zebra stripes; `SaveBMP` keeps them",
+      "always": false,
+      "members": [
+        "IModelDocExtension.SaveAs",
+        "IModelView.DisplayZebraStripes"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/144-saving-a-part-view-as-png-drops-the-zebra.md"
+    },
+    {
+      "number": 145,
+      "id": "G145",
+      "title": "Pick a surface body by ray, not by point; and `PreTrimSurface` clears the selection",
+      "always": false,
+      "members": [
+        "IModelDocExtension.SelectByID2",
+        "IFeatureManager.PreTrimSurface"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/145-pick-a-surface-body-by-ray-not-by-point-and.md"
+    },
+    {
+      "number": 146,
+      "id": "G146",
+      "title": "Combine and Trim features report no faces",
+      "always": false,
+      "members": [
+        "IFeature.GetFaces"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/146-combine-and-trim-features-report-no-faces.md"
+    },
+    {
+      "number": 147,
+      "id": "G147",
+      "title": "A loft without guide curves does not reliably follow reloaded profiles",
+      "always": false,
+      "members": [
+        "IFeatureManager.InsertProtrusionBlend2",
+        "LoadPointsFromFile"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/147-a-loft-without-guide-curves-does-not-reliably.md"
     }
   ]
 }
