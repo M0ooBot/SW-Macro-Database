@@ -1,6 +1,6 @@
 {
   "id": "upgrade-file-version",
-  "title": "Re-save files in the running SolidWorks version's file format",
+  "title": "Upgrade one standalone part to the current SolidWorks file version",
   "entry": "entries/files/03-upgrade-file-version.md",
   "status": "unverified",
   "evidence": [],
@@ -8,14 +8,14 @@
   "irreversible": true,
   "supportsDryRun": true,
   "timeoutMinutes": 120,
-  "openTargets": false,
+  "openTargets": true,
   "params": [
     {
       "name": "targets",
       "type": "files",
       "role": "targets",
       "required": true,
-      "description": "Parts, assemblies and drawings to re-save. Include every part an assembly uses: saving an assembly can re-save its components too. Older SolidWorks versions cannot open the results."
+      "description": "Exactly one closed or visibly open standalone part. An older open part must be clean and fully rebuilt. Already-current files are skipped. Older SolidWorks versions may be unable to open the result."
     }
   ]
 }

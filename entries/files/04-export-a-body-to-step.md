@@ -10,8 +10,8 @@ status: partly-verified
 verified_on: SolidWorks 2026 for the STEP export and for the suppression and its cascade; that each file of an earlier batch held only its own loft was never checked file by file
 majors: [34]
 evidence: []
-recipe_status: null
-recipe_evidence: []
+recipe_status: verified
+recipe_evidence: [2026-11-20-files-04-export-a-body-to-step-recipe-cs-34]
 superseded_by: null
 ---
 
@@ -28,6 +28,16 @@ measure each loft it built against the shape it meant
 
 Importing STEP is a different problem with a different trap:
 [files/01](01-batch-convert-step.md).
+
+The `export-closed-step` script
+passes one closed standalone part and one STEP filename to the SW-Agent Kit.
+The guarded host stages the entire part's export and verifies the source and
+output before reporting the change. It requires the Default configuration and
+checks that the part has no external references, design table or equations.
+Use `export-closed-step-ap214` to request AP214 explicitly. Its `Kit.Prefs.With`
+scope journals the existing STEP protocol and verifies restoration before the
+host publishes the output. The AP214 variant is unverified until run on the
+installed Kit.
 
 ## The call
 
@@ -221,6 +231,10 @@ part at 6 solid bodies where it had 16; with the snapshot in
 same export came back with **0** suppressed, at the cost of taking 537.6 s
 where it had taken 296.3 s. The STEP file it wrote was 1.5 MB and held
 `MANIFOLD_SOLID_BREP 1`, `CLOSED_SHELL 1`, `OPEN_SHELL 0`, `ADVANCED_FACE 5`.
+
+## Exporting a whole closed part with Kit
+
+The recipe writes the approved standalone part to the specified STEP leaf as AP214. Kit restores the original STEP protocol preference and preserves the source file. Use the selective-body workflow above when the part contains solids that should be excluded. [C# recipe](04-export-a-body-to-step.csx)
 
 ## See also
 
