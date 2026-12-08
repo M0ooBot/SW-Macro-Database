@@ -3,13 +3,13 @@ schema: 2
 id: reading-10-mass-properties-as-an-oracle
 title: Use the part's volume to check that a feature did what you meant
 answers: "How do I check from code that a feature actually changed the solid the way I intended?"
-keywords: [CreateMassProperty, mass property, Volume, cubic metres, oracle, verify feature, test geometry, cut removed nothing, did it work, regression check, CenterOfMass, centre of mass, Cavalieri, twin, twisted sweep, spline, tolerance, fresh build]
-api: [IModelDocExtension.CreateMassProperty, IMassProperty.Volume, IMassProperty.CenterOfMass, IModelDoc2.ForceRebuild3]
-language: [python]
+keywords: [CreateMassProperty, GetMassProperties2, maximum accuracy, mass property, Volume, cubic metres, oracle, verify feature, test geometry, cut removed nothing, did it work, regression check, CenterOfMass, centre of mass, Cavalieri, twin, twisted sweep, spline, tolerance, fresh build]
+api: [IModelDocExtension.CreateMassProperty, IMassProperty.Volume, IMassProperty.CenterOfMass, IModelDoc2.ForceRebuild3, IModelDocExtension.GetMassProperties2]
+language: [python, csharp-standalone]
 status: verified
-verified_on: SolidWorks 2026 (revision 34.0.0)
+verified_on: SolidWorks 2026 (revision 34.0.0); compiled-C# GetMassProperties2 probe on SolidWorks 2024 SP5 (32.5.0)
 majors: [34]
-evidence: []
+evidence: [2026-12-07-reading-10-mass-properties-as-an-oracle-csharp-standalone-32]
 recipe_status: verified
 recipe_evidence: [2026-11-20-reading-10-mass-properties-as-an-oracle-cs-34]
 superseded_by: null
@@ -166,6 +166,29 @@ the helper is in
   `spur_ring_volumes_mm3 = {'ring': 32287.475563673983, 'blank': 41728.20442130643, 'one_space': 157.49383390868024, 'expected': 32278.574386785614}`;
   `spur_volumes_after_mm3 = {'updated': 34284.14386641376, 'fresh': 34284.143866418235}`;
   `bevel_volumes_after_mm3 = {'updated': 43638.719829502406, 'fresh': 43638.719829502304}`.
+
+## Maximum-accuracy volume on an imported part
+
+On SolidWorks 2024 SP5 (32.5.0), a compiled-C# probe read the entire imported
+part using `IModelDocExtension.GetMassProperties2`:
+
+```csharp
+int status=0; var massVals=(double[])doc.Extension.GetMassProperties2(2,out status,false);
+log["mass_status"]=status; log["volume_mm3"]=massVals[3]*1e9;
+```
+
+The API defines 2 as maximum accuracy. `UseSelected = false` asks for the
+entire model excluding suppressed components. Inspect the returned status
+before using the result. Element 3 is volume in m³, so multiply by 10⁹ for
+mm³. The probe returned status 0 and about 496,854 mm³ on a clean curved
+single-solid STEP. Independent OCCT readback of the same input returned
+about 496,757 mm³, a difference of +97.4 mm³ (+0.0196% relative to OCCT).
+The comparison did not isolate the source of that difference. Maximum API
+accuracy alone is insufficient to establish a numerical tolerance across CAD
+systems.
+
+- [SOLIDWORKS 2024 API Help for GetMassProperties2](https://help.solidworks.com/2024/english/api/sldworksapi/solidworks.interop.sldworks~solidworks.interop.sldworks.imodeldocextension~getmassproperties2.html)
+- [Import settings and topology readback](../files/06-import-standalone-step-part.md#inspect-a-fresh-native-import-in-memory)
 
 ## SW-Agent recipe
 

@@ -3,13 +3,13 @@ schema: 2
 id: features-02-cut-extrude
 title: Cut-extrude a sketch through the part
 answers: "How do I cut-extrude a sketch through a part from code, and be sure it removed material?"
-keywords: [FeatureCut4, cut extrude, through all, swEndCondThroughAll, swEndCondThroughAllBoth, 9, flip direction, cut removed nothing, returns None, hole, 27 arguments, mid plane, swEndCondMidPlane, 6, cut from an offset plane, relief groove, internal groove, cut a sliver returns None]
-api: [IFeatureManager.FeatureCut4]
-language: [python]
+keywords: [FeatureCut4, cut extrude, through all, swEndCondThroughAll, swEndCondThroughAllBoth, 9, flip direction, cut removed nothing, returns None, hole, 27 arguments, mid plane, swEndCondMidPlane, 6, cut from an offset plane, relief groove, internal groove, cut a sliver returns None, split imported STEP, signed offset, two solids]
+api: [IFeatureManager.FeatureCut4, IFeatureManager.InsertRefPlane, IRefPlane.Transform, IPartDoc.GetBodies2, IBody2.GetMassProperties]
+language: [python, csharp-standalone]
 status: verified
-verified_on: SolidWorks 2026 (revision 34.0.0); a mid-plane cut from an offset plane on SolidWorks 2024 SP5 (32.5.0)
+verified_on: SolidWorks 2026 (revision 34.0.0); a mid-plane cut from an offset plane on SolidWorks 2024 SP5 (32.5.0), with a separate compiled-C# split probe
 majors: [32, 34]
-evidence: []
+evidence: [2026-12-07-features-02-cut-extrude-csharp-standalone-32]
 recipe_status: null
 recipe_evidence: []
 superseded_by: null
@@ -159,6 +159,56 @@ was left behind and had to be deleted. Why the cut was refused (a ring
 - The small difference between the flipped (282.743) and both-directions
   (282.728) removals was within the probe's 0.1 % tolerance and was not
   investigated.
+
+## Split an imported solid with a mid-plane cut
+
+A C# probe on SolidWorks 2024 SP5 (32.5.0) removed a slab of material through a
+freshly [imported closed STEP](../files/06-import-standalone-step-part.md#inspect-a-fresh-native-import-in-memory).
+A cut spanning the cross-section can split a solid. Check the number of solids
+left on either side and their volumes. Use the following selection
+sequence on an isolated part.
+
+1. Walk `IModelDoc2.FirstFeature()` and `IFeature.GetNextFeature()` for a
+   `RefPlane` through the origin normal to model X or Y. Read
+   `IRefPlane.Transform.ArrayData` through `IFeature.GetSpecificFeature2()`.
+   The probe checked the matching normal component at `6 + index` and the
+   component of translation at `9 + index` (`index = 0` for X and 1 for Y).
+2. Convert the signed plane offset from millimetres to metres. Clear the
+   selection and select the base plane with `IFeature.Select2(false, 0)`.
+   Pass 8 (distance) or 264 (distance + flip) to
+   `IFeatureManager.InsertRefPlane(flag, Math.Abs(coord), 0, 0.0, 0, 0.0)`.
+   The probe used 264 if `coord * baseTr[6 + index] < 0`.
+   Read the new plane's translation back and compare the signed coordinate
+   before creating the sketch.
+3. Clear the selection and select the new plane with mark 0. Open a sketch
+   with `ISketchManager.InsertSketch(true)` and call
+   `ISketchManager.CreateCornerRectangle(-1, -1, 0, 1, 1, 0)`. The rectangle
+   is in sketch metres and spans the tested bodies. Exit the sketch with
+   `InsertSketch(true)`, clear the selection, then select the new
+   `ProfileFeature` with mark 0. The probe used the last such feature in a
+   fresh import with no competing sketches.
+4. Call `IFeatureManager.FeatureCut4` as below. End condition 6 is Mid Plane,
+   and 0.002 m is the full cut width, 1 mm on each side.
+
+```csharp
+var cut=doc.FeatureManager.FeatureCut4(true,false,false,6,0,0.002,0.0,false,false,false,false,0.0,0.0,false,false,false,false,false,true,true,true,true,false,0,0.0,false,false);
+```
+
+Require a returned feature, clear the selection, rebuild with
+`IModelDoc2.ForceRebuild3(false)` and reacquire the solids through
+`IPartDoc.GetBodies2(0, false)`. The probe read each retained volume with
+`((double[])body.GetMassProperties(1))[3] * 1e9`. Here the argument to
+`IBody2.GetMassProperties` is density, and element 3 is volume in m³.
+Check both the count and volume; the cut is meant to remove a finite slab.
+
+The calibration STEP was an 80 × 50 × 60 mm block. Its imported volume was
+240,000 mm³. The plane read back at X = −10 mm. The two retained bodies
+measured 87,000 and 147,000 mm³, as expected after removing
+`2 × 50 × 60 = 6,000 mm³`. Two independent cuts of each of two curved test solids also yielded two solid
+bodies, using a fresh import for each cut. The four plane placements included
+three negative X offsets and one positive Y offset. Each
+returned a native Cut-Extrude feature and two positive-volume solid bodies. The probe discarded
+the edits by closing the imported documents without saving.
 
 ## Evidence
 

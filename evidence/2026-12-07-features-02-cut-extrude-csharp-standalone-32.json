@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-07-features-02-cut-extrude-csharp-standalone-32",
+  "subject": "features-02-cut-extrude",
+  "language": "csharp-standalone",
+  "swRevision": "32.5.0",
+  "major": 32,
+  "date": "2026-12-07",
+  "method": "probe",
+  "result": "pass",
+  "scope": "partial",
+  "observed": "Compiled C# probe checked signed offset plane coordinates from IRefPlane.Transform, sketched an enclosing rectangle, made a 2 mm FeatureCut4 mid-plane cut and reacquired solids after rebuilding. A calibration block of 80 by 50 by 60 mm measured 240000 mm3 before cutting at X=-10 mm and retained two solids of 87000 and 147000 mm3. Each of two curved closed STEP inputs left two positive-volume solids on both separate fresh imports, covering three negative X offsets and one positive Y offset. The probe did not save the edited models."
+}

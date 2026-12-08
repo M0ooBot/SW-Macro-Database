@@ -3,13 +3,13 @@ schema: 2
 id: files-06-import-standalone-step-part
 title: Import a standalone AP214 STEP solid as a new native part
 answers: "How do I safely convert one supported STEP file to a closed SolidWorks part?"
-keywords: [STEP, AP214, AUTOMOTIVE_DESIGN, LoadFile4, neutral import, manifold solid, native part, undo]
-api: [ISldWorks.LoadFile4, ISldWorks.GetImportFileData, IModelDocExtension.SaveAs3, ISldWorks.QuitDoc]
-language: []
+keywords: [STEP, AP214, AUTOMOTIVE_DESIGN, LoadFile4, neutral import, manifold solid, native part, undo, 3D Interconnect, raw import, Check3, Diagnose, faults, diagnostic gaps]
+api: [ISldWorks.LoadFile4, ISldWorks.GetImportFileData, IModelDocExtension.SaveAs3, ISldWorks.QuitDoc, ISldWorks.GetUserPreferenceToggle, ISldWorks.SetUserPreferenceToggle, ISldWorks.GetUserPreferenceIntegerValue, ISldWorks.SetUserPreferenceIntegerValue, IPartDoc.GetBodies2, IBody2.Check3, IFaultEntity.Count, IBody2.Diagnose, IDiagnoseResult.GetGapsCount]
+language: [csharp-standalone]
 status: verified
-verified_on: SolidWorks 2026 SP0 with Kit 0.5.0 on one disposable AP214 export containing planar and cylindrical faces
+verified_on: SolidWorks 2026 SP0 with Kit 0.5.0 on one disposable AP214 export containing planar and cylindrical faces; an unsaved compiled-C# import and inspection probe on SolidWorks 2024 SP5 (32.5.0), see evidence
 majors: [34]
-evidence: []
+evidence: [2026-12-07-files-06-import-standalone-step-part-csharp-standalone-32]
 recipe_status: null
 recipe_evidence: []
 superseded_by: null
@@ -44,3 +44,79 @@ After a worker interruption, recovery preserves any possibly residual document
 while ownership is uncertain, including visible and saved documents. The
 recovery report names the candidate and further worker jobs wait. The released
 `convert-step` folder scanner retains its dry-run behavior.
+
+
+## Inspect a fresh native import in memory
+
+A compiled-C# probe on SolidWorks 2024 SP5 (32.5.0) used
+`ISldWorks.GetImportFileData(file)` and
+`ISldWorks.LoadFile4(file, "r", data, ref err)` for fresh imports of closed
+STEP files, with `err` initialized to zero. It required a document and
+`err == 0`. It closed only the imported document and left no native part file.
+This is evidence for the import and inspection calls. The packaged conversion
+script has its own evidence above.
+
+### Application preferences used in the probe
+
+Read the current value through `ISldWorks.GetUserPreferenceToggle` or
+`ISldWorks.GetUserPreferenceIntegerValue`. Save it before setting the test
+value with the corresponding setter. Read back each requested value before
+importing and abort if one differs. These preferences are application-wide.
+Use an isolated import session so another job does not read or change them. In `finally`, close the document opened by
+the probe, then restore both preference sets even if closing throws. Read
+them back after cleanup to confirm restoration.
+
+| Preference enum family | Member | Value used |
+|---|---|---|
+| Toggle | `swMultiCAD_Enable3DInterconnect` | `false` |
+| Toggle | `swImportSolidSurface` | `true` |
+| Toggle | `swImportNeutral_SolidandSurface` | `true` |
+| Integer | `swCreateBodyFromSurfacesOption` | `0` |
+| Integer | `swImportUnitPreference` | `0` |
+| Toggle | `swImportNeutralAnalyticalConversion` | `false` |
+| Integer | `swImportNeutral_KnitOption` | `0` |
+| Integer | `swImportNeutralUnits` | `0` |
+| Toggle | `swImportAutoRunImportDiagnostics` | `false` |
+| Toggle | `swImportAutoRunImportDiagnosticsPersist` | `true` |
+| Toggle | `swImportNeutralRunDiagnostics` | `false` |
+| Integer | `swImportCheckAndRepair` | `0` |
+
+The values above describe the tested combination. They establish that these
+preferences could be set and restored on this revision. The run did not vary each
+preference independently. The probe disabled automatic diagnostics and
+repair controls for import, then queried the body explicitly.
+
+### Read the imported topology and diagnostic counts
+
+The readback used these calls from the C# probe. `doc` is the model returned
+by `LoadFile4` and `log` is the probe's result dictionary.
+
+```csharp
+var part = (SolidWorks.Interop.sldworks.PartDoc)doc;
+ var solids = (object[])part.GetBodies2(0,false) ?? new object[0];
+ var sheets = (object[])part.GetBodies2(1,false) ?? new object[0];
+ log["solid_bodies"]=solids.Length; log["surface_bodies"]=sheets.Length;
+ if(solids.Length!=1) throw new System.Exception("Expected one solid before cutting");
+ var body=(SolidWorks.Interop.sldworks.Body2)solids[0];
+ log["faces"]=body.GetFaceCount(); log["edges"]=body.GetEdgeCount();
+var faults=body.Check3; log["body_faults"]=faults.Count;
+```
+
+`IPartDoc.GetBodies2` with type 0 reads solids and type 1 reads sheet bodies.
+Passing `false` includes hidden bodies. `IBody2.Check3` is a C# property
+returning an `IFaultEntity`; read its `Count`. Call
+`IBody2.Diagnose()` to get `IDiagnoseResult` and read `GetGapsCount()`.
+The counts are separate observations. Require the expected solid and sheet
+counts explicitly for a single-solid import check.
+
+### Evidence
+
+On a clean curved single-solid STEP, the API returned one solid, zero sheets,
+seven faces and 13 edges. Both curved test solids reported zero faults and zero
+diagnostic gaps. The application preferences matched their original values after cleanup. No known
+fault or gap was seeded. The probe did not establish equivalence to the UI's
+Strict check.
+
+- [Volume readback with GetMassProperties2](../reading/10-mass-properties-as-an-oracle.md#maximum-accuracy-volume-on-an-imported-part)
+- [Split an imported solid with a finite-width cut](../features/02-cut-extrude.md#split-an-imported-solid-with-a-mid-plane-cut)
+- [IFaultEntity (SolidWorks 2024 API Help)](https://help.solidworks.com/2024/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IFaultEntity.html)

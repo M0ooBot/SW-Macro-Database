@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-07-files-06-import-standalone-step-part-csharp-standalone-32",
+  "subject": "files-06-import-standalone-step-part",
+  "language": "csharp-standalone",
+  "swRevision": "32.5.0",
+  "major": 32,
+  "date": "2026-12-07",
+  "method": "probe",
+  "result": "pass",
+  "scope": "partial",
+  "observed": "Compiled C# probe on disposable closed STEP inputs. GetImportFileData and LoadFile4 with r returned a document and error 0; the curved test solid had one solid, zero sheets, seven faces and 13 edges. Check3.Count and Diagnose().GetGapsCount() returned 0 on both clean curved inputs. The twelve requested application preferences were read back before import and their original values were confirmed after closing the imported document. This verifies only the native import and API observations, not the packaged save and reopen workflow or defect detection."
+}

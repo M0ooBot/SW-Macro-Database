@@ -3,6 +3,10 @@
   "preamble": "Every SolidWorks API member used anywhere in this collection, what interface it\nlives on, and whether it has been observed working. Sorted by interface.\n\n**Verified** = run against a real SolidWorks and the result observed.\n**Unverified** = well-formed against the documented surface, never executed.\n\n\"SW 2026 (34.0.0)\" rows come from one probe run (20260914-180426, 33 of 33\nprobes passed) whose code and results are in\n[`code/python/gear_generator/probe/`](code/python/gear_generator/probe/harness.py).\nThey were written from the probe's `--ledger` output and then checked against\nthe probe code: a member a probe listed but never invoked is not marked\nverified. `FixComponent` was not invoked in that run; it was verified in the\nrerun 20260914-183429 (33 of 33 passed), whose results sit beside the first. See [connect/11](entries/connect/11-probe-an-api-member-on-a-live-session.md).\n\nRows marked \"dev runs 2026-09-15\" come from three later development runs of\nthe same probe on SolidWorks 2026 (revision 34.0.0): 20260915-015506,\n20260915-020933 and 20260915-022314, the last passing all 41 probes it ran.\nTheir excerpts are in\n[`probe-log-excerpts-20260915.txt`](code/python/gear_generator/probe/results/probe-log-excerpts-20260915.txt).\nAs before, a member a probe listed but never reached is left unverified.\n\nRows marked \"helical runs 2026-09-15\" come from two full runs of the same\nprobe on SolidWorks 2026 (revision 34.0.0): 20260915-002812, 43 of 43 probes\npassed, after helical and herringbone gears were added, and 20260915-023929,\n54 of 54, after internal, crossed and bevel gears. Their reports and JSON sit\nbeside the earlier results, with the user's documents and profile path\nreplaced by placeholders, and `latest.json` is now 20260915-023929.\n\nRows marked \"Airfoil Converter 2026-09-16\" come from that tool's lofting and\npolling work on SolidWorks 2026, from Python over pywin32: a loft built from\ncode reproduced the user's hand-made loft, its lofts were written to STEP and\nmeasured, and a stutter was traced to the poll. The evidence is in\n[features/12](entries/features/12-guided-loft.md),\n[surfacing/03](entries/surfacing/03-how-a-loft-fills-between-profiles.md),\n[files/04](entries/files/04-export-a-body-to-step.md) and\n[reading/11](entries/reading/11-cheap-change-detection.md). A member that is\nin that code but whose result nobody recorded stays unverified; its tests run\nagainst a fake SolidWorks only.\n\nRows marked \"Airfoil Converter 2026-09-22\" come from a day of experiments on\nSolidWorks 2026 SP0.0 (revision 34.0.0), Windows, Python 3.13 with pywin32,\ndriving a save-as copy of a **real 397-feature part** (six lofts through about\n33 guide curves each, plus splits, inserts and mirrors). Fifty-two numbered\nexperiments, each with its log; the findings are written up in\n[curves/12](entries/curves/12-roll-the-tree-back-before-reloading.md),\n[surfacing/04](entries/surfacing/04-cap-a-refused-loft-into-a-solid.md),\n[reading/12](entries/reading/12-snapshot-suppression-before-you-suppress.md),\n[reading/13](entries/reading/13-measure-a-wall-between-two-bodies.md) and the\nupdates to [curves/06](entries/curves/06-composite-curve.md),\n[curves/08](entries/curves/08-rebuild-once-at-the-end.md) and\n[surfacing/03](entries/surfacing/03-how-a-loft-fills-between-profiles.md). They\nwere carried into the Airfoil Converter's v1.6 and v1.7 releases (commits\nf63df5d, 0db0d66, 8566952, a2c1914, 1bdec01, 7caf687, 8555d5f). A member that\nwas tried and refused is recorded as refused rather than left out.\n\nRows marked \"SW 2024 (32.5.0), 2026-10-01\" come from one session on SolidWorks 2024 SP5 (revision\n32.5.0), Windows Python 3.13 with pywin32 launched from WSL, attached through\nthe ROT moniker, reading a user's open parts and removing one appearance. The\nevidence is in\n[appearance/01](entries/appearance/01-read-and-remove-a-part-appearance.md).\nA member found to exist with `GetIDsOfNames` but never run is unverified.\n\nRows marked \"tier 7/8 2026-11-13/14\" come from the Gear-Generator probe's tiers 7 and 8 and\nits end-to-end checks, run on SolidWorks 2026 (revisions 34.0.0 and 34.1.1) and\nSolidWorks 2024 SP5 (32.5.0) on 2026-11-13 and 2026-11-14, Python over pywin32\nlate binding: a skeleton part with an assembly of fixed components, which\nrebuild marks what modified, and gear trains mated so they turn. The evidence is\nin [assemblies/10](entries/assemblies/10-mate-a-gear-train-that-turns.md),\n[assemblies/11](entries/assemblies/11-change-a-mated-gear-train.md),\n[assemblies/12](entries/assemblies/12-rebuild-scope-and-the-save-flag.md),\n[reading/16](entries/reading/16-measure-between-two-selections.md) and the\nadditions to assemblies/01, 02, 05, 06 and documents/02. The decisive runs are\n2026 34.1.1 full run 20261114-081921 and runs 20261114-095421 and\n20261114-105135, and 2024 SP5 runs 20261114-071324, 20261114-073328,\n20261114-102300 and 20261114-111150, each in a SolidWorks\nstarted fresh for it; an earlier 2024 run (20261114-040636) that shared its\nsession with an assembly SolidWorks could not close is superseded by them. The\nresult files stay in the Gear-Generator repository.\n\nRows marked \"SW 2024 (32.5.0), 2026-11-16\" come from one session on SolidWorks 2024 SP5\n(revision 32.5.0) on 2026-11-15 and 2026-11-16, Windows Python 3.13 with pywin32\nlate binding launched from WSL, editing and checking assemblies a person had\nbuilt: a planetary gearbox with sliding dog-clutch sleeves in four\nconfigurations, a bevel differential with a locking collar in three, and a top\nassembly holding such sub-assemblies, flexible. The evidence is in\n[assemblies/16](entries/assemblies/16-free-a-rotation-without-moving-anything.md),\n[assemblies/17](entries/assemblies/17-turn-a-mechanism-with-a-temporary-drive.md),\n[assemblies/18](entries/assemblies/18-flexible-sub-assemblies.md) and the\nadditions to assemblies/01, 02, 03, 05, 09, 10, 12 and 13, features/02 and\nconnect/10. Its scripts and their output are not kept in this repo; the\nentries quote them.\n\nRows marked \"Plane-Builder probes 2026-11-03\" come from one night of probe runs\non SolidWorks 2026 SP0.0 (revision 34.0.0), Windows Python 3.13 with pywin32\ndriven from WSL, building a fuselage-like part from imported curves. Each row\nnames the result record that showed it (`p10_boundary-…`, `p9_creases-…` and so\non: the probe and its timestamp). Two records whose outcome was later corrected,\n`p10c_modify-20261103-040947` and `-041533`, are not cited. The evidence is in\n[surfacing/06](entries/surfacing/06-boundary-surface-from-code.md) and the\nentries it links.\n",
   "sections": [
     {
+      "title": "IBody2 (body diagnostics)",
+      "note": null
+    },
+    {
       "title": "ISldWorks (the application)",
       "note": null
     },
@@ -955,6 +959,54 @@
       ],
       "evidence": [
         "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34"
+      ]
+    },
+    {
+      "section": "ISldWorks (the application)",
+      "interface": "ISldWorks",
+      "members": [
+        "ISldWorks.LoadFile4",
+        "ISldWorks.GetImportFileData"
+      ],
+      "form": "`LoadFile4(path, \"r\", GetImportFileData(path), ref err)`, compiled C# on closed STEP",
+      "purpose": "With the tested native import preferences, loaded a curved closed STEP as one solid and no sheets. See [files/06](entries/files/06-import-standalone-step-part.md#inspect-a-fresh-native-import-in-memory).",
+      "on": null,
+      "status": "verified",
+      "note": "Verified on clean import probe, SW 2024 SP5 (32.5.0), 2026-12-07",
+      "provenance": "2026-12-07",
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": [
+        "2026-12-07-files-06-import-standalone-step-part-csharp-standalone-32"
+      ]
+    },
+    {
+      "section": "ISldWorks (the application)",
+      "interface": "ISldWorks",
+      "members": [
+        "ISldWorks.GetUserPreferenceToggle",
+        "ISldWorks.SetUserPreferenceToggle",
+        "ISldWorks.GetUserPreferenceIntegerValue",
+        "ISldWorks.SetUserPreferenceIntegerValue"
+      ],
+      "form": "`GetUserPreferenceToggle` / `SetUserPreferenceToggle`; `GetUserPreferenceIntegerValue` / `SetUserPreferenceIntegerValue` for native STEP",
+      "purpose": "Read, set, and read back the 12 application preferences, then restored the original values and verified restoration after closing the import. See [files/06](entries/files/06-import-standalone-step-part.md#application-preferences-used-in-the-probe).",
+      "on": null,
+      "status": "verified",
+      "note": "Verified on clean import probe, SW 2024 SP5 (32.5.0), 2026-12-07",
+      "provenance": "2026-12-07",
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": [
+        "2026-12-07-files-06-import-standalone-step-part-csharp-standalone-32"
       ]
     },
     {
@@ -2994,6 +3046,28 @@
       "evidence": []
     },
     {
+      "section": "IModelDocExtension",
+      "interface": "IModelDocExtension",
+      "members": [
+        "IModelDocExtension.GetMassProperties2"
+      ],
+      "form": "`GetMassProperties2(2, out status, false)`",
+      "purpose": "Read whole-part volume from index 3 in m³ at maximum API accuracy. Clean curved imported solid returned status 0. See [reading/10](entries/reading/10-mass-properties-as-an-oracle.md#maximum-accuracy-volume-on-an-imported-part).",
+      "on": null,
+      "status": "verified",
+      "note": "Verified on clean import probe, SW 2024 SP5 (32.5.0), 2026-12-07",
+      "provenance": "2026-12-07",
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": [
+        "2026-12-07-reading-10-mass-properties-as-an-oracle-csharp-standalone-32"
+      ]
+    },
+    {
       "section": "IConfigurationManager (from `IModelDoc2.ConfigurationManager`)",
       "interface": "IConfigurationManager",
       "members": [
@@ -4402,18 +4476,21 @@
         "IFeatureManager.FeatureCut4"
       ],
       "form": "`FeatureCut4(True, False, False, 6, 0, depth, 0, …)`",
-      "purpose": "Mid-plane cut (`swEndCondMidPlane` 6) from a sketch on an offset plane: `depth` is the whole width, centred on the sketch plane (16 mm about Z 13 gave Z 5–21) ([features/02](entries/features/02-cut-extrude.md#a-mid-plane-cut-from-an-offset-plane))",
+      "purpose": "Mid-plane cut (`swEndCondMidPlane` 6) from a sketch on an offset plane: `depth` is the whole width, centred on the sketch plane (16 mm about Z 13 gave Z 5–21) ([features/02](entries/features/02-cut-extrude.md#a-mid-plane-cut-from-an-offset-plane)); C# used a 2 mm slab to split a fresh imported solid into two bodies ([features/02](entries/features/02-cut-extrude.md#split-an-imported-solid-with-a-mid-plane-cut))",
       "on": null,
       "status": "verified",
-      "note": "Verified, SW 2024 (32.5.0), 2026-11-16",
+      "note": "Verified, SW 2024 SP5 (32.5.0), 2026-11-16 (groove) and 2026-12-07 (split by cut)",
       "provenance": "2026-11-16",
       "languages": [
-        "pywin32"
+        "pywin32",
+        "csharp"
       ],
       "majors": [
         32
       ],
-      "evidence": []
+      "evidence": [
+        "2026-12-07-features-02-cut-extrude-csharp-standalone-32"
+      ]
     },
     {
       "section": "IFeatureManager (from `IModelDoc2.FeatureManager`)",
@@ -11542,6 +11619,31 @@
       ],
       "evidence": [
         "2026-11-28-reading-17-read-exact-b-spline-geometry-python-34"
+      ]
+    },
+    {
+      "section": "IBody2 (body diagnostics)",
+      "interface": "IBody2",
+      "members": [
+        "IBody2.Check3",
+        "IFaultEntity.Count",
+        "IBody2.Diagnose",
+        "IDiagnoseResult.GetGapsCount"
+      ],
+      "form": "`body.Check3.Count`; `body.Diagnose().GetGapsCount()`",
+      "purpose": "Both counts were zero on the clean imported solid. Known defects and equivalence to the UI Strict check were not tested. See [files/06](entries/files/06-import-standalone-step-part.md#read-the-imported-topology-and-diagnostic-counts).",
+      "on": null,
+      "status": "verified",
+      "note": "Verified on clean import probe, SW 2024 SP5 (32.5.0), 2026-12-07",
+      "provenance": "2026-12-07",
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": [
+        "2026-12-07-files-06-import-standalone-step-part-csharp-standalone-32"
       ]
     }
   ]
