@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-08-files-06-import-standalone-step-part-csharp-standalone-32-retained-part-export",
+  "subject": "files-06-import-standalone-step-part",
+  "language": "csharp-standalone",
+  "swRevision": "32.5.0",
+  "major": 32,
+  "date": "2026-12-08",
+  "method": "probe",
+  "scope": "partial",
+  "result": "pass",
+  "observed": "After the timeout, the continued SolidWorks 2024 SP5 session showed only the owned unsaved part from a byte-verified scratch source. SW-Agent vetoed a copy-export attempt with IModelDocExtension.SaveAs and Silent plus Copy when the unsaved part was omitted from targets (floor.save-writes-bystanders). Declaring that part as the target produced a new STEP in about two seconds with zero errors or warnings. Native readback found one solid and zero sheet bodies. Independent STEP readback found one valid solid and matching face and edge counts. CloseDoc closed only the declared disposable part. Four live values differed from independently corroborated pre-launch saved preferences. Those four preferences were restored from the saved profile and independently read back. A full pre-import live baseline was unavailable. Final Health found zero open documents and no issues."
+}

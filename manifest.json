@@ -3981,13 +3981,18 @@
         "Check3",
         "Diagnose",
         "faults",
-        "diagnostic gaps"
+        "diagnostic gaps",
+        "SW-Agent timeout",
+        "retained scratch part",
+        "floor.save-writes-bystanders"
       ],
       "api": [
         "ISldWorks.LoadFile4",
         "ISldWorks.GetImportFileData",
         "IModelDocExtension.SaveAs3",
+        "IModelDocExtension.SaveAs",
         "ISldWorks.QuitDoc",
+        "ISldWorks.CloseDoc",
         "ISldWorks.GetUserPreferenceToggle",
         "ISldWorks.SetUserPreferenceToggle",
         "ISldWorks.GetUserPreferenceIntegerValue",
@@ -4012,7 +4017,9 @@
       ],
       "evidence": [
         "2026-12-07-files-06-import-standalone-step-part-csharp-standalone-32",
-        "2026-12-07-files-06-import-standalone-step-part-csharp-standalone-32-face-edge"
+        "2026-12-07-files-06-import-standalone-step-part-csharp-standalone-32-face-edge",
+        "2026-12-08-files-06-import-standalone-step-part-csharp-standalone-32-worker-timeout",
+        "2026-12-08-files-06-import-standalone-step-part-csharp-standalone-32-retained-part-export"
       ],
       "recipe": null,
       "superseded_by": null
