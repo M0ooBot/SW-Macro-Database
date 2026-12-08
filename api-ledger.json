@@ -7892,6 +7892,28 @@
       "members": [
         "IAssemblyDoc.AddMate5"
       ],
+      "form": "`AddMate5(1, 2, False, …)` between a gear reference axis and a selected shaft's cylindrical face",
+      "purpose": "Mount a gear on an existing cylindrical face with rotation unlocked. Select the occurrence's axis and the recovered assembly-context face at mark 1. Return status 1 and mate error code 0 on both posts.",
+      "on": null,
+      "status": "verified",
+      "note": "Verified in C# on SolidWorks 2026 SP0 (34.0.0)",
+      "provenance": "SW-Agent live face attachment and motion test, 2026-12-08",
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-08-assemblies-10-selected-shaft-faces-csharp-34"
+      ]
+    },
+    {
+      "section": "IAssemblyDoc (an assembly's document, late-bound)",
+      "interface": "IAssemblyDoc",
+      "members": [
+        "IAssemblyDoc.AddMate5"
+      ],
       "form": "`AddMate5` status on 2026",
       "purpose": "1 solved; 0 refused; **5 over-defined, the mate made anyway** (as on 2024)",
       "on": null,

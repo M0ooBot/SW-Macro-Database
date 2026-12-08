@@ -244,6 +244,38 @@ def select_by_corresponding(asm, component, feature_name, append, mark=1):
     return bool(call(entity, "Select4", append, data))
 ```
 
+### Mounting gears on selected cylindrical faces
+
+On SolidWorks 2026 SP0 (34.0.0), two selected cylindrical faces on a fixed
+part served as the shaft references. Read each selection with
+`ISelectionMgr.GetSelectedObject6` and save its face reference with
+`IModelDocExtension.GetPersistReference3` on the assembly before switching
+documents. Resolve each reference with the same assembly's
+`GetObjectByPersistReference3`. Both resolved as `IEntity` and could be
+selected for mates after the new gear occurrences were inserted.
+
+Select `Gear Axis` from the gear occurrence with `IFeature.Select2` at mark 1.
+Append the recovered cylindrical face using `IEntity.Select4` and select
+data with `Mark = 1`. `IAssemblyDoc.AddMate5` accepted `swMateCONCENTRIC`
+(type 1), closest alignment (2) and unlocked rotation for this axis-to-face
+selection. Use the gear origin and a plane for the separate axial distance
+mate as above. The test set the gear origins 0.020 m from the assembly Front
+Plane before mating and read back the same positions afterwards. The two
+concentric mates had error code 0 and unlocked rotation.
+
+The external spur pair used 32 and 128 teeth at 0.080 m centre distance.
+The gear mate read back 128 and 32 with opposite rotation. A temporary
+angle mate drove the larger gear by +10 degrees and the pinion turned by
+−40 degrees. There were zero interferences at the starting position and at
+five sampled positions. The drive mate was removed and both starting
+transforms were restored. [Motion and mate evidence](../../evidence/2026-12-08-assemblies-10-selected-shaft-faces-csharp-34.json)
+
+Declare the saved gear inputs when submitting an SW-Agent assembly edit.
+In the test, submitting only the assembly as the target allowed SolidWorks
+to create the components and mates, but SW-Agent rejected the new saved
+occurrences during verification and retained them. Read the assembly before
+retrying an edit with that outcome. [Verification failure evidence](../../evidence/2026-12-08-assemblies-10-undeclared-gear-inputs-csharp-34.json)
+
 ### A gear mate
 
 With the first gear's `Gear Axis` selected, then the second's, both at mark 1:

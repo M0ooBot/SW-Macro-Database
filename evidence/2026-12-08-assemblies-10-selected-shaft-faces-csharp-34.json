@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-08-assemblies-10-selected-shaft-faces-csharp-34",
+  "subject": "assemblies-10-mate-a-gear-train-that-turns",
+  "language": "csharp",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-08",
+  "method": "contribution",
+  "scope": "partial",
+  "result": "pass",
+  "observed": "Two selected cylindrical faces on a fixed part survived a document switch as assembly-context persistent references. The recovered faces and the two gear reference axes formed two concentric mates with status 1, error 0 and unlocked rotation. Two axial mates held the gear origins 0.020 m from the front plane. The gear mate read 128 to 32 and opposed rotation. A temporary angle mate drove the gear by 10 degrees and the pinion by minus 40 degrees. The interference manager reported zero interferences at the starting pose and five sampled poses. The temporary mate was deleted and both starting poses were restored within 3e-17 maximum transform entry difference. SW-Agent verified the motion edit with no persistent assembly differences."
+}
