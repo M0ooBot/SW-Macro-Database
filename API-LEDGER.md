@@ -105,7 +105,8 @@ entries it links.
 
 | Member | Purpose | Status |
 |---|---|---|
-| `body.Check3.Count`; `body.Diagnose().GetGapsCount()` | Both counts were zero on the clean imported solid. Known defects and equivalence to the UI Strict check were not tested. See [files/06](entries/files/06-import-standalone-step-part.md#read-the-imported-topology-and-diagnostic-counts). | Verified on clean import probe, SW 2024 SP5 (32.5.0), 2026-12-07 |
+| `body.Check3.Count`; `body.Diagnose().GetGapsCount()` | Both counts were zero on the clean imported solid. Known defects and equivalence to the UI Stringent check were not tested. See [files/06](entries/files/06-import-standalone-step-part.md#read-the-imported-topology-and-diagnostic-counts). | Verified on clean import probe, SW 2024 SP5 (32.5.0), 2026-12-07 |
+| `body.GetFaces()` and `body.GetEdges()`, then `Check.Count` on each face and edge | Returned seven zero face fault counts and 13 zero edge fault counts on each of two clean imports. See [files/06](entries/files/06-import-standalone-step-part.md#check-each-imported-face-and-edge). | Verified on clean imports, SW 2024 SP5 (32.5.0), 2026-12-07 |
 
 ## ISldWorks (the application)
 

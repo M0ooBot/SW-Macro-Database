@@ -4,12 +4,12 @@ id: files-06-import-standalone-step-part
 title: Import a standalone AP214 STEP solid as a new native part
 answers: "How do I safely convert one supported STEP file to a closed SolidWorks part?"
 keywords: [STEP, AP214, AUTOMOTIVE_DESIGN, LoadFile4, neutral import, manifold solid, native part, undo, 3D Interconnect, raw import, Check3, Diagnose, faults, diagnostic gaps]
-api: [ISldWorks.LoadFile4, ISldWorks.GetImportFileData, IModelDocExtension.SaveAs3, ISldWorks.QuitDoc, ISldWorks.GetUserPreferenceToggle, ISldWorks.SetUserPreferenceToggle, ISldWorks.GetUserPreferenceIntegerValue, ISldWorks.SetUserPreferenceIntegerValue, IPartDoc.GetBodies2, IBody2.Check3, IFaultEntity.Count, IBody2.Diagnose, IDiagnoseResult.GetGapsCount]
+api: [ISldWorks.LoadFile4, ISldWorks.GetImportFileData, IModelDocExtension.SaveAs3, ISldWorks.QuitDoc, ISldWorks.GetUserPreferenceToggle, ISldWorks.SetUserPreferenceToggle, ISldWorks.GetUserPreferenceIntegerValue, ISldWorks.SetUserPreferenceIntegerValue, IPartDoc.GetBodies2, IBody2.Check3, IFaultEntity.Count, IBody2.Diagnose, IDiagnoseResult.GetGapsCount, IBody2.GetFaces, IBody2.GetEdges, IFace2.Check, IEdge.Check]
 language: [csharp-standalone]
 status: verified
 verified_on: SolidWorks 2026 SP0 with Kit 0.5.0 on one disposable AP214 export containing planar and cylindrical faces; an unsaved compiled-C# import and inspection probe on SolidWorks 2024 SP5 (32.5.0), see evidence
 majors: [34]
-evidence: [2026-12-07-files-06-import-standalone-step-part-csharp-standalone-32]
+evidence: [2026-12-07-files-06-import-standalone-step-part-csharp-standalone-32, 2026-12-07-files-06-import-standalone-step-part-csharp-standalone-32-face-edge]
 recipe_status: null
 recipe_evidence: []
 superseded_by: null
@@ -109,13 +109,32 @@ returning an `IFaultEntity`; read its `Count`. Call
 The counts are separate observations. Require the expected solid and sheet
 counts explicitly for a single-solid import check.
 
+### Check each imported face and edge
+
+The same SolidWorks version also exposed per-entity fault counts on two
+fresh imports. `IBody2.GetFaces` and `IBody2.GetEdges` provided the entities.
+Read `IFace2.Check` or `IEdge.Check` on each entity and inspect the returned
+`IFaultEntity.Count`.
+
+```csharp
+var faces=(object[])body.GetFaces();
+var edges=(object[])body.GetEdges();
+var fFaults=faces.Select(x=>((SolidWorks.Interop.sldworks.Face2)x).Check.Count).ToArray();
+var eFaults=edges.Select(x=>((SolidWorks.Interop.sldworks.Edge)x).Check.Count).ToArray();
+```
+
+Both imports returned seven face counts and 13 edge counts, all zero. These
+clean-input observations apply to the entity-level calls as well as the body
+checks. Equivalence to the UI's Stringent check and detection of seeded
+faults were outside the run.
+
 ### Evidence
 
 On a clean curved single-solid STEP, the API returned one solid, zero sheets,
 seven faces and 13 edges. Both curved test solids reported zero faults and zero
 diagnostic gaps. The application preferences matched their original values after cleanup. No known
 fault or gap was seeded. The probe did not establish equivalence to the UI's
-Strict check.
+Stringent check.
 
 - [Volume readback with GetMassProperties2](../reading/10-mass-properties-as-an-oracle.md#maximum-accuracy-volume-on-an-imported-part)
 - [Split an imported solid with a finite-width cut](../features/02-cut-extrude.md#split-an-imported-solid-with-a-mid-plane-cut)

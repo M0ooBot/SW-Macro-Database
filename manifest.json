@@ -3996,7 +3996,11 @@
         "IBody2.Check3",
         "IFaultEntity.Count",
         "IBody2.Diagnose",
-        "IDiagnoseResult.GetGapsCount"
+        "IDiagnoseResult.GetGapsCount",
+        "IBody2.GetFaces",
+        "IBody2.GetEdges",
+        "IFace2.Check",
+        "IEdge.Check"
       ],
       "language": [
         "csharp-standalone"
@@ -4007,7 +4011,8 @@
         34
       ],
       "evidence": [
-        "2026-12-07-files-06-import-standalone-step-part-csharp-standalone-32"
+        "2026-12-07-files-06-import-standalone-step-part-csharp-standalone-32",
+        "2026-12-07-files-06-import-standalone-step-part-csharp-standalone-32-face-edge"
       ],
       "recipe": null,
       "superseded_by": null
