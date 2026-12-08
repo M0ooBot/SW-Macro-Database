@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-08-assemblies-17-spur-drive-and-clearance-csharp-34",
+  "subject": "assemblies-17-turn-a-mechanism-with-a-temporary-drive",
+  "language": "csharp",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-08",
+  "method": "contribution",
+  "result": "pass",
+  "scope": "full",
+  "observed": "A verified SW-Agent live assembly edit exercised one single-configuration external spur pair. The two wheels were mounted directly to cylindrical posts on one fixed backplate with concentric mates and axial distance mates. An 18-tooth pinion rotated -20.000000 degrees when the 62-tooth wheel was driven +5.806452 degrees. All 12 turn increments returned dimension status 0 and no mate errors or positive-volume interferences. The initial position and restored position both had zero interferences. The temporary angle mate was deleted, both initial angular poses were restored within 1e-12 degrees, five permanent mates remained, and SW-Agent verified no net component or mate changes."
+}

@@ -10,8 +10,8 @@ status: verified
 verified_on: SolidWorks 2024 SP5 (32.5.0)
 majors: [32]
 evidence: []
-recipe_status: null
-recipe_evidence: []
+recipe_status: partly-verified
+recipe_evidence: [2026-12-08-assemblies-17-spur-drive-and-clearance-csharp-34]
 superseded_by: null
 ---
 
@@ -277,6 +277,14 @@ round 1 verify: all configurations match the record, no mate errors
 up to 1.82 in their `ArrayData` entries.) The relative-angle readings after the
 drags are from the record script, before and after them: `236.572769`,
 `287.861518`, `236.572769`, `91.741628` degrees, then `287.861518` four times.
+
+## C# check for an external spur pair
+
+The [SW-Agent recipe](17-turn-a-mechanism-with-a-temporary-drive.csx) uses the temporary-angle method to check the ratio, direction and tooth clearance at 12 positions over one tooth pitch. The example has one active configuration, a fixed backplate and two gears that turn about assembly Z. It takes the exact open-document paths of the 18-tooth pinion and 62-tooth wheel as `driver` and `driven`. Both have a `Right Plane`, as does the backplate. The 62-tooth wheel starts at half a tooth pitch and serves as the test input so the drive starts at a nonzero plane angle.
+
+The temporary angle mate drives the solver through `IDimension.SetSystemValue3` in radians. `IComponent2.Transform2` gives the measured rotations in degrees, and `IInterferenceDetectionMgr.GetInterferences` supplies intersection volumes converted from m³ to mm³. After the sweep the recipe removes the test mate and restores both captured transforms.
+
+On SolidWorks 2026 SP0 (34.0.0), a 5.806452° turn of the 62-tooth wheel produced a −20.000000° turn of the pinion. SolidWorks reported zero positive-volume interferences and zero mate errors at every sampled position. SW-Agent verified that both gear poses and the five permanent mates were restored. This run covered a single configuration. The multi-configuration restore is covered by the Python procedure above.
 
 ## See also
 
