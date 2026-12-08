@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-07-reading-10-mass-properties-as-an-oracle-csharp-standalone-32",
+  "subject": "reading-10-mass-properties-as-an-oracle",
+  "language": "csharp-standalone",
+  "swRevision": "32.5.0",
+  "major": 32,
+  "date": "2026-12-07",
+  "method": "probe",
+  "result": "pass",
+  "scope": "partial",
+  "observed": "Compiled C# probe called IModelDocExtension.GetMassProperties2 with Accuracy=2 and UseSelected=false. The curved native-import solid returned status 0 and approximately 496854 mm3 after conversion from cubic metres. The volume comparison used an OCCT readback of approximately 496757 mm3 for the same input. This run did not retest CreateMassProperty or the packaged recipe."
+}

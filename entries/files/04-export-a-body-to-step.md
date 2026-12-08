@@ -238,6 +238,8 @@ The recipe writes the approved standalone part to the specified STEP leaf as AP2
 
 ## See also
 
+- [Export a retained scratch part after a STEP import timeout](06-import-standalone-step-part.md#recover-an-owned-scratch-import-after-an-unrestricted-worker-timeout)
+
 - [files/06 — Export a loaded solid part as binary STL](06-export-loaded-solid-part-to-stl.md)
 - [files/07 — Export a part to STL with SolidWorks' own translator](07-export-a-part-to-stl-natively.md) — the same `SaveAs3` writes STEP from the document but STL from the active one
 - [files/01 — Batch-convert STEP](01-batch-convert-step.md) — STEP in, and the same `SaveAs` with error codes

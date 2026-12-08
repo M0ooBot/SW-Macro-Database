@@ -3049,21 +3049,31 @@
         "cut from an offset plane",
         "relief groove",
         "internal groove",
-        "cut a sliver returns None"
+        "cut a sliver returns None",
+        "split imported STEP",
+        "signed offset",
+        "two solids"
       ],
       "api": [
-        "IFeatureManager.FeatureCut4"
+        "IFeatureManager.FeatureCut4",
+        "IFeatureManager.InsertRefPlane",
+        "IRefPlane.Transform",
+        "IPartDoc.GetBodies2",
+        "IBody2.GetMassProperties"
       ],
       "language": [
-        "python"
+        "python",
+        "csharp-standalone"
       ],
       "status": "verified",
-      "verified_on": "SolidWorks 2026 (revision 34.0.0); a mid-plane cut from an offset plane on SolidWorks 2024 SP5 (32.5.0)",
+      "verified_on": "SolidWorks 2026 (revision 34.0.0); a mid-plane cut from an offset plane on SolidWorks 2024 SP5 (32.5.0), with a separate compiled-C# split probe",
       "majors": [
         32,
         34
       ],
-      "evidence": [],
+      "evidence": [
+        "2026-12-07-features-02-cut-extrude-csharp-standalone-32"
+      ],
       "recipe": null,
       "superseded_by": null
     },
@@ -3965,21 +3975,52 @@
         "neutral import",
         "manifold solid",
         "native part",
-        "undo"
+        "undo",
+        "3D Interconnect",
+        "raw import",
+        "Check3",
+        "Diagnose",
+        "faults",
+        "diagnostic gaps",
+        "SW-Agent timeout",
+        "retained scratch part",
+        "floor.save-writes-bystanders"
       ],
       "api": [
         "ISldWorks.LoadFile4",
         "ISldWorks.GetImportFileData",
         "IModelDocExtension.SaveAs3",
-        "ISldWorks.QuitDoc"
+        "IModelDocExtension.SaveAs",
+        "ISldWorks.QuitDoc",
+        "ISldWorks.CloseDoc",
+        "ISldWorks.GetUserPreferenceToggle",
+        "ISldWorks.SetUserPreferenceToggle",
+        "ISldWorks.GetUserPreferenceIntegerValue",
+        "ISldWorks.SetUserPreferenceIntegerValue",
+        "IPartDoc.GetBodies2",
+        "IBody2.Check3",
+        "IFaultEntity.Count",
+        "IBody2.Diagnose",
+        "IDiagnoseResult.GetGapsCount",
+        "IBody2.GetFaces",
+        "IBody2.GetEdges",
+        "IFace2.Check",
+        "IEdge.Check"
       ],
-      "language": [],
+      "language": [
+        "csharp-standalone"
+      ],
       "status": "verified",
-      "verified_on": "SolidWorks 2026 SP0 with Kit 0.5.0 on one disposable AP214 export containing planar and cylindrical faces",
+      "verified_on": "SolidWorks 2026 SP0 with Kit 0.5.0 on one disposable AP214 export containing planar and cylindrical faces; an unsaved compiled-C# import and inspection probe on SolidWorks 2024 SP5 (32.5.0), see evidence",
       "majors": [
         34
       ],
-      "evidence": [],
+      "evidence": [
+        "2026-12-07-files-06-import-standalone-step-part-csharp-standalone-32",
+        "2026-12-07-files-06-import-standalone-step-part-csharp-standalone-32-face-edge",
+        "2026-12-08-files-06-import-standalone-step-part-csharp-standalone-32-worker-timeout",
+        "2026-12-08-files-06-import-standalone-step-part-csharp-standalone-32-retained-part-export"
+      ],
       "recipe": null,
       "superseded_by": null
     },
@@ -4375,6 +4416,8 @@
       "answers": "How do I check from code that a feature actually changed the solid the way I intended?",
       "keywords": [
         "CreateMassProperty",
+        "GetMassProperties2",
+        "maximum accuracy",
         "mass property",
         "Volume",
         "cubic metres",
@@ -4397,17 +4440,21 @@
         "IModelDocExtension.CreateMassProperty",
         "IMassProperty.Volume",
         "IMassProperty.CenterOfMass",
-        "IModelDoc2.ForceRebuild3"
+        "IModelDoc2.ForceRebuild3",
+        "IModelDocExtension.GetMassProperties2"
       ],
       "language": [
-        "python"
+        "python",
+        "csharp-standalone"
       ],
       "status": "verified",
-      "verified_on": "SolidWorks 2026 (revision 34.0.0)",
+      "verified_on": "SolidWorks 2026 (revision 34.0.0); compiled-C# GetMassProperties2 probe on SolidWorks 2024 SP5 (32.5.0)",
       "majors": [
         34
       ],
-      "evidence": [],
+      "evidence": [
+        "2026-12-07-reading-10-mass-properties-as-an-oracle-csharp-standalone-32"
+      ],
       "recipe": {
         "path": "entries/reading/10-mass-properties-as-an-oracle.csx",
         "status": "verified",

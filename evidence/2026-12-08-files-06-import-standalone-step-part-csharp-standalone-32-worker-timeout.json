@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-08-files-06-import-standalone-step-part-csharp-standalone-32-worker-timeout",
+  "subject": "files-06-import-standalone-step-part",
+  "language": "csharp-standalone",
+  "swRevision": "32.5.0",
+  "major": 32,
+  "date": "2026-12-08",
+  "method": "probe",
+  "scope": "partial",
+  "result": "fail",
+  "observed": "In an empty SolidWorks 2024 SP5 session, a compiled SW-Agent unrestricted snippet combined native STEP import, diagnostics, export, and cleanup. SW-Agent stopped its worker after 240 seconds. The SolidWorks process stayed attached and reported healthy after recovery. The opened unsaved scratch part was the sole document and no STEP output existed. The timed-out snippet returned neither its preference baseline nor a restoration receipt. The blocking member was not identified."
+}

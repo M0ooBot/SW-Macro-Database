@@ -101,6 +101,13 @@ on: the probe and its timestamp). Two records whose outcome was later corrected,
 [surfacing/06](entries/surfacing/06-boundary-surface-from-code.md) and the
 entries it links.
 
+## IBody2 (body diagnostics)
+
+| Member | Purpose | Status |
+|---|---|---|
+| `body.Check3.Count`; `body.Diagnose().GetGapsCount()` | Both counts were zero on the clean imported solid. Known defects and equivalence to the UI Stringent check were not tested. See [files/06](entries/files/06-import-standalone-step-part.md#read-the-imported-topology-and-diagnostic-counts). | Verified on clean import probe, SW 2024 SP5 (32.5.0), 2026-12-07 |
+| `body.GetFaces()` and `body.GetEdges()`, then `Check.Count` on each face and edge | Returned seven zero face fault counts and 13 zero edge fault counts on each of two clean imports. See [files/06](entries/files/06-import-standalone-step-part.md#check-each-imported-face-and-edge). | Verified on clean imports, SW 2024 SP5 (32.5.0), 2026-12-07 |
+
 ## ISldWorks (the application)
 
 | Member | Purpose | Status |
@@ -145,6 +152,8 @@ entries it links.
 | `LoadFile4(path, "r", Nothing, err)` from pywin32 | Made the part, then **never returned** (late- and early-bound, three times); the next `LoadFile4` after an abandoned one answered error 1 and SolidWorks crashed (GOTCHAS §130) | Observed three times, SW 2026 SP1.1 (34.1.1), 2026-11-30 |
 | `GetImportFileData(path)`, then `MapConfigurationData = false` | For a `.step` path returned an `IImportStepData` (`ImportStepData` in C#); passed on to `LoadFile4` as its import data | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
 | `GetProcessID()` | SolidWorks' Windows process id; matched the running process | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
+| `LoadFile4(path, "r", GetImportFileData(path), ref err)`, compiled C# on closed STEP | With the tested native import preferences, loaded a curved closed STEP as one solid and no sheets. See [files/06](entries/files/06-import-standalone-step-part.md#inspect-a-fresh-native-import-in-memory). | Verified on clean import probe, SW 2024 SP5 (32.5.0), 2026-12-07 |
+| `GetUserPreferenceToggle` / `SetUserPreferenceToggle`; `GetUserPreferenceIntegerValue` / `SetUserPreferenceIntegerValue` for native STEP | Read, set, and read back the 12 application preferences, then restored the original values and verified restoration after closing the import. See [files/06](entries/files/06-import-standalone-step-part.md#application-preferences-used-in-the-probe). | Verified on clean import probe, SW 2024 SP5 (32.5.0), 2026-12-07 |
 
 ## IModelDoc2 (a part, assembly or drawing)
 
@@ -266,6 +275,7 @@ entries it links.
 | `GetVersionHistory` | Raised `<unknown>.GetVersionHistory` through late binding; not pursued | Verified not to work that way, SW 2026 (34.1.1), tier 7/8 2026-11-13/14 |
 | `SaveAs3(path, 0, 1 \| 2, null, null, out, out)` | Silent **copy**: wrote the file; the open source stayed open and unmodified; the copy then opened with `OpenDoc7` | Verified, SW 2024 (32.5.0), 2026-11-16 |
 | `GetWhatsWrong(out, out, out)` on a top assembly | Listed a sub-assembly **component** (`GetTypeName2` `"Reference"`, or a flexible sub-assembly) at code 51, warning `True`, with no mate in error (GOTCHAS §124) | Verified, SW 2024 (32.5.0), 2026-11-16 |
+| `GetMassProperties2(2, out status, false)` | Read whole-part volume from index 3 in m³ at maximum API accuracy. Clean curved imported solid returned status 0. See [reading/10](entries/reading/10-mass-properties-as-an-oracle.md#maximum-accuracy-volume-on-an-imported-part). | Verified on clean import probe, SW 2024 SP5 (32.5.0), 2026-12-07 |
 
 ## IConfigurationManager (from `IModelDoc2.ConfigurationManager`)
 
@@ -373,7 +383,7 @@ entries it links.
 | `InsertProtrusionBlend2` (18 arguments) | Also: **a refused solid returns `Nothing` with no feature, no error and no dialog**, after 7–9.5 s. On one wing it refused at 1.30–1.40 mm of inward offset and built at 1.25 and 1.45–1.60, from the same code; one guide curve was responsible ([surfacing/03](entries/surfacing/03-how-a-loft-fills-between-profiles.md)) | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-22 |
 | `FeatureCut3` | Listed by the probe, never called | Unverified |
 | `FeatureCircularPattern4` | Listed by the probe, never called | Unverified |
-| `FeatureCut4(True, False, False, 6, 0, depth, 0, …)` | Mid-plane cut (`swEndCondMidPlane` 6) from a sketch on an offset plane: `depth` is the whole width, centred on the sketch plane (16 mm about Z 13 gave Z 5–21) ([features/02](entries/features/02-cut-extrude.md#a-mid-plane-cut-from-an-offset-plane)) | Verified, SW 2024 (32.5.0), 2026-11-16 |
+| `FeatureCut4(True, False, False, 6, 0, depth, 0, …)` | Mid-plane cut (`swEndCondMidPlane` 6) from a sketch on an offset plane: `depth` is the whole width, centred on the sketch plane (16 mm about Z 13 gave Z 5–21) ([features/02](entries/features/02-cut-extrude.md#a-mid-plane-cut-from-an-offset-plane)); C# used a 2 mm slab to split a fresh imported solid into two bodies ([features/02](entries/features/02-cut-extrude.md#split-an-imported-solid-with-a-mid-plane-cut)) | Verified, SW 2024 SP5 (32.5.0), 2026-11-16 (groove) and 2026-12-07 (split by cut) |
 | `FeatureCut4(False, False, False, 9, 9, …)` skimming an existing hole | An 8 mm circle in a 7.9375 mm bore: returned `None`, nothing cut | Verified not to cut, SW 2024 (32.5.0), 2026-11-15 |
 | `InsertReferencePoint(swRefPointAlongCurve, swRefPointAlongCurvePercentage, 50, 1)` on a selected edge | A `RefPoint` at 50 % of the edge's arc length. **The value is percent**: `0.5` made a point at 0.5 % without complaint (GOTCHAS §132) | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
 
