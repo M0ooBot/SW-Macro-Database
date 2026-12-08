@@ -2001,6 +2001,53 @@
         "all"
       ],
       "path": "gotchas/147-a-loft-without-guide-curves-does-not-reliably.md"
+    },
+    {
+      "number": 148,
+      "id": "G148",
+      "title": "Breaking external references leaves them listed; the status changes, not the count",
+      "always": false,
+      "members": [
+        "IModelDoc2.BreakAllExternalReferences",
+        "IModelDocExtension.ListExternalFileReferencesCount",
+        "IModelDocExtension.ListExternalFileReferences",
+        "IModelDocExtension.BreakAllExternalFileReferences2",
+        "IModelDoc2.LockAllExternalReferences"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/148-breaking-external-references-leaves-them-listed.md"
+    },
+    {
+      "number": 149,
+      "id": "G149",
+      "title": "Pack and Go from the API mirrors the whole source path when a document lies outside the assembly's folder",
+      "always": false,
+      "members": [
+        "IPackAndGo.FlattenToSingleFolder",
+        "IPackAndGo.SetSaveToName",
+        "IPackAndGo.SetDocumentSaveToNames",
+        "IModelDocExtension.SavePackAndGo"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/149-pack-and-go-from-the-api-mirrors-the-whole-source.md"
+    },
+    {
+      "number": 150,
+      "id": "G150",
+      "title": "A file saved by a newer SolidWorks fails OpenDoc6 with 8192, and VersionHistory finds such files without opening them",
+      "always": false,
+      "members": [
+        "ISldWorks.OpenDoc6",
+        "ISldWorks.VersionHistory"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/150-a-file-saved-by-a-newer-solidworks-fails-opendoc6.md"
     }
   ]
 }

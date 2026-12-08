@@ -121,7 +121,7 @@ entries it links.
 | `SetUserPreferenceToggle` / `SetUserPreferenceIntegerValue` | Set import and other options from code | Verified, SW 2026 SP1.1 |
 | `GetUserPreferenceIntegerValue(pref)` | Read an integer option before changing it, so it can be restored. Used by the `convert-step` script. Read `75` `swStepAP` as **203** (AP203) and `142` `swStepExportPreference` as **0** on the installation tested | Verified, SW 2026 (34.1.1), 2026-11-27 |
 | `GetConfigurationNames(path)` | Configuration names of a **closed** file. The `IModelDoc2` member of the same name reads an open one | Verified, SW 2026 SP1.1 |
-| `VersionHistory(path)` | Saved-version list of a **closed** file, `11000[2018/134] \| 14000[2021/85]` | Verified, SW 2026 SP1.1 |
+| `VersionHistory(path)` | Saved-version list of a **closed** file, `11000[2018/134] \| 14000[2021/85]`. A file last saved by SW 2024 SP5 ended `17000[2024/282]`, one saved by SW 2026 (34.0.0) `19000[2025/260]` (GOTCHAS §150) | Verified, SW 2026 SP1.1 and SW 2024 SP5 (32.5.0) |
 | `GetLatestSupportedFileVersion` | File version this instance writes. Not the `RevisionNumber` major | Verified, SW 2026 SP1.1 |
 | `GetDocumentTemplate(type, "", 0, 0, 0)` | Default template path; 1 part, 2 assembly. **Returned the 2025 folder's inch template on a 2026 session** | Verified, SW 2026 (34.0.0) |
 | `GetUserPreferenceStringValue(8 / 9)` | Default part / assembly template; same paths as above | Verified, SW 2026 (34.0.0) |
@@ -145,6 +145,7 @@ entries it links.
 | `LoadFile4(path, "r", Nothing, err)` from pywin32 | Made the part, then **never returned** (late- and early-bound, three times); the next `LoadFile4` after an abandoned one answered error 1 and SolidWorks crashed (GOTCHAS §130) | Observed three times, SW 2026 SP1.1 (34.1.1), 2026-11-30 |
 | `GetImportFileData(path)`, then `MapConfigurationData = false` | For a `.step` path returned an `IImportStepData` (`ImportStepData` in C#); passed on to `LoadFile4` as its import data | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
 | `GetProcessID()` | SolidWorks' Windows process id; matched the running process | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
+| `OpenDoc6(path, 2, 1, "", out errors, out warnings)` on a file last saved by a newer major | Returned nothing, errors **8192**, warnings 0, for an assembly last saved by SW 2026 (34.0.0) opened from SW 2024 SP5. `VersionHistory` names the saving version (GOTCHAS §150) | Verified, SW 2024 SP5 (32.5.0), 2026-12-08 |
 
 ## IModelDoc2 (a part, assembly or drawing)
 
@@ -217,6 +218,8 @@ entries it links.
 | `IsOpenedReadOnly` | Whether the document was opened read-only; `True` after `OpenDoc6` with option `2`. Read through a helper that calls the member only if it is callable, so whether late binding exposes it as a property get was not checked (GOTCHAS §5 predicts one) | Verified, SW 2026 (34.1.1), 2026-11-27 |
 | `ShowNamedView2("*Isometric", 7)` then `ViewZoomtofit2()` | Turn the active part's window to the isometric view and fit the model to it; `7` = `swIsometricView`. Neither raised; the view was not read back | Verified, SW 2026 (34.1.1), 2026-11-27 |
 | `InsertOffsetSurface(0.0, false)` on one selected face | Distance-0 offset surface, an `OffsetRefSurface` feature with one sheet body; carries the face's user face ID (GOTCHAS §129) | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
+| `BreakAllExternalReferences()` | Break every external reference of the document. The references stay listed and `ListExternalFileReferencesCount` does not drop; the status entries changed from 4 or 3 to 0 (GOTCHAS §148) | Partly verified, SW 2024 SP5 (32.5.0), 2026-12-08: status changed, count did not |
+| `LockAllExternalReferences()` | Lock every external reference. On references already at status 0 it changed nothing (GOTCHAS §148) | Partly verified, SW 2024 SP5 (32.5.0), 2026-12-08: only tried on references already at status 0 |
 
 ## IModelDocExtension
 
@@ -234,7 +237,7 @@ entries it links.
 | `GetObjectByPersistReference3(ref, out)` | Resolve that handle back. Needs a by-ref out parameter | Verified, SW 2026 |
 | `SaveAs(path, version, options, exportData, ByRef err, ByRef warn)` | Save under a new name, with an error and a warning code back. Prefer over `SaveAs3` | Verified, SW 2026 SP1.1 |
 | `SaveAs(path.STEP, 0, 1 \| 2, null, out, out)` | Export to STEP, silent (1) **as a copy** (2), so the open document keeps its name; format from the extension | Verified, SW 2026, Airfoil Converter 2026-09-16 |
-| `ListExternalFileReferences` | External references of a document | Unverified |
+| `ListExternalFileReferences(out modelPaths, out componentPaths, out features, out dataTypes, out statuses, out refEntities, out featureComponents, out configOption, out configName)` | External references of a document, as parallel arrays, one entry per reference. A broken reference stays listed; its status entry changed from 4 or 3 to 0 (GOTCHAS §148) | Verified, SW 2024 SP5 (32.5.0), 2026-12-08 |
 | `GetUserPreferenceInteger(pref, 0)` | Read a document setting, e.g. 47 `swUnitsLinear` (0 mm, 3 inches) | Verified, SW 2026 (34.0.0) |
 | `SetUserPreferenceInteger(263, 0, 5)` | Set the document's unit system to MMGS; returned `True` and took | Verified, SW 2026 (34.0.0) |
 | `SaveAs3(path, 0, 1, null, null, out, out)` | Save as, silently. Returned plain `True`, not a tuple. **Overwrites an existing file** | Verified, SW 2026 (34.0.0) |
@@ -266,6 +269,17 @@ entries it links.
 | `GetVersionHistory` | Raised `<unknown>.GetVersionHistory` through late binding; not pursued | Verified not to work that way, SW 2026 (34.1.1), tier 7/8 2026-11-13/14 |
 | `SaveAs3(path, 0, 1 \| 2, null, null, out, out)` | Silent **copy**: wrote the file; the open source stayed open and unmodified; the copy then opened with `OpenDoc7` | Verified, SW 2024 (32.5.0), 2026-11-16 |
 | `GetWhatsWrong(out, out, out)` on a top assembly | Listed a sub-assembly **component** (`GetTypeName2` `"Reference"`, or a flexible sub-assembly) at code 51, warning `True`, with no mate in error (GOTCHAS §124) | Verified, SW 2024 (32.5.0), 2026-11-16 |
+| `ListExternalFileReferencesCount()` | Number of external references, broken ones included: still 1 after a break (GOTCHAS §148) | Verified, SW 2024 SP5 (32.5.0), 2026-12-08 |
+| `BreakAllExternalFileReferences2(true)` | Returns nothing. On references already at status 0 it changed nothing (GOTCHAS §148) | Partly verified, SW 2024 SP5 (32.5.0), 2026-12-08: only tried on references already at status 0 |
+| `GetPackAndGo()` … `SavePackAndGo(packAndGo)` | Pack and Go of an open assembly; `SavePackAndGo` returned an `int[]` of 0s, one per document, with the files written. Folder layout: GOTCHAS §149 | Verified, SW 2024 SP5 (32.5.0), 2026-12-08 |
+
+## IPackAndGo (from `IModelDocExtension.GetPackAndGo`)
+
+| Member | Purpose | Status |
+|---|---|---|
+| `FlattenToSingleFolder = false`; `SetSaveToName(true, folder)` | Kept the folder structure, but rooted at the drive when a document lay outside the assembly's folder: `folder\Users\…` (GOTCHAS §149) | Verified, SW 2024 SP5 (32.5.0), 2026-12-08 |
+| `GetDocumentNames(out names)`; `GetDocumentSaveToNames(out names, out statuses)` | Source and destination full paths, one per document, virtual components and a part's STEP import source included | Verified, SW 2024 SP5 (32.5.0), 2026-12-08 |
+| `SetDocumentSaveToNames(names)` with one full path per document | Returned **false**, with the destination folders absent and with them created first; the assembly had a virtual component and an outside STEP name (GOTCHAS §149) | Verified not to work in that case, SW 2024 SP5 (32.5.0), 2026-12-08 |
 
 ## IConfigurationManager (from `IModelDoc2.ConfigurationManager`)
 

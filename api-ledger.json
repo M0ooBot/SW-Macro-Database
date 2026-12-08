@@ -15,6 +15,10 @@
       "note": null
     },
     {
+      "title": "IPackAndGo (from `IModelDocExtension.GetPackAndGo`)",
+      "note": null
+    },
+    {
       "title": "IConfigurationManager (from `IModelDoc2.ConfigurationManager`)",
       "note": null
     },
@@ -493,13 +497,14 @@
         "ISldWorks.VersionHistory"
       ],
       "form": "`VersionHistory(path)`",
-      "purpose": "Saved-version list of a **closed** file, `11000[2018/134] | 14000[2021/85]`",
+      "purpose": "Saved-version list of a **closed** file, `11000[2018/134] | 14000[2021/85]`. A file last saved by SW 2024 SP5 ended `17000[2024/282]`, one saved by SW 2026 (34.0.0) `19000[2025/260]` (GOTCHAS §150)",
       "on": null,
       "status": "verified",
-      "note": "Verified, SW 2026 SP1.1",
+      "note": "Verified, SW 2026 SP1.1 and SW 2024 SP5 (32.5.0)",
       "provenance": null,
       "languages": [],
       "majors": [
+        32,
         34
       ],
       "evidence": []
@@ -956,6 +961,26 @@
       "evidence": [
         "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34"
       ]
+    },
+    {
+      "section": "ISldWorks (the application)",
+      "interface": "ISldWorks",
+      "members": [
+        "ISldWorks.OpenDoc6"
+      ],
+      "form": "`OpenDoc6(path, 2, 1, \"\", out errors, out warnings)` on a file last saved by a newer major",
+      "purpose": "Returned nothing, errors **8192**, warnings 0, for an assembly last saved by SW 2026 (34.0.0) opened from SW 2024 SP5. `VersionHistory` names the saving version (GOTCHAS §150)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 SP5 (32.5.0), 2026-12-08",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
     },
     {
       "section": "IModelDoc2 (a part, assembly or drawing)",
@@ -2196,6 +2221,46 @@
       ]
     },
     {
+      "section": "IModelDoc2 (a part, assembly or drawing)",
+      "interface": "IModelDoc2",
+      "members": [
+        "IModelDoc2.BreakAllExternalReferences"
+      ],
+      "form": "`BreakAllExternalReferences()`",
+      "purpose": "Break every external reference of the document. The references stay listed and `ListExternalFileReferencesCount` does not drop; the status entries changed from 4 or 3 to 0 (GOTCHAS §148)",
+      "on": null,
+      "status": "partly-verified",
+      "note": "Partly verified, SW 2024 SP5 (32.5.0), 2026-12-08: status changed, count did not",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelDoc2 (a part, assembly or drawing)",
+      "interface": "IModelDoc2",
+      "members": [
+        "IModelDoc2.LockAllExternalReferences"
+      ],
+      "form": "`LockAllExternalReferences()`",
+      "purpose": "Lock every external reference. On references already at status 0 it changed nothing (GOTCHAS §148)",
+      "on": null,
+      "status": "partly-verified",
+      "note": "Partly verified, SW 2024 SP5 (32.5.0), 2026-12-08: only tried on references already at status 0",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
       "section": "IModelDocExtension",
       "interface": "IModelDocExtension",
       "members": [
@@ -2415,14 +2480,18 @@
       "members": [
         "IModelDocExtension.ListExternalFileReferences"
       ],
-      "form": "`ListExternalFileReferences`",
-      "purpose": "External references of a document",
+      "form": "`ListExternalFileReferences(out modelPaths, out componentPaths, out features, out dataTypes, out statuses, out refEntities, out featureComponents, out configOption, out configName)`",
+      "purpose": "External references of a document, as parallel arrays, one entry per reference. A broken reference stays listed; its status entry changed from 4 or 3 to 0 (GOTCHAS §148)",
       "on": null,
-      "status": "unverified",
-      "note": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 SP5 (32.5.0), 2026-12-08",
       "provenance": null,
-      "languages": [],
-      "majors": [],
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        32
+      ],
       "evidence": []
     },
     {
@@ -2987,6 +3056,129 @@
       "provenance": "2026-11-16",
       "languages": [
         "pywin32"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelDocExtension",
+      "interface": "IModelDocExtension",
+      "members": [
+        "IModelDocExtension.ListExternalFileReferencesCount"
+      ],
+      "form": "`ListExternalFileReferencesCount()`",
+      "purpose": "Number of external references, broken ones included: still 1 after a break (GOTCHAS §148)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 SP5 (32.5.0), 2026-12-08",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelDocExtension",
+      "interface": "IModelDocExtension",
+      "members": [
+        "IModelDocExtension.BreakAllExternalFileReferences2"
+      ],
+      "form": "`BreakAllExternalFileReferences2(true)`",
+      "purpose": "Returns nothing. On references already at status 0 it changed nothing (GOTCHAS §148)",
+      "on": null,
+      "status": "partly-verified",
+      "note": "Partly verified, SW 2024 SP5 (32.5.0), 2026-12-08: only tried on references already at status 0",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IModelDocExtension",
+      "interface": "IModelDocExtension",
+      "members": [
+        "IModelDocExtension.GetPackAndGo",
+        "IModelDocExtension.SavePackAndGo"
+      ],
+      "form": "`GetPackAndGo()` … `SavePackAndGo(packAndGo)`",
+      "purpose": "Pack and Go of an open assembly; `SavePackAndGo` returned an `int[]` of 0s, one per document, with the files written. Folder layout: GOTCHAS §149",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 SP5 (32.5.0), 2026-12-08",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IPackAndGo (from `IModelDocExtension.GetPackAndGo`)",
+      "interface": "IPackAndGo",
+      "members": [
+        "IPackAndGo.FlattenToSingleFolder",
+        "IPackAndGo.SetSaveToName"
+      ],
+      "form": "`FlattenToSingleFolder = false`; `SetSaveToName(true, folder)`",
+      "purpose": "Kept the folder structure, but rooted at the drive when a document lay outside the assembly's folder: `folder\\Users\\…` (GOTCHAS §149)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 SP5 (32.5.0), 2026-12-08",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IPackAndGo (from `IModelDocExtension.GetPackAndGo`)",
+      "interface": "IPackAndGo",
+      "members": [
+        "IPackAndGo.GetDocumentNames",
+        "IPackAndGo.GetDocumentSaveToNames"
+      ],
+      "form": "`GetDocumentNames(out names)`; `GetDocumentSaveToNames(out names, out statuses)`",
+      "purpose": "Source and destination full paths, one per document, virtual components and a part's STEP import source included",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2024 SP5 (32.5.0), 2026-12-08",
+      "provenance": null,
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        32
+      ],
+      "evidence": []
+    },
+    {
+      "section": "IPackAndGo (from `IModelDocExtension.GetPackAndGo`)",
+      "interface": "IPackAndGo",
+      "members": [
+        "IPackAndGo.SetDocumentSaveToNames"
+      ],
+      "form": "`SetDocumentSaveToNames(names)` with one full path per document",
+      "purpose": "Returned **false**, with the destination folders absent and with them created first; the assembly had a virtual component and an outside STEP name (GOTCHAS §149)",
+      "on": null,
+      "status": "fails",
+      "note": "Verified not to work in that case, SW 2024 SP5 (32.5.0), 2026-12-08",
+      "provenance": null,
+      "languages": [
+        "csharp"
       ],
       "majors": [
         32

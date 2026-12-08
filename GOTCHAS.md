@@ -2199,3 +2199,67 @@ SolidWorks 2026 (34.0.0), Plane-Builder probe runs
 `p12_junction-20261103-040514`, `-040701`, `-041027` (the failures),
 `-044202` (the second pair, unguided), `-043842`, `-043955`, `-044130`,
 `-041351` (guided). See [features/12](entries/features/12-guided-loft.md).
+
+## 148. Breaking external references leaves them listed; the status changes, not the count
+
+Three parts in an open assembly each had one in-context reference to another
+assembly. `IModelDocExtension.ListExternalFileReferences` listed each as a
+sketch feature with data type `Point` or `Derived Profile`, and its status
+out-array read **4, 4 and 3**. `IModelDoc2.BreakAllExternalReferences()` on each
+part, reached through `IComponent2.GetModelDoc2`, returned without error, and
+`ListExternalFileReferencesCount()` **still read 1** on each, which looks as if
+nothing happened. The status out-array then read **0** for all three.
+
+Running it again with each part active in its own window (`ActivateDoc3`), then
+`IModelDocExtension.BreakAllExternalFileReferences2(true)` and
+`IModelDoc2.LockAllExternalReferences()`, changed nothing further: count 1,
+status 0. The parts rebuilt with no rebuild issues. A copy of the assembly,
+opened with every other document closed, loaded none of the referenced
+assemblies (none had loaded in that session before the break either).
+
+Judge a break by the status out-array, not by the count: a broken reference
+stays listed. **Open:** what each status value means; the values were only
+observed, not looked up. SolidWorks 2024 SP5 (32.5.0), 2026-12-08.
+
+## 149. Pack and Go from the API mirrors the whole source path when a document lies outside the assembly's folder
+
+`IModelDocExtension.GetPackAndGo` on an open assembly with 90 document names,
+`FlattenToSingleFolder = false` and `SetSaveToName(true, folder)`:
+`SavePackAndGo` returned 89 zeros and wrote every file under
+`folder\<source path below the drive letter>\…`, for example
+`folder\Users\…\<project>\Modules\…` instead of `folder\Modules\…`. Two of the
+90 names from `GetDocumentNames` lay outside the assembly's folder: the STEP file
+a part had been imported from, in another folder, and a virtual component's
+temporary path. Every other document was under the assembly's folder.
+
+`SetDocumentSaveToNames` with an array of 90 full paths, built from
+`GetDocumentSaveToNames` with that prefix removed, returned **false**, both with
+the destination folders absent and with them created first; `SavePackAndGo`
+then wrote the drive-rooted layout again. With `SetDocumentSaveToNames` failed
+and no `SetSaveToName` call, `SavePackAndGo` returned a single element, 2, and
+wrote nothing.
+
+What worked: let it write the deep tree, move the subtree below the project
+folder up to the destination root, and delete the copied STEP file. The relative
+layout is kept, so the references still resolve: the moved copy, opened with all
+other documents closed, loaded its 87 SolidWorks documents from inside the
+destination, 248 components and none unresolved. **Open:** whether the outside
+STEP name, the virtual component, or both make the root the drive and make
+`SetDocumentSaveToNames` refuse. SolidWorks 2024 SP5 (32.5.0), 2026-12-08.
+
+## 150. A file saved by a newer SolidWorks fails OpenDoc6 with 8192, and VersionHistory finds such files without opening them
+
+`ISldWorks.OpenDoc6(path, 2, 1, "", out errors, out warnings)` from SolidWorks
+2024 SP5 (32.5.0) on an assembly returned nothing, errors **8192**, warnings 0. The
+assembly had last been saved from SolidWorks 2026 (34.0.0) in another session.
+
+`ISldWorks.VersionHistory(path)` reads a closed file without opening it. Its last
+element read `19000[2025/260]` for files last saved by 34.0.0 and
+`17000[2024/282]` for files saved by 32.5.0. Run over 199 files of one project it
+picked out the 90 saved from 2026 in about 2.5 s, loading nothing.
+
+The older version cannot open, repair or re-save such a file: restore it from
+version control or from a copy saved by the older version, then redo the later
+changes there. When more than one SolidWorks major is installed, check
+`ISldWorks.RevisionNumber` of the attached instance before any save. See also
+the `VersionHistory` and `OpenDoc6` rows of [API-LEDGER.md](API-LEDGER.md).
