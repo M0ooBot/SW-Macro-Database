@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-08-assemblies-10-undeclared-gear-inputs-csharp-34",
+  "subject": "assemblies-10-mate-a-gear-train-that-turns",
+  "language": "csharp",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-08",
+  "method": "contribution",
+  "scope": "partial",
+  "result": "fail",
+  "observed": "An agent-v1 live assembly edit declared the existing assembly alone and inserted two open saved parts. SolidWorks created the two parts' occurrences and five mates. SW-Agent returned verify_failed with an unauthorized saved, virtual or nested occurrence message. Two new nonvirtual direct occurrences and five new mates were retained in the live assembly. The subsequent verified motion test ran on those retained objects."
+}
