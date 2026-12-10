@@ -1131,7 +1131,16 @@
         32
       ],
       "evidence": [],
-      "recipe": null,
+      "recipe": {
+        "path": "entries/assemblies/17-turn-a-mechanism-with-a-temporary-drive.csx",
+        "status": "partly-verified",
+        "majors": [
+          34
+        ],
+        "evidence": [
+          "2026-12-08-assemblies-17-spur-drive-and-clearance-csharp-34"
+        ]
+      },
       "superseded_by": null
     },
     {
