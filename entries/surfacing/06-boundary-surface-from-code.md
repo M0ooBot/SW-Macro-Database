@@ -421,3 +421,22 @@ from WSL, the Plane-Builder probes of 2026-11-03. Result records by filename
 - [surfacing/04 — Cap a refused loft into a solid](04-cap-a-refused-loft-into-a-solid.md) — knitting the sheet into a solid
 - [features/13 — A surface revolve from an imported curve](../features/13-surface-revolve-from-an-imported-curve.md) — the nose whose edge was profile 0
 - [GOTCHAS §14, §49, §55, §59, §66, §67, §68, §134, §135, §136](../../GOTCHAS.md)
+
+## A solid Boundary terminating at a sketch point
+
+On SolidWorks 2026 SP0 (34.0.0), all 107 indexed selections matched on a
+tapered, bent test shape. Direction 1 held 81 closed composite profiles and the
+terminal 3D sketch point. Direction 2 held 25 guide curves. The type-1 solid
+call left zero NetBlend features and zero solid bodies. The inputs were still
+in the feature tree. A complete indexed selection confirms what reached the
+solver. Check the feature tree and the solid bodies after the call to establish
+whether it built. [Pointed test record](../../evidence/2026-12-19-surfacing-06-solid-boundary-to-point-csharp-34.json)
+
+Two separate type-1 Boundary calls on portions ending at finite profiles
+succeeded in the same test. Each used seven local guide curves. After rebuild
+the part had two four-face solids, zero sheet bodies, and zero faults per
+solid from `IBody2.Check3`. Both `NetBlend` features had error code 0 and
+no warning. The local cap ending at the point was refused by both the
+Boundary and a three-guide solid loft. This run establishes the finite solid
+case on 34.0.0. The cause of the pointed refusal remains open.
+[Finite-profile test record](../../evidence/2026-12-19-surfacing-06-separate-solid-boundaries-csharp-34.json)
