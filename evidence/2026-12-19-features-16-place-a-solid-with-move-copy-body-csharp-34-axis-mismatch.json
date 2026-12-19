@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-19-features-16-place-a-solid-with-move-copy-body-csharp-34-axis-mismatch",
+  "subject": "features-16-place-a-solid-with-move-copy-body",
+  "language": "csharp",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-19",
+  "method": "contribution",
+  "result": "fail",
+  "scope": "full",
+  "observed": "Passed -pi/2 in angle slot 1 intending X, then -pi/2 in slot 2 for Y, then translated. Slot 1 read back as TransformX=0, TransformY=0, TransformZ=-pi/2. The shaft ended up parallel to Y instead of Z. The measured bounds failed the target check and the model was not saved in this attempt."
+}
