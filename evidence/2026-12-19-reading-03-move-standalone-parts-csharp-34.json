@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-19-reading-03-move-standalone-parts-csharp-34",
+  "subject": "reading-03-repair-references",
+  "language": "csharp",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-19",
+  "method": "contribution",
+  "result": "pass",
+  "scope": "partial",
+  "observed": "With zero documents open, SW-Agent called ISldWorks.MoveDocument with empty child arrays and option 0 on three standalone part files with vacant destinations. All three returned 0. The old paths disappeared and each destination SHA-256 matched its source. Dependency reads found zero external references before and after. One moved part was reopened for feature, bounding-box and solid-volume reads. Its sampled features had error code 0 and its volume was positive. The unrestricted SW-Agent output audit flagged the vacated old paths and retained disk backups. No referencing assemblies were used in this probe."
+}

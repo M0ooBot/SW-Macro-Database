@@ -3,8 +3,8 @@ schema: 2
 id: reading-03-repair-references
 title: Rename or move a file and repair every reference to it
 answers: "How do I move a part on disk without breaking the assemblies that use it?"
-keywords: [ReplaceReferencedDocument, rename, move, broken reference, repair, where used, preflight]
-api: [ISldWorks.ReplaceReferencedDocument, ISldWorks.GetOpenDocumentByName]
+keywords: [MoveDocument, ReplaceReferencedDocument, rename, move, broken reference, repair, where used, preflight]
+api: [ISldWorks.MoveDocument, ISldWorks.ReplaceReferencedDocument, ISldWorks.GetOpenDocumentByName]
 language: [csharp-standalone]
 status: unverified
 verified_on: null
@@ -19,6 +19,19 @@ superseded_by: null
 
 **Status: unverified.** The design below is worked out and the call is
 documented, but the flow has not been run end to end. Test on copies.
+
+## Moving a standalone closed part
+
+A separate SolidWorks 2026 SP0 test called
+`ISldWorks.MoveDocument(source, destination, Array.Empty<string>(), Array.Empty<string>(), 0)`
+through SW-Agent with zero documents open. Option 0 forbids overwriting an
+existing destination. All three parts returned 0, disappeared from the source
+paths, and had identical SHA-256 digests at the destination. Dependency reads
+returned zero external references on both sides of each move. A reopened
+part returned a positive solid volume and zero errors on its sampled features.
+This observation covers standalone files. The assembly reference-repair
+procedure below has its own acceptance test.
+[Standalone move evidence](../../evidence/2026-12-19-reading-03-move-standalone-parts-csharp-34.json)
 
 ## The call
 

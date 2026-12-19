@@ -112,6 +112,7 @@ entries it links.
 | `CommandInProgress` | Set `True` to suppress rebuilds during a batch. Features made under it came out right after one rebuild | Verified, SW 2026 |
 | `ExitApp` | Close an instance you launched. `app.ExitApp()` ended a SolidWorks the script had started (seen on both versions). A pywin32 point, not a SolidWorks one: through pywin32 late binding, attribute access only fetched the method and SolidWorks stayed open (GOTCHAS §55); that fetch-only case was seen once, on 2026, in a run whose results were not kept | Verified, SW 2026 (34.1.1) and SW 2024 SP5 (32.5.0), gear-train runner 2026-11-14 |
 | `GetDocumentDependencies2` | References of a **closed** file, without opening it | Verified |
+| `MoveDocument(source, destination, Array.Empty<string>(), Array.Empty<string>(), 0)` | Relocate a closed standalone native part to a vacant path with no documents open. Three moves returned 0 and preserved all file bytes. The tested parts had zero external references. | Verified for standalone parts on SOLIDWORKS 2026 SP0 (34.0.0). |
 | `ReplaceReferencedDocument` | Repoint a reference after a move | Unverified |
 | `GetOpenDocumentByName` | Check whether a file is open before touching it | Unverified |
 | `LoadFile4(path, argString, importData, ByRef err)` | Import a neutral format. **The working route for STEP**, where `OpenDoc6` fails | Verified, SW 2026 SP1.1 |
