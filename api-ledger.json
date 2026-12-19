@@ -4101,7 +4101,7 @@
       "purpose": "Create a solid Boundary from indexed closed composite profiles and guides. Two finite-ended portions each built a four-face solid with zero reported faults. The pointed case with the same call form was refused after all 107 selections matched.",
       "on": null,
       "status": "verified",
-      "note": "Verified for finite end profiles on SolidWorks 2026 SP0 (34.0.0).",
+      "note": "Verified for finite profiles and for one tangent-corrected pointed case on SolidWorks 2026 SP0 (34.0.0).",
       "provenance": "SW-Agent C# contribution 2026-12-19",
       "languages": [
         "csharp"
@@ -4111,7 +4111,8 @@
       ],
       "evidence": [
         "2026-12-19-surfacing-06-separate-solid-boundaries-csharp-34",
-        "2026-12-19-surfacing-06-solid-boundary-to-point-csharp-34"
+        "2026-12-19-surfacing-06-solid-boundary-to-point-csharp-34",
+        "2026-12-19-surfacing-06-tangent-corrected-solid-boundary-csharp-34"
       ]
     },
     {

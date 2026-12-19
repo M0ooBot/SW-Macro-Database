@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-19-surfacing-06-tangent-corrected-solid-boundary-csharp-34",
+  "subject": "surfacing-06-boundary-surface-from-code",
+  "language": "csharp",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-19",
+  "method": "contribution",
+  "result": "pass",
+  "scope": "partial",
+  "observed": "The previously refused tapered test geometry built with 89 closed composite profiles, a terminal 3D sketch point, and 39 guides. Guide and profile crossings shared the same coordinates. The penultimate guide points received corrections to set the end tangents in the tip plane. The cap point was coincident with the leading-edge guide vertex. The indexed type-1 call produced one NetBlend feature. A centerline body mirror merged successfully and rebuilt to one four-face solid with zero sheet bodies and zero Check3 faults. The largest nearest-face distance across 3058 geometry samples was 0.00788 mm."
+}

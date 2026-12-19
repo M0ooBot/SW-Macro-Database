@@ -448,3 +448,13 @@ from that same profile to the 3D sketch point then closed the short tip. The
 solids reported zero faults. The largest distance from the sampled cap
 points to the nearest native face was 0.1195 mm in this case.
 [Separate apex loft evidence](../../evidence/2026-12-19-surfacing-06-boundary-with-separate-apex-loft-csharp-34.json)
+
+A later run on the same tapered shape built a single pointed Boundary on
+the same SolidWorks version. It used 89 closed sections and 39 guides.
+The guide rows and profile crossings shared coordinates. The last approach
+point on each guide was adjusted against its target tangent in the apex
+plane. The 3D sketch apex was coincident to the leading-edge guide's last
+vertex. The resulting `NetBlend` and body mirror rebuilt as one four-face
+solid with zero reported body faults. Several inputs changed together, so
+this run establishes a working preparation sequence for that shape.
+[Successful pointed Boundary record](../../evidence/2026-12-19-surfacing-06-tangent-corrected-solid-boundary-csharp-34.json)
