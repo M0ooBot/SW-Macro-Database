@@ -440,3 +440,11 @@ no warning. The local cap ending at the point was refused by both the
 Boundary and a three-guide solid loft. This run establishes the finite solid
 case on 34.0.0. The cause of the pointed refusal remains open.
 [Finite-profile test record](../../evidence/2026-12-19-surfacing-06-separate-solid-boundaries-csharp-34.json)
+
+The cap built in a separate run when the type-1 Boundary ended at the last
+finite composite profile. An unguided `IFeatureManager.InsertProtrusionBlend2`
+from that same profile to the 3D sketch point then closed the short tip. The
+`NetBlend` and `Blend` features rebuilt without errors or warnings. Both
+solids reported zero faults. The largest distance from the sampled cap
+points to the nearest native face was 0.1195 mm in this case.
+[Separate apex loft evidence](../../evidence/2026-12-19-surfacing-06-boundary-with-separate-apex-loft-csharp-34.json)
