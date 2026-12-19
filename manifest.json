@@ -1,11 +1,11 @@
 {
   "schema": 2,
   "description": "SolidWorks automation entries. Each answers one question. Check 'status' before trusting an entry: verified means it ran against the named version ('verified_on' says what was run; 'majors' are the SolidWorks revision majors it ran on, 32 = 2024, 34 = 2026); unverified means it is well-formed against the documented API but was never executed. 'recipe' is the entry's C# recipe, the code SW-Agent runs, with a status of its own.",
-  "count": 114,
+  "count": 115,
   "by_status": {
     "partly-verified": 13,
     "unverified": 4,
-    "verified": 97
+    "verified": 98
   },
   "entries": [
     {
@@ -3675,6 +3675,42 @@
       ],
       "status": "verified",
       "verified_on": "SolidWorks 2026 (revision 34.0.0)",
+      "majors": [
+        34
+      ],
+      "evidence": [],
+      "recipe": null,
+      "superseded_by": null
+    },
+    {
+      "id": "features-16-place-a-solid-with-move-copy-body",
+      "title": "Place a solid with Move/Copy Body and verify the rotation axes",
+      "path": "entries/features/16-place-a-solid-with-move-copy-body.md",
+      "category": "features",
+      "answers": "How do I rotate and translate an imported solid about the part origin and check which axes InsertMoveCopyBody2 actually used?",
+      "keywords": [
+        "InsertMoveCopyBody2",
+        "MoveCopyBody",
+        "Move Copy Body",
+        "RotAngleX",
+        "RotAngleY",
+        "TransformZ",
+        "mark 1",
+        "rotation axis",
+        "translate",
+        "part origin"
+      ],
+      "api": [
+        "IFeatureManager.InsertMoveCopyBody2",
+        "IBody2.Select2",
+        "ISelectionMgr.CreateSelectData",
+        "IMoveCopyBodyFeatureData.TransformType",
+        "IMoveCopyBodyFeatureData.TransformZ",
+        "IBody2.GetExtremePoint"
+      ],
+      "language": [],
+      "status": "verified",
+      "verified_on": "SolidWorks 2026 SP0 (revision 34.0.0)",
       "majors": [
         34
       ],

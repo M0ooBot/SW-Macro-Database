@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-19-features-16-place-a-solid-with-move-copy-body-csharp-34",
+  "subject": "features-16-place-a-solid-with-move-copy-body",
+  "language": "csharp",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-19",
+  "method": "contribution",
+  "result": "pass",
+  "scope": "full",
+  "observed": "Applied separate numeric rotations: angle slot 2 at -pi/2 read back as TransformY and angle slot 1 at -pi/2 read back as TransformZ. Applied translation (0, 0.016, -0.3237) m in a third feature. The single solid kept 363 faces. Its six extreme coordinates matched the expected bounds within 1e-7 m. A radius 0.002 m shaft cylinder was parallel to Z through X=0 and Y=0.016 m, and the largest plane at Z=-0.310 m retained area 0.0002682537531419374 m^2. All three features rebuilt with error 0 and warning false. The model was saved and the feature transforms were read back again."
+}

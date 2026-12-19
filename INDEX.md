@@ -108,6 +108,7 @@ this file in a release), or read [manifest.json](manifest.json) for the whole se
 | Mirror a body about a plane into one body (a herringbone) | [features/11 — Mirror a body](entries/features/11-mirror-body.md) |
 | Join two solid bodies into one (Combine Add), or loft one merged into another | [features/14 — Join two solid bodies into one](entries/features/14-combine-solid-bodies.md) |
 | Cut only one body of a multibody part at a plane | [features/15 — Cut a body with a plane](entries/features/15-cut-a-body-with-a-plane.md) |
+| Rotate and translate an imported solid and verify the axes | [features/16 — Place a solid with Move/Copy Body](entries/features/16-place-a-solid-with-move-copy-body.md) |
 | Loft through curves along guide curves, with a hand-made loft's settings | [features/12 — Insert a guided loft](entries/features/12-guided-loft.md) |
 | Make a reference axis along a sketch line | [features/03 — Circular pattern](entries/features/03-circular-pattern.md) |
 
