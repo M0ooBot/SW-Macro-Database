@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-19-surfacing-06-separate-solid-boundaries-csharp-34",
+  "subject": "surfacing-06-boundary-surface-from-code",
+  "language": "csharp",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-19",
+  "method": "contribution",
+  "result": "pass",
+  "scope": "partial",
+  "observed": "Type-1 InsertNetBlend2 calls on two portions of the same test geometry with finite end profiles and seven local guides each produced two NetBlend features. Both features had error code 0 and warning false. The part held two four-face solid bodies, zero sheet bodies and zero faults on each IBody2.Check3 result after rebuild. The separate pointed cap was refused by both the seven-guide Boundary and a three-guide InsertProtrusionBlend2."
+}

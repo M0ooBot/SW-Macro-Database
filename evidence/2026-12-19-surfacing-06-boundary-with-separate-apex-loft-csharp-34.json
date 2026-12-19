@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-19-surfacing-06-boundary-with-separate-apex-loft-csharp-34",
+  "subject": "surfacing-06-boundary-surface-from-code",
+  "language": "csharp",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-19",
+  "method": "contribution",
+  "result": "pass",
+  "scope": "partial",
+  "observed": "In a separate isolated part, the same cap built as a type-1 Boundary ending at its last finite composite profile and an unguided InsertProtrusionBlend2 from that profile to the 3D sketch point. The NetBlend and Blend features reported error code 0 and no warning after rebuild. The resulting two solid bodies had four and three faces and each reported zero IBody2.Check3 faults. No sheet bodies were produced. The largest nearest-face distance over the cap samples was 0.1195 mm."
+}

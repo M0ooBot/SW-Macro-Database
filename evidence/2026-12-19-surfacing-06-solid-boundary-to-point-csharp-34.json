@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-19-surfacing-06-solid-boundary-to-point-csharp-34",
+  "subject": "surfacing-06-boundary-surface-from-code",
+  "language": "csharp",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-19",
+  "method": "contribution",
+  "result": "fail",
+  "scope": "partial",
+  "observed": "C# through SW-Agent selected 82 indexed direction-1 items (81 closed composite profiles and one 3D sketch point) and 25 indexed direction-2 guides. All 107 selection names and marks matched. InsertNetBlend2 type 1 was then called for a solid. A separate feature-tree and solid-body read counted 187 CurveInFile features, 81 CompositeCurve features and one 3DProfileFeature, with zero NetBlend features and zero solid bodies."
+}
