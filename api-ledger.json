@@ -333,6 +333,28 @@
       "section": "ISldWorks (the application)",
       "interface": "ISldWorks",
       "members": [
+        "ISldWorks.MoveDocument"
+      ],
+      "form": "`MoveDocument(source, destination, Array.Empty<string>(), Array.Empty<string>(), 0)`",
+      "purpose": "Relocate a closed standalone native part to a vacant path with no documents open. Three moves returned 0 and preserved all file bytes. The tested parts had zero external references.",
+      "on": null,
+      "status": "verified",
+      "note": "Verified for standalone parts on SOLIDWORKS 2026 SP0 (34.0.0).",
+      "provenance": "SW-Agent C# contribution 2026-12-19",
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-19-reading-03-move-standalone-parts-csharp-34"
+      ]
+    },
+    {
+      "section": "ISldWorks (the application)",
+      "interface": "ISldWorks",
+      "members": [
         "ISldWorks.ReplaceReferencedDocument"
       ],
       "form": "`ReplaceReferencedDocument`",

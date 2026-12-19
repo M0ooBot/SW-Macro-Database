@@ -4115,6 +4115,7 @@
       "category": "reading",
       "answers": "How do I move a part on disk without breaking the assemblies that use it?",
       "keywords": [
+        "MoveDocument",
         "ReplaceReferencedDocument",
         "rename",
         "move",
@@ -4124,6 +4125,7 @@
         "preflight"
       ],
       "api": [
+        "ISldWorks.MoveDocument",
         "ISldWorks.ReplaceReferencedDocument",
         "ISldWorks.GetOpenDocumentByName"
       ],
