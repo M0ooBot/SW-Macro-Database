@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-20-sketches-02-exact-3d-arc-composite-csharp-34",
+  "subject": "sketches-02-3d-sketch-as-vba",
+  "language": "csharp-standalone",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-20",
+  "method": "contribution",
+  "result": "pass",
+  "scope": "partial",
+  "observed": "An SW-Agent C# live edit created two sketches in model space using Create3PointArc, with two adjacent quarter-arcs per sketch. Readback confirmed the four sketch arcs were analytic circles and matched their prescribed centers and radii. Two composite reference curves retained two analytic circular edges each. Their measured lengths matched the intended semicircles. The live part rebuilt without reported diagnostics and its saved file was preserved."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-20-sketches-02-create-spline-and-line-csharp-34",
+  "subject": "sketches-02-3d-sketch-as-vba",
+  "language": "csharp-standalone",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-20",
+  "method": "contribution",
+  "result": "pass",
+  "scope": "partial",
+  "observed": "A C# SW-Agent snippet opened and closed a 3D sketch and created a spline from 13 XYZ fit points and a line beginning at the final fit point. The native part rebuilt and saved with zero warnings. A follow-up read from the saved part reported a 3DProfileFeature, two sketch segments, and total length 144.986 mm against a 145 mm routing target. The part and its referencing assembly had no rebuild issues. No tangent constraint or full definition was tested."
+}
