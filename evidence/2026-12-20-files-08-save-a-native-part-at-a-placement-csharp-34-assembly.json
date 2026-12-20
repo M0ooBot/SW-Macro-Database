@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-20-files-08-save-a-native-part-at-a-placement-csharp-34-assembly",
+  "subject": "files-08-save-a-native-part-at-a-placement",
+  "language": "csharp-standalone",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-20",
+  "method": "contribution",
+  "result": "pass",
+  "scope": "full",
+  "observed": "An unrestricted SW-Agent C# snippet copied 26 solids from four direct part occurrences in an open assembly into a native multibody part. Each occurrence had unit scale and an identity rotation. The run composed its occurrence translation with a shared shift. All persistent face counts and extrema matched the corresponding transformed temporary solids within 0.1 micrometre. The resulting bounding-box center matched the requested center. The native save reported zero warnings, and subsequent checks found no external references or rebuild problems."
+}

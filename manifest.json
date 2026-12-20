@@ -4068,7 +4068,10 @@
         "IBody2.GetExtremePoint",
         "IBody2.GetFaceCount",
         "IModelDoc2.EditRebuild3",
-        "IModelDocExtension.SaveAs3"
+        "IModelDocExtension.SaveAs3",
+        "IAssemblyDoc.GetComponents",
+        "IComponent2.GetModelDoc2",
+        "IComponent2.Transform2"
       ],
       "language": [
         "csharp-standalone"
@@ -4079,7 +4082,8 @@
         34
       ],
       "evidence": [
-        "2026-12-20-files-08-save-a-native-part-at-a-placement-csharp-34"
+        "2026-12-20-files-08-save-a-native-part-at-a-placement-csharp-34",
+        "2026-12-20-files-08-save-a-native-part-at-a-placement-csharp-34-assembly"
       ],
       "recipe": null,
       "superseded_by": null
