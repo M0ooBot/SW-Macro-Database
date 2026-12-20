@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-20-surfacing-06-direct-composite-profile-replacement-csharp-34",
+  "subject": "surfacing-06-boundary-surface-from-code",
+  "language": "csharp-standalone",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-20",
+  "method": "contribution",
+  "result": "fail",
+  "scope": "partial",
+  "observed": "On SolidWorks 2026 SP0, a C# SW-Agent snippet moved a terminal Boundary Surface below two composite replacement profiles, entered AccessSelections, assigned the new Direction 1 array and called ModifyDefinition. ModifyDefinition returned false. The original curves were retained and the original feature subsequently reported a diagnostic. This evidence covers this single attempted replacement."
+}

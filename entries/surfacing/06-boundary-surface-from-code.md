@@ -5,11 +5,11 @@ title: Build a Boundary Surface from code, and what can and cannot be changed af
 answers: "How do I make a Boundary Surface over imported curves from code, and can I change its curves afterwards?"
 keywords: [boundary surface, InsertNetBlend2, NetBlend, net blend, SetNetBlendCurveData, SetNetBlendDirectionData, Boundary-Surface1, InsertBoundarySurface, selection mark 8193, 8194, 8192, direction 1, direction 2, profiles and guides, returns None, GetLastFeatureAdded, IBoundaryBossFeatureData, D1Curves, D2Curves, add a profile, add a guide, ModifyDefinition caps, capped solid, delete and re-insert, composite profile, mixed piece count, edge as profile, tangency to face, curvature to face, end condition ignored, swBoundaryBossTangencyType_e, influence 32, periodic face, no seam edge, follows reload]
 api: [IFeatureManager.InsertNetBlend2, IFeatureManager.SetNetBlendCurveData, IFeatureManager.SetNetBlendDirectionData, IModelDocExtension.SelectByID2, IEntity.Select4, IModelDocExtension.GetLastFeatureAdded, IModelDoc2.GetFeatureCount, IFeature.GetDefinition, IBoundaryBossFeatureData.GetCurvesCount, IBoundaryBossFeatureData.D1Curves, IBoundaryBossFeatureData.D2Curves, IBoundaryBossFeatureData.GetGuideTangencyType, IBoundaryBossFeatureData.AccessSelections, IBoundaryBossFeatureData.ReleaseSelectionAccess, IFeature.ModifyDefinition, IModelDocExtension.DeleteSelection2]
-language: [python]
+language: [python, csharp-standalone]
 status: verified
 verified_on: SolidWorks 2026 (revision 34.0.0)
 majors: [34]
-evidence: []
+evidence: [2026-12-20-surfacing-06-boundary-replacement-from-composite-arcs-csharp-34, 2026-12-20-surfacing-06-direct-composite-profile-replacement-csharp-34]
 recipe_status: null
 recipe_evidence: []
 superseded_by: null
@@ -294,6 +294,15 @@ late-bound Python", not yet "not at all"
 
 A spare curve already in the tree above the surface cannot be switched in
 later either. It has to be in the surface when the surface is made.
+
+### Stage the replacement before removing a terminal boundary
+
+A further SolidWorks 2026 SP0 check used a C# SW-Agent snippet. Moving a terminal Boundary Surface below two new composite profiles, assigning its Direction 1 input array under `AccessSelections`, and calling `IFeature.ModifyDefinition` returned false for this model. The old references were retained, and the feature subsequently reported a diagnostic. This records one unsuccessful early-bound replacement case.
+
+Creating a second Boundary Surface first succeeded. The two new composite curves were selected as complete reference curves with marks 8193 and 16385. `InsertNetBlend2` type 2 used two Direction 1 profiles and zero Direction 2 guides. The replacement had one face and exactly those two parents. Before removing the earlier boundary and obsolete curves, the snippet confirmed that the old boundary had no children and the old curves had no other children. It sampled the replacement face against the intended coaxial 6.6 mm cylinder. The largest sampled radial deviation was about 0.000011 mm. The rebuilt tree retained both existing split features and its original solid-body count.
+
+- [Early-bound modification attempt](../../evidence/2026-12-20-surfacing-06-direct-composite-profile-replacement-csharp-34.json)
+- [Verified staged replacement](../../evidence/2026-12-20-surfacing-06-boundary-replacement-from-composite-arcs-csharp-34.json)
 
 **What works is to delete the surface and insert it again**, with the longer or
 shorter lists, by the same call: select the feature, `DeleteSelection2(0)`,
