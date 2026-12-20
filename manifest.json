@@ -1,11 +1,11 @@
 {
   "schema": 2,
   "description": "SolidWorks automation entries. Each answers one question. Check 'status' before trusting an entry: verified means it ran against the named version ('verified_on' says what was run; 'majors' are the SolidWorks revision majors it ran on, 32 = 2024, 34 = 2026); unverified means it is well-formed against the documented API but was never executed. 'recipe' is the entry's C# recipe, the code SW-Agent runs, with a status of its own.",
-  "count": 114,
+  "count": 115,
   "by_status": {
     "partly-verified": 13,
     "unverified": 4,
-    "verified": 97
+    "verified": 98
   },
   "entries": [
     {
@@ -2147,6 +2147,44 @@
         34
       ],
       "evidence": [],
+      "recipe": null,
+      "superseded_by": null
+    },
+    {
+      "id": "curves-13-check-reference-curve-join-tangents",
+      "title": "Check where two native reference curves meet and compare their tangents",
+      "path": "entries/curves/13-check-reference-curve-join-tangents.md",
+      "category": "curves",
+      "answers": "How can I verify the join position and tangent direction after importing an XYZ points curve that should meet another SolidWorks curve?",
+      "keywords": [
+        "reference curve",
+        "curve through XYZ points",
+        "tangent",
+        "join gap",
+        "imported spline",
+        "GetClosestPointOn",
+        "Evaluate2",
+        "derivative",
+        "G1"
+      ],
+      "api": [
+        "IFeature.GetSpecificFeature2",
+        "IReferenceCurve.GetSegments",
+        "IEdge.GetCurve",
+        "ICurve.GetClosestPointOn",
+        "ICurve.Evaluate2"
+      ],
+      "language": [
+        "csharp-standalone"
+      ],
+      "status": "verified",
+      "verified_on": "SolidWorks 2026 SP0 (34.0.0), C# via SW-Agent",
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-20-curves-13-check-reference-curve-join-tangents-csharp-34"
+      ],
       "recipe": null,
       "superseded_by": null
     },
