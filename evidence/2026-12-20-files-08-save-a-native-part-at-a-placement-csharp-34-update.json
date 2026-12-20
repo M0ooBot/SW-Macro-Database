@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-20-files-08-save-a-native-part-at-a-placement-csharp-34-update",
+  "subject": "files-08-save-a-native-part-at-a-placement",
+  "language": "csharp-standalone",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-20",
+  "method": "contribution",
+  "result": "pass",
+  "scope": "full",
+  "observed": "SolidWorks 2026 SP0 saved two existing native parts after transforming four temporary solid copies per part, creating new imported features and suppressing the four prior independent features. All active solids matched the expected face counts and six directional extrema within 0.1 micrometre. The rebuilt and saved assembly read back the same coincident origin mates and all baseline occurrence transforms. The two refreshed occurrences each exposed four correctly transformed solids. Follow-up document health reported no rebuild problems."
+}
