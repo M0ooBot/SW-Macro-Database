@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-20-curves-13-check-reference-curve-join-tangents-csharp-34",
+  "subject": "curves-13-check-reference-curve-join-tangents",
+  "language": "csharp-standalone",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-20",
+  "method": "contribution",
+  "result": "pass",
+  "scope": "full",
+  "observed": "Through SW-Agent C# on SolidWorks 2026 SP0, imported two single-edge XYZ splines with 369 source points each and compared four joins against the existing native curves. Projected each join onto both curves and evaluated first derivatives at the resulting parameters. All position errors were under 0.001 mm and measured tangent-line discrepancies were at most 0.01993 degrees. The live part rebuilt without feature errors and the saved CAD files were preserved."
+}

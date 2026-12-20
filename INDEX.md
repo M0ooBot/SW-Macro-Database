@@ -61,6 +61,7 @@ this file in a release), or read [manifest.json](manifest.json) for the whole se
 | Read back which curves a composite joins, without leaving the part rolled back | [curves/06 — Composite curves](entries/curves/06-composite-curve.md) |
 | Track a feature that might get renamed | [curves/10 — Persistent references](entries/curves/10-persistent-references.md) |
 | Know whether I must wrap curves in sketches before lofting | [curves/09 — Curves as loft profiles](entries/curves/09-curves-as-loft-profiles.md) |
+| Verify the position and tangent direction at a native XYZ curve join | [curves/13 — Check reference curve join tangents](entries/curves/13-check-reference-curve-join-tangents.md) |
 | Group features into a folder in the tree | [curves/11 — Feature-tree folders](entries/curves/11-feature-tree-folders.md) |
 | Use a composite curve as a loft profile, or change what one joins without losing the loft | [curves/06 — Composite curves](entries/curves/06-composite-curve.md) |
 | Know what curve SolidWorks draws through my points, and why it refused my file | [curves/01 — The .sldcrv format](entries/curves/01-sldcrv-file-format.md) |
