@@ -4,12 +4,12 @@ id: sketches-02-3d-sketch-as-vba
 title: Generate a 3D sketch as a VBA macro
 answers: "How do I emit a VBA macro that draws a 3D sketch?"
 keywords: [3d sketch, Insert3DSketch, Insert3DSketch2, AttributeError Insert3DSketch2, 3DProfileFeature, three coordinates, no plane, axis from a 3D sketch line, EXTSKETCHSEGMENT, spline on surface, CreateArc plane]
-api: [ISketchManager.Insert3DSketch, ISketchManager.CreateLine, ISketchManager.ActiveSketch, IModelDoc2.InsertAxis2, CreatePoint, CreateLine2, CreateSpline, AddConstraint]
+api: [ISketchManager.Insert3DSketch, ISketchManager.CreateLine, ISketchManager.Create3PointArc, ISketchManager.ActiveSketch, IModelDoc2.InsertAxis2, CreatePoint, CreateLine2, CreateSpline, AddConstraint]
 language: [vba, python, csharp-standalone]
 status: partly-verified
 verified_on: SolidWorks 2026 (34.1.1), opening and closing a 3D sketch and drawing one line in it from Python, step by step; SolidWorks 2024 SP5 (32.5.0) inside an application build, where only the resulting axis on the line was read; the VBA listings were not run
 majors: [34]
-evidence: [2026-12-20-sketches-02-create-spline-and-line-csharp-34]
+evidence: [2026-12-20-sketches-02-create-spline-and-line-csharp-34, 2026-12-20-sketches-02-exact-3d-arc-composite-csharp-34]
 recipe_status: null
 recipe_evidence: []
 superseded_by: null
@@ -98,6 +98,14 @@ A C# SW-Agent snippet opened a 3D sketch, created one spline using `ISketchManag
 This run used the legacy COM `CreateSpline` member exposed by 34.0.0. The result applies to that member and build. It adds evidence for the 3D spline operation. The complete VBA listing remains untested.
 
 [Evidence](../../evidence/2026-12-20-sketches-02-create-spline-and-line-csharp-34.json)
+
+## Exact three-point arcs in a 3D sketch
+
+On SolidWorks 2026 SP0, an SW-Agent C# snippet called `ISketchManager.Create3PointArc` in an active 3D sketch with three model-space XYZ triples in metres. The order was start, end, then an interior point. It checked the returned `ISketchArc` radius and centre and required its underlying `ICurve.IsCircle()` to return true.
+
+For each reference curve, two adjacent analytic quarter-arcs were drawn on the same plane in model space. After closing the sketch, the snippet selected both segments with selection mark 1 and called `IModelDoc2.InsertCompositeCurve`. The composite retained two analytic circular edges. The result was checked using the native edge parameters and curve lengths. The model rebuilt without diagnostics. This establishes the three-point call on this build and says nothing about the different `CreateArc` and `CreateCircleByRadius` methods below.
+
+[Evidence](../../evidence/2026-12-20-sketches-02-exact-3d-arc-composite-csharp-34.json)
 
 ## Arcs and circles: the open question
 

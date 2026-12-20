@@ -4935,6 +4935,7 @@
       "api": [
         "ISketchManager.Insert3DSketch",
         "ISketchManager.CreateLine",
+        "ISketchManager.Create3PointArc",
         "ISketchManager.ActiveSketch",
         "IModelDoc2.InsertAxis2",
         "CreatePoint",
@@ -4953,7 +4954,8 @@
         34
       ],
       "evidence": [
-        "2026-12-20-sketches-02-create-spline-and-line-csharp-34"
+        "2026-12-20-sketches-02-create-spline-and-line-csharp-34",
+        "2026-12-20-sketches-02-exact-3d-arc-composite-csharp-34"
       ],
       "recipe": null,
       "superseded_by": null
