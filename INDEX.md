@@ -206,6 +206,7 @@ this file in a release), or read [manifest.json](manifest.json) for the whole se
 | Find out why every body in a part draws transparent or glossy | [appearance/01 — Read and remove a part's appearance](entries/appearance/01-read-and-remove-a-part-appearance.md) |
 | Read a part's colour, transparency and applied appearances | [appearance/01 — Read and remove a part's appearance](entries/appearance/01-read-and-remove-a-part-appearance.md) |
 | Remove an appearance from code | [appearance/01 — Read and remove a part's appearance](entries/appearance/01-read-and-remove-a-part-appearance.md) |
+| Diagnose a mismatch between the viewport and saved scene background | [appearance/02 — Diagnose the viewport background](entries/appearance/02-diagnose-the-viewport-background.md) |
 
 ## Build a surface or loft, and get the orientation right
 
