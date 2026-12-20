@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-20-assemblies-01-addcomponents3-explicit-transforms-csharp-34",
+  "subject": "assemblies-01-new-assembly-and-insert-components",
+  "language": "csharp",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-20",
+  "method": "contribution",
+  "result": "pass",
+  "scope": "partial",
+  "observed": "An isolated SW-Agent assembly received four distinct, saved and already loaded native parts in one IAssemblyDoc.AddComponents3 call. Each occurrence was supplied a rotation and a translation and an empty coordinate-system name. The four returned native occurrences matched the inputs and their expected configurations. All four were fixed and their Transform2 arrays matched the requested arrays within 1e-9. A separate neutral STEP copy was reimported with four child occurrences and an identity root placement. No native assembly save was verified in this test."
+}

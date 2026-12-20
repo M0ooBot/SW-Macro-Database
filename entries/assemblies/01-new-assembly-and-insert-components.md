@@ -3,8 +3,8 @@ schema: 2
 id: assemblies-01-new-assembly-and-insert-components
 title: Make an assembly and insert saved parts as components
 answers: "How do I make a new assembly and insert saved parts into it as components from code?"
-keywords: [assembly, AddComponent5, insert component, component name -1, Name2, Transform2, ArrayData, IsFixed, FixComponent, fixed on insert, first component fixed, asmdot, assembly template, component position, AddComponent5 returns None, insert a closed part, swFileWithSameTitleAlreadyOpen, 65536, same file name, GetComponentByName, move a fixed component, replace component, ReplaceComponents2, keep mates, re-attach mates, swap a part for an edited copy, SaveAs3 copy, swSaveAsOptions_Copy]
-api: [ISldWorks.NewDocument, IAssemblyDoc.AddComponent5, IComponent2.Name2, IComponent2.Transform2, IComponent2.IsFixed, IComponent2.Select4, IAssemblyDoc.FixComponent, IAssemblyDoc.GetComponentByName, ISldWorks.OpenDoc6, IAssemblyDoc.ReplaceComponents2, IModelDocExtension.SaveAs3, ISldWorks.OpenDoc7]
+keywords: [AddComponents3, explicit transforms, assembly, AddComponent5, insert component, component name -1, Name2, Transform2, ArrayData, IsFixed, FixComponent, fixed on insert, first component fixed, asmdot, assembly template, component position, AddComponent5 returns None, insert a closed part, swFileWithSameTitleAlreadyOpen, 65536, same file name, GetComponentByName, move a fixed component, replace component, ReplaceComponents2, keep mates, re-attach mates, swap a part for an edited copy, SaveAs3 copy, swSaveAsOptions_Copy]
+api: [IAssemblyDoc.AddComponents3, ISldWorks.NewDocument, IAssemblyDoc.AddComponent5, IComponent2.Name2, IComponent2.Transform2, IComponent2.IsFixed, IComponent2.Select4, IAssemblyDoc.FixComponent, IAssemblyDoc.GetComponentByName, ISldWorks.OpenDoc6, IAssemblyDoc.ReplaceComponents2, IModelDocExtension.SaveAs3, ISldWorks.OpenDoc7]
 language: [python]
 status: verified
 verified_on: SolidWorks 2026 (revision 34.0.0); inserting a closed part, a fixed component's put, and the template's effect on fixing also on 34.1.1 and SolidWorks 2024 SP5 (32.5.0); replacing a component with an edited copy on SolidWorks 2024 SP5 only
@@ -375,6 +375,22 @@ Gear-Generator repository, not here.
 - Again by the gear-train runner ([`code/python/gear_train/`](../../code/python/gear_train/README.md)), results `gear-train-check-20261114-140356` (SolidWorks 2026 34.1.1) and `gear-train-check-20261114-140631` (2024 SP5 32.5.0): on both versions `AddComponent5` of the closed part returned
   `None`; opened first, it went in; a second new assembly beside an unsaved one
   took the same component name, its mate (status 1), and saved.
+
+## Insert several parts with explicit transforms
+
+With saved native parts already loaded, `IAssemblyDoc.AddComponents3` takes
+the part paths, a flat array of one 16-double transform per path, and one
+coordinate-system name per path. Use an empty name to place a part relative to
+its default origin and planes. Each transform contains the three rotation
+axes, three translation coordinates in metres, the scale and three unused
+values. See [the official AddComponents3 help](https://help.solidworks.com/2026/english/api/sldworksapi/SolidWorks.Interop.sldworks~SolidWorks.Interop.sldworks.IAssemblyDoc~AddComponents3.html).
+
+Read the returned occurrences' `IComponent2.Transform2.ArrayData` after
+fixing them if needed. On SolidWorks 2026 SP0 (34.0.0), four parts inserted in
+one call kept their requested rotations and translations within 1e-9. The
+STEP copy read back with four child occurrences and the root at identity.
+This run covered saved and already loaded direct parts. See the
+[recorded evidence](../../evidence/2026-12-20-assemblies-01-addcomponents3-explicit-transforms-csharp-34.json).
 
 ## See also
 
