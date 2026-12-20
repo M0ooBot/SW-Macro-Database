@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-20-surfacing-06-boundary-replacement-from-composite-arcs-csharp-34",
+  "subject": "surfacing-06-boundary-surface-from-code",
+  "language": "csharp-standalone",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-20",
+  "method": "contribution",
+  "result": "pass",
+  "scope": "full",
+  "observed": "On SolidWorks 2026 SP0, a C# SW-Agent snippet created a second native Boundary Surface from two complete coaxial composite arc profiles selected at marks 8193 and 16385. The result contained one face and had both new curves as parents. Sampled face points deviated from the intended 6.6 mm cylinder by at most about 0.000011 mm. After checking downstream dependencies, the script removed the terminal old boundary and its two obsolete profiles, renamed the replacement, and rebuilt without issues. The solid-body count was unchanged and both pre-existing split features remained."
+}

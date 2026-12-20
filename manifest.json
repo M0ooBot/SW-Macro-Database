@@ -5486,14 +5486,18 @@
         "IModelDocExtension.DeleteSelection2"
       ],
       "language": [
-        "python"
+        "python",
+        "csharp-standalone"
       ],
       "status": "verified",
       "verified_on": "SolidWorks 2026 (revision 34.0.0)",
       "majors": [
         34
       ],
-      "evidence": [],
+      "evidence": [
+        "2026-12-20-surfacing-06-boundary-replacement-from-composite-arcs-csharp-34",
+        "2026-12-20-surfacing-06-direct-composite-profile-replacement-csharp-34"
+      ],
       "recipe": null,
       "superseded_by": null
     },
