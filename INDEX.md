@@ -107,6 +107,7 @@ this file in a release), or read [manifest.json](manifest.json) for the whole se
 | Cut along a path with a twist (a helical tooth space), and pattern it | [features/10 — Swept cut](entries/features/10-swept-cut.md) |
 | Mirror a body about a plane into one body (a herringbone) | [features/11 — Mirror a body](entries/features/11-mirror-body.md) |
 | Join two solid bodies into one (Combine Add), or loft one merged into another | [features/14 — Join two solid bodies into one](entries/features/14-combine-solid-bodies.md) |
+| Subtract a cylindrical bore from a temporary rectangular blank | [features/16 — Bore a rectangular solid](entries/features/16-bore-a-rectangular-solid-with-temporary-bodies.md) |
 | Cut only one body of a multibody part at a plane | [features/15 — Cut a body with a plane](entries/features/15-cut-a-body-with-a-plane.md) |
 | Loft through curves along guide curves, with a hand-made loft's settings | [features/12 — Insert a guided loft](entries/features/12-guided-loft.md) |
 | Make a reference axis along a sketch line | [features/03 — Circular pattern](entries/features/03-circular-pattern.md) |

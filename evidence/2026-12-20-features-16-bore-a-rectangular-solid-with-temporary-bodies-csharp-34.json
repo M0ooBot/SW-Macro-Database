@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-20-features-16-bore-a-rectangular-solid-with-temporary-bodies-csharp-34",
+  "subject": "features-16-bore-a-rectangular-solid-with-temporary-bodies",
+  "language": "csharp",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-20",
+  "method": "smoke",
+  "result": "pass",
+  "scope": "full",
+  "observed": "SW-Agent ran the exact recipe in an isolated new part with a 12 by 8 mm rectangular blank, 40 mm length, and a 4 mm diameter through-bore. The result had one solid, seven faces and zero body faults. The isolated edit was verified and the worker later closed the test part through checked artifact cleanup."
+}

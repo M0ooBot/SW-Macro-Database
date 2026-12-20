@@ -146,6 +146,7 @@ entries it links.
 | `GetImportFileData(path)`, then `MapConfigurationData = false` | For a `.step` path returned an `IImportStepData` (`ImportStepData` in C#); passed on to `LoadFile4` as its import data | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
 | `GetProcessID()` | SolidWorks' Windows process id; matched the running process | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
 | `OpenDoc6(path, 2, 1, "", out errors, out warnings)` on a file last saved by a newer major | Returned nothing, errors **8192**, warnings 0, for an assembly last saved by SW 2026 (34.0.0) opened from SW 2024 SP5. `VersionHistory` names the saving version (GOTCHAS §150) | Verified, SW 2024 SP5 (32.5.0), 2026-12-08 |
+| `GetModeler()` | Access the geometry modeler for temporary solids. | Verified, SW 2026 SP0 (34.0.0) |
 
 ## IModelDoc2 (a part, assembly or drawing)
 
@@ -308,6 +309,7 @@ entries it links.
 | `GetPartBox(useSystemUnits)` | Axis-aligned bounding box, `x1,y1,z1,x2,y2,z2`. **`true` is metres, `false` converts to the document's units** | Verified, SW 2026 SP1.1 |
 | `FeatureByName(name)` | A feature by name in one call: 0.01 s against 2.9 s for a walk of 559 features, and it found a curve inside a feature-tree folder. Reached on the `IModelDoc2` through late binding ([connect/08](entries/connect/08-find-a-feature-by-name.md)) | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-23 |
 | `CreateFeatureFromBody3(body, true, 1)` | A temporary sheet body (an `IBody2.Copy2` copy) as a feature: `RefSurface`, error 0; `1` = `swCreateFeatureBodyCheck`. User face IDs on the body's faces read back on the feature ([surfacing/05](entries/surfacing/05-replace-an-imported-body-in-place.md)) | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
+| `CreateFeatureFromBody3(body, false, swCreateFeatureBodyCheck)` | Insert a checked temporary solid as an imported solid feature. | Verified, SW 2026 SP0 (34.0.0) |
 
 ## IEquationMgr (from `IModelDoc2.GetEquationMgr`)
 
@@ -624,6 +626,13 @@ the tangency, tangent length and influence getters read 0 whatever was set.
 | `CreateTransform(double[16])` | An `IMathTransform` from sixteen doubles, rotation by columns. **Raised `DISP_E_MEMBERNOTFOUND` through late binding** with a list or a `VT_ARRAY\|VT_R8`; worked through `Invoke(..., DISPATCH_METHOD, True, VARIANT(VT_ARRAY\|VT_R8, data))` | Verified, SW 2026 (34.0.0), dev runs 2026-09-15 |
 | `CreatePoint(VARIANT(VT_ARRAY \| VT_R8, [x, y, z]))` | Make a math point to transform. Through pywin32 dynamic dispatch it **raised `com_error` -2147417851** (0x80010105, "The server threw an exception") from `__getattr__`; the `DISPATCH_METHOD` route of GOTCHAS §39 was not tried | Fails through pywin32 dynamic dispatch, SW 2024 SP5 (32.5.0), 2026-11-24 |
 
+## IModeler (from `ISldWorks.GetModeler`)
+
+| Member | Purpose | Status |
+|---|---|---|
+| `CreateBodyFromBox3(faceCenterAndAxisWidthLengthHeight)` | Create a temporary rectangular solid from a base-face center, extrusion direction and dimensions in metres. | Verified, SW 2026 SP0 (34.0.0) |
+| `CreateBodyFromCyl(faceCenterAndAxisRadiusHeight)` | Create a cylindrical temporary solid along an axis. The dimensions are radius and height, in metres. | Verified, SW 2026 SP0 (34.0.0) |
+
 ## IBody2 (from `IPartDoc.GetBodies2`)
 
 | Member | Purpose | Status |
@@ -638,6 +647,7 @@ the tangency, tangent length and influence getters read 0 whatever was set.
 | `MaterialPropertyValues2` (read) | The body's own nine appearance values. **`None`** on all nine bodies of a part whose only appearance was on the part as a whole | Verified, SW 2024 (32.5.0), 2026-10-01 |
 | `Visible` (read) | `True` on solid bodies, `False` on a hidden sheet body | Verified, SW 2024 (32.5.0), 2026-10-01 |
 | `Copy2(true)` | A temporary copy of a sheet body that keeps its user face IDs (`PreserveFaceIDs`), used as the body for `CreateFeatureFromBody3` and `SetBody2` | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
+| `Operations2(SWBODYCUT, tool, out error)` | Subtract one temporary body from another, returning the resulting temporary bodies. | Verified, SW 2026 SP0 (34.0.0) |
 
 ## IRenderMaterial (from `IModelDocExtension.GetRenderMaterials2`)
 

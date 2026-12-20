@@ -1,11 +1,11 @@
 {
   "schema": 2,
   "description": "SolidWorks automation entries. Each answers one question. Check 'status' before trusting an entry: verified means it ran against the named version ('verified_on' says what was run; 'majors' are the SolidWorks revision majors it ran on, 32 = 2024, 34 = 2026); unverified means it is well-formed against the documented API but was never executed. 'recipe' is the entry's C# recipe, the code SW-Agent runs, with a status of its own.",
-  "count": 114,
+  "count": 115,
   "by_status": {
     "partly-verified": 13,
     "unverified": 4,
-    "verified": 97
+    "verified": 98
   },
   "entries": [
     {
@@ -3680,6 +3680,49 @@
       ],
       "evidence": [],
       "recipe": null,
+      "superseded_by": null
+    },
+    {
+      "id": "features-16-bore-a-rectangular-solid-with-temporary-bodies",
+      "title": "Bore a rectangular solid with temporary bodies",
+      "path": "entries/features/16-bore-a-rectangular-solid-with-temporary-bodies.md",
+      "category": "features",
+      "answers": "How do I subtract a cylinder from a temporary rectangular solid and insert the bored result into a SolidWorks part?",
+      "keywords": [
+        "temporary solid",
+        "CreateBodyFromBox3",
+        "CreateBodyFromCyl",
+        "Operations2",
+        "SWBODYCUT",
+        "CreateFeatureFromBody3",
+        "rectangular tube",
+        "cylindrical bore"
+      ],
+      "api": [
+        "ISldWorks.GetModeler",
+        "IModeler.CreateBodyFromBox3",
+        "IModeler.CreateBodyFromCyl",
+        "IBody2.Check3",
+        "IBody2.Operations2",
+        "IPartDoc.CreateFeatureFromBody3"
+      ],
+      "language": [],
+      "status": "verified",
+      "verified_on": "SolidWorks 2026 SP0 (34.0.0)",
+      "majors": [
+        34
+      ],
+      "evidence": [],
+      "recipe": {
+        "path": "entries/features/16-bore-a-rectangular-solid-with-temporary-bodies.csx",
+        "status": "verified",
+        "majors": [
+          34
+        ],
+        "evidence": [
+          "2026-12-20-features-16-bore-a-rectangular-solid-with-temporary-bodies-csharp-34"
+        ]
+      },
       "superseded_by": null
     },
     {

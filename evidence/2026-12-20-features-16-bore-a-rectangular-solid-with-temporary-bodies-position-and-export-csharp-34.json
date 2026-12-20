@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-20-features-16-bore-a-rectangular-solid-with-temporary-bodies-position-and-export-csharp-34",
+  "subject": "features-16-bore-a-rectangular-solid-with-temporary-bodies",
+  "language": "csharp",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-20",
+  "method": "contribution",
+  "result": "pass",
+  "scope": "partial",
+  "observed": "A separate C# SW-Agent run created two temporary bored square solids, transformed them into two disjoint placements, and inserted them as checked native features. The isolated part contained two solids with zero body faults. A neutral-format copy of the active part was exported via IModelDocExtension.SaveAs3 with zero errors and warnings. Independent Open CASCADE readback verified two valid solids, closed shells, 6 by 6 mm dimensions, 5 mm centered bores, 499.5 mm lengths, unchanged reference axes and inboard endpoints, and volume of 8174.340435 cubic millimetres per solid."
+}

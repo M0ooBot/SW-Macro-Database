@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-20-features-16-bore-a-rectangular-solid-with-temporary-bodies-native-first-save-csharp-34",
+  "subject": "features-16-bore-a-rectangular-solid-with-temporary-bodies",
+  "language": "csharp",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-20",
+  "method": "contribution",
+  "result": "fail",
+  "scope": "partial",
+  "observed": "SW-Agent native first-save preflight for an untitled part containing two visible solid bodies and no sheet bodies stopped before dispatching the save. The native geometry proof required exactly one visible solid body. This was a save-gate limitation in the tested route, not a failure of either solid."
+}
