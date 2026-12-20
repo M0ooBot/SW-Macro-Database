@@ -139,6 +139,7 @@ Plane-Builder probes, 2026-11-03:
 
 ## See also
 
+- [features/16 — Bore a rectangular solid with temporary bodies](16-bore-a-rectangular-solid-with-temporary-bodies.md)
 - [features/12 — Insert a guided loft](12-guided-loft.md) — the loft, and its merge argument
 - [features/15 — Cut a body with a plane](15-cut-a-body-with-a-plane.md) — trimming one body before combining
 - [surfacing/07 — Trim a surface from code](../surfacing/07-trim-a-surface-from-code.md) — the sheet route to the same body

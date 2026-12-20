@@ -99,6 +99,10 @@
       "note": null
     },
     {
+      "title": "IModeler (from `ISldWorks.GetModeler`)",
+      "note": null
+    },
+    {
       "title": "IBody2 (from `IPartDoc.GetBodies2`)",
       "note": null
     },
@@ -981,6 +985,28 @@
         32
       ],
       "evidence": []
+    },
+    {
+      "section": "ISldWorks (the application)",
+      "interface": "ISldWorks",
+      "members": [
+        "ISldWorks.GetModeler"
+      ],
+      "form": "`GetModeler()`",
+      "purpose": "Access the geometry modeler for temporary solids.",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP0 (34.0.0)",
+      "provenance": "SW-Agent temporary rectangular through-bore recipe smoke test",
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-20-features-16-bore-a-rectangular-solid-with-temporary-bodies-csharp-34"
+      ]
     },
     {
       "section": "IModelDoc2 (a part, assembly or drawing)",
@@ -3425,6 +3451,28 @@
       "evidence": [
         "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34",
         "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34-stamp"
+      ]
+    },
+    {
+      "section": "IPartDoc (a part, cast from IModelDoc2)",
+      "interface": "IPartDoc",
+      "members": [
+        "IPartDoc.CreateFeatureFromBody3"
+      ],
+      "form": "`CreateFeatureFromBody3(body, false, swCreateFeatureBodyCheck)`",
+      "purpose": "Insert a checked temporary solid as an imported solid feature.",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP0 (34.0.0)",
+      "provenance": "SW-Agent temporary rectangular through-bore recipe smoke test",
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-20-features-16-bore-a-rectangular-solid-with-temporary-bodies-csharp-34"
       ]
     },
     {
@@ -7440,6 +7488,50 @@
       "evidence": []
     },
     {
+      "section": "IModeler (from `ISldWorks.GetModeler`)",
+      "interface": "IModeler",
+      "members": [
+        "IModeler.CreateBodyFromBox3"
+      ],
+      "form": "`CreateBodyFromBox3(faceCenterAndAxisWidthLengthHeight)`",
+      "purpose": "Create a temporary rectangular solid from a base-face center, extrusion direction and dimensions in metres.",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP0 (34.0.0)",
+      "provenance": "SW-Agent temporary rectangular through-bore recipe smoke test",
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-20-features-16-bore-a-rectangular-solid-with-temporary-bodies-csharp-34"
+      ]
+    },
+    {
+      "section": "IModeler (from `ISldWorks.GetModeler`)",
+      "interface": "IModeler",
+      "members": [
+        "IModeler.CreateBodyFromCyl"
+      ],
+      "form": "`CreateBodyFromCyl(faceCenterAndAxisRadiusHeight)`",
+      "purpose": "Create a cylindrical temporary solid along an axis. The dimensions are radius and height, in metres.",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP0 (34.0.0)",
+      "provenance": "SW-Agent temporary rectangular through-bore recipe smoke test",
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-20-features-16-bore-a-rectangular-solid-with-temporary-bodies-csharp-34"
+      ]
+    },
+    {
       "section": "IBody2 (from `IPartDoc.GetBodies2`)",
       "interface": "IBody2",
       "members": [
@@ -7622,6 +7714,28 @@
       "evidence": [
         "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34",
         "2026-12-01-surfacing-05-replace-an-imported-body-in-place-csharp-standalone-34-stamp"
+      ]
+    },
+    {
+      "section": "IBody2 (from `IPartDoc.GetBodies2`)",
+      "interface": "IBody2",
+      "members": [
+        "IBody2.Operations2"
+      ],
+      "form": "`Operations2(SWBODYCUT, tool, out error)`",
+      "purpose": "Subtract one temporary body from another, returning the resulting temporary bodies.",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP0 (34.0.0)",
+      "provenance": "SW-Agent temporary rectangular through-bore recipe smoke test",
+      "languages": [
+        "csharp"
+      ],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-20-features-16-bore-a-rectangular-solid-with-temporary-bodies-csharp-34"
       ]
     },
     {
