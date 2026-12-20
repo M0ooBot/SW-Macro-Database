@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-20-appearance-02-diagnose-the-viewport-background-csharp-34",
+  "subject": "appearance-02-diagnose-the-viewport-background",
+  "language": "csharp-standalone",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-20",
+  "method": "contribution",
+  "result": "pass",
+  "scope": "full",
+  "observed": "A C# SW-Agent read confirmed that three open documents used the same installed image and that document-scene mode was selected. Fifteen sampled background pixels before and after a redraw matched the plain COLORREF. Temporarily selecting that same asset in image-file mode displayed a nonuniform light gradient. The initial mode and image path were restored and read back, and the active view returned to the original flat background. No CAD documents were dirtied or saved. The original trigger was not established."
+}
