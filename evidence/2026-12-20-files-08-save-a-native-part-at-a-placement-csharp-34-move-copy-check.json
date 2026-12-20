@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-20-files-08-save-a-native-part-at-a-placement-csharp-34-move-copy-check",
+  "subject": "files-08-save-a-native-part-at-a-placement",
+  "language": "csharp-standalone",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-20",
+  "method": "contribution",
+  "result": "fail",
+  "scope": "partial",
+  "observed": "Two Move/Copy Body trials on an active single-configuration four-solid part were rejected before save. The direct half-turn did not pass the stored-axis check. The separate-rotation and translation trial did not match the expected final solid bounds. The snippet removed its trial features. The specific reason for the second geometric mismatch was not established."
+}

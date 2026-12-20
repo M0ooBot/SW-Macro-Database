@@ -4071,7 +4071,9 @@
         "IModelDocExtension.SaveAs3",
         "IAssemblyDoc.GetComponents",
         "IComponent2.GetModelDoc2",
-        "IComponent2.Transform2"
+        "IComponent2.Transform2",
+        "IFeature.SetSuppression2",
+        "IModelDoc2.Save3"
       ],
       "language": [
         "csharp-standalone"
@@ -4083,7 +4085,9 @@
       ],
       "evidence": [
         "2026-12-20-files-08-save-a-native-part-at-a-placement-csharp-34",
-        "2026-12-20-files-08-save-a-native-part-at-a-placement-csharp-34-assembly"
+        "2026-12-20-files-08-save-a-native-part-at-a-placement-csharp-34-assembly",
+        "2026-12-20-files-08-save-a-native-part-at-a-placement-csharp-34-update",
+        "2026-12-20-files-08-save-a-native-part-at-a-placement-csharp-34-move-copy-check"
       ],
       "recipe": null,
       "superseded_by": null
