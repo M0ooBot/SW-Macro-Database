@@ -1,11 +1,11 @@
 {
   "schema": 2,
   "description": "SolidWorks automation entries. Each answers one question. Check 'status' before trusting an entry: verified means it ran against the named version ('verified_on' says what was run; 'majors' are the SolidWorks revision majors it ran on, 32 = 2024, 34 = 2026); unverified means it is well-formed against the documented API but was never executed. 'recipe' is the entry's C# recipe, the code SW-Agent runs, with a status of its own.",
-  "count": 114,
+  "count": 115,
   "by_status": {
     "partly-verified": 13,
     "unverified": 4,
-    "verified": 97
+    "verified": 98
   },
   "entries": [
     {
@@ -4038,6 +4038,48 @@
       ],
       "evidence": [
         "2026-12-04-files-07-export-a-part-to-stl-natively-python-34"
+      ],
+      "recipe": null,
+      "superseded_by": null
+    },
+    {
+      "id": "files-08-save-a-native-part-at-a-placement",
+      "title": "Save a native part with geometry placed relative to its origin",
+      "path": "entries/files/08-save-a-native-part-at-a-placement.md",
+      "category": "files",
+      "answers": "How do I copy every solid from a loaded part, apply an installation transform, and save the result as a standalone native part?",
+      "keywords": [
+        "native part",
+        "part origin",
+        "assembly origin",
+        "rigid placement",
+        "temporary body",
+        "multibody",
+        "transform",
+        "installed hardware",
+        "independent copy"
+      ],
+      "api": [
+        "IPartDoc.GetBodies2",
+        "IBody2.Copy",
+        "IMathUtility.CreateTransform",
+        "IBody2.ApplyTransform",
+        "IPartDoc.CreateFeatureFromBody3",
+        "IBody2.GetExtremePoint",
+        "IBody2.GetFaceCount",
+        "IModelDoc2.EditRebuild3",
+        "IModelDocExtension.SaveAs3"
+      ],
+      "language": [
+        "csharp-standalone"
+      ],
+      "status": "verified",
+      "verified_on": "SolidWorks 2026 SP0 (34.0.0), C# through an unrestricted SW-Agent snippet",
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-20-files-08-save-a-native-part-at-a-placement-csharp-34"
       ],
       "recipe": null,
       "superseded_by": null

@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-20-files-08-save-a-native-part-at-a-placement-csharp-34",
+  "subject": "files-08-save-a-native-part-at-a-placement",
+  "language": "csharp-standalone",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-20",
+  "method": "contribution",
+  "result": "pass",
+  "scope": "full",
+  "observed": "An unrestricted SW-Agent C# snippet saved three new native parts, containing four, four and seven solids. The copied geometry used two proper rotations and one pure translation. Every persistent body matched the expected face count and six extrema of the transformed body within 0.1 micrometre. Saves reported zero errors or warnings. Follow-up reads found zero external references and clean rebuild status for each output. SW-Agent reported no dirty-state changes to the source documents."
+}

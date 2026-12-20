@@ -178,6 +178,7 @@ this file in a release), or read [manifest.json](manifest.json) for the whole se
 | Rename an assembly's part files without breaking it | [files/05 — Rename a component's file](entries/files/05-rename-a-component-file.md) |
 | Export an already loaded part as binary STL | [files/06 — Export a loaded solid part as binary STL](entries/files/06-export-loaded-solid-part-to-stl.md) |
 | Save a part as STL with the native translator | [files/07 — Export a part to STL with SolidWorks' own translator](entries/files/07-export-a-part-to-stl-natively.md) |
+| Save a standalone native part with an installation transform | [files/08 — Save a native part with geometry placed relative to its origin](entries/files/08-save-a-native-part-at-a-placement.md) |
 | Find out what the user just clicked | [reading/04 — Read the selection](entries/reading/04-read-the-selection.md) |
 | Convert sketch coordinates to model coordinates | [reading/05 — Sketch to model transform](entries/reading/05-sketch-to-model-transform.md) |
 | Read a drawn sketch back as an ordered outline in model space, with its corners | [reading/18 — Read a sketch as one ordered loop](entries/reading/18-read-a-sketch-as-one-ordered-loop.md) |
