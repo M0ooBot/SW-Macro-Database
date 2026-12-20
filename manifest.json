@@ -4944,14 +4944,17 @@
       ],
       "language": [
         "vba",
-        "python"
+        "python",
+        "csharp-standalone"
       ],
       "status": "partly-verified",
       "verified_on": "SolidWorks 2026 (34.1.1), opening and closing a 3D sketch and drawing one line in it from Python, step by step; SolidWorks 2024 SP5 (32.5.0) inside an application build, where only the resulting axis on the line was read; the VBA listings were not run",
       "majors": [
         34
       ],
-      "evidence": [],
+      "evidence": [
+        "2026-12-20-sketches-02-create-spline-and-line-csharp-34"
+      ],
       "recipe": null,
       "superseded_by": null
     },

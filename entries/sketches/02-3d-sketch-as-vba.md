@@ -5,11 +5,11 @@ title: Generate a 3D sketch as a VBA macro
 answers: "How do I emit a VBA macro that draws a 3D sketch?"
 keywords: [3d sketch, Insert3DSketch, Insert3DSketch2, AttributeError Insert3DSketch2, 3DProfileFeature, three coordinates, no plane, axis from a 3D sketch line, EXTSKETCHSEGMENT, spline on surface, CreateArc plane]
 api: [ISketchManager.Insert3DSketch, ISketchManager.CreateLine, ISketchManager.ActiveSketch, IModelDoc2.InsertAxis2, CreatePoint, CreateLine2, CreateSpline, AddConstraint]
-language: [vba, python]
+language: [vba, python, csharp-standalone]
 status: partly-verified
 verified_on: SolidWorks 2026 (34.1.1), opening and closing a 3D sketch and drawing one line in it from Python, step by step; SolidWorks 2024 SP5 (32.5.0) inside an application build, where only the resulting axis on the line was read; the VBA listings were not run
 majors: [34]
-evidence: []
+evidence: [2026-12-20-sketches-02-create-spline-and-line-csharp-34]
 recipe_status: null
 recipe_evidence: []
 superseded_by: null
@@ -90,6 +90,14 @@ pts_SP_edge(6) = 0.260000000 : pts_SP_edge(7) = 0.000000000 : pts_SP_edge(8) = -
 Dim v_SP_edge As Object
 Set v_SP_edge = Part.SketchManager.CreateSpline(pts_SP_edge)
 ```
+
+### Observed in SolidWorks 2026 SP0
+
+A C# SW-Agent snippet opened a 3D sketch, created one spline using `ISketchManager.CreateSpline` with 13 XYZ triples in metres, then added one `ISketchManager.CreateLine` segment starting at the final spline point. It closed the sketch, rebuilt the native part and saved it. Readback from the saved model reported one `3DProfileFeature`, two sketch segments and a total segment length of 144.986 mm against a 145 mm routing target. The part and the assembly referencing it reported clean rebuild health. No tangent constraint or full definition of the sketch was tested.
+
+This run used the legacy COM `CreateSpline` member exposed by 34.0.0. The result applies to that member and build. It adds evidence for the 3D spline operation. The complete VBA listing remains untested.
+
+[Evidence](../../evidence/2026-12-20-sketches-02-create-spline-and-line-csharp-34.json)
 
 ## Arcs and circles: the open question
 
