@@ -141,6 +141,7 @@ Plane-Builder probes, 2026-11-03:
 
 - [features/12 — Insert a guided loft](12-guided-loft.md) — the loft, and its merge argument
 - [features/15 — Cut a body with a plane](15-cut-a-body-with-a-plane.md) — trimming one body before combining
+- [features/17 — Split a body from code](17-split-a-body-from-code.md) — the opposite, one body into two
 - [surfacing/07 — Trim a surface from code](../surfacing/07-trim-a-surface-from-code.md) — the sheet route to the same body
 - [surfacing/04 — Cap a refused loft into a solid](../surfacing/04-cap-a-refused-loft-into-a-solid.md) — making the solids
 - [features/11 — Mirror a body](11-mirror-body.md) — another feature that merges bodies

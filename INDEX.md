@@ -108,6 +108,8 @@ this file in a release), or read [manifest.json](manifest.json) for the whole se
 | Mirror a body about a plane into one body (a herringbone) | [features/11 — Mirror a body](entries/features/11-mirror-body.md) |
 | Join two solid bodies into one (Combine Add), or loft one merged into another | [features/14 — Join two solid bodies into one](entries/features/14-combine-solid-bodies.md) |
 | Cut only one body of a multibody part at a plane | [features/15 — Cut a body with a plane](entries/features/15-cut-a-body-with-a-plane.md) |
+| Split a body at a plane and keep both halves | [features/17 — Split a body from code](entries/features/17-split-a-body-from-code.md) |
+| Find out why splits keep forgetting what they cut | [GOTCHAS §151](GOTCHAS.md), and [features/17 — Split a body from code](entries/features/17-split-a-body-from-code.md) |
 | Loft through curves along guide curves, with a hand-made loft's settings | [features/12 — Insert a guided loft](entries/features/12-guided-loft.md) |
 | Make a reference axis along a sketch line | [features/03 — Circular pattern](entries/features/03-circular-pattern.md) |
 
@@ -175,6 +177,7 @@ this file in a release), or read [manifest.json](manifest.json) for the whole se
 | List what a closed file references | [reading/01 — Dependencies of a closed file](entries/reading/01-dependencies-of-a-closed-file.md) |
 | Build a full reference tree | [reading/02 — Walk a reference tree](entries/reading/02-walk-a-reference-tree.md) |
 | Rename or move a file and fix references | [reading/03 — Repair references after a move](entries/reading/03-repair-references-after-a-move.md) |
+| Insert one body into a new part that stays linked, or find out why a linked part shows the wrong body | [files/09 — Insert a body into a new linked part](entries/files/09-insert-a-body-into-a-new-linked-part.md) |
 | Rename an assembly's part files without breaking it | [files/05 — Rename a component's file](entries/files/05-rename-a-component-file.md) |
 | Export an already loaded part as binary STL | [files/06 — Export a loaded solid part as binary STL](entries/files/06-export-loaded-solid-part-to-stl.md) |
 | Save a part as STL with the native translator | [files/07 — Export a part to STL with SolidWorks' own translator](entries/files/07-export-a-part-to-stl-natively.md) |

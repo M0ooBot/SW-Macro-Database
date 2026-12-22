@@ -67,6 +67,10 @@
       "note": null
     },
     {
+      "title": "ISplitBodyFeatureData (from `IFeature.GetDefinition` on a `Split`)",
+      "note": null
+    },
+    {
       "title": "ISketchManager",
       "note": null
     },
@@ -336,14 +340,18 @@
         "ISldWorks.ReplaceReferencedDocument"
       ],
       "form": "`ReplaceReferencedDocument`",
-      "purpose": "Repoint a reference after a move",
+      "purpose": "Repoint a reference: `(referencingPath, oldPath, newPath)`, with the referencing document closed. Returned `True`, and the part then opened against the new file",
       "on": null,
-      "status": "unverified",
-      "note": null,
-      "provenance": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP0 (34.0.0), contribution 2026-12-22, on closed parts",
+      "provenance": "contribution 2026-12-22",
       "languages": [],
-      "majors": [],
-      "evidence": []
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-22-files-09-insert-a-body-into-a-new-linked-part-csharp-34-relink-by-id"
+      ]
     },
     {
       "section": "ISldWorks (the application)",
@@ -3428,6 +3436,26 @@
       ]
     },
     {
+      "section": "IPartDoc (a part, cast from IModelDoc2)",
+      "interface": "IPartDoc",
+      "members": [
+        "IPartDoc.SaveToFile2"
+      ],
+      "form": "`SaveToFile2(path, 1, out errors, out warnings)`",
+      "purpose": "Insert into New Part for the selected body: writes a new part with one linked `SavedExtBody` and **makes it the active document** ([files/09](entries/files/09-insert-a-body-into-a-new-linked-part.md))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP0 (34.0.0), contribution 2026-12-22",
+      "provenance": "contribution 2026-12-22",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-22-files-09-insert-a-body-into-a-new-linked-part-csharp-34"
+      ]
+    },
+    {
       "section": "IEquationMgr (from `IModelDoc2.GetEquationMgr`)",
       "interface": "IEquationMgr",
       "members": [
@@ -4650,6 +4678,47 @@
       ]
     },
     {
+      "section": "IFeatureManager (from `IModelDoc2.FeatureManager`)",
+      "interface": "IFeatureManager",
+      "members": [
+        "IFeatureManager.PreSplitBody2"
+      ],
+      "form": "`PreSplitBody2()`",
+      "purpose": "Preview a split by the plane selected at mark 0. Returns every visible solid, cut or not; the halves keep the uncut body's name",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP0 (34.0.0), contribution 2026-12-22",
+      "provenance": "contribution 2026-12-22",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-22-features-17-split-a-body-from-code-csharp-34"
+      ]
+    },
+    {
+      "section": "IFeatureManager (from `IModelDoc2.FeatureManager`)",
+      "interface": "IFeatureManager",
+      "members": [
+        "IFeatureManager.PostSplitBody2"
+      ],
+      "form": "`PostSplitBody2(bodies, false, origins, paths, \"\")`",
+      "purpose": "Make the `Split` from the pieces passed back, as `DispatchWrapper` arrays, with null origins and empty paths. **Raised 0x80010105 once**, on a hidden document with the pieces reversed ([features/17](entries/features/17-split-a-body-from-code.md))",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP0 (34.0.0), contribution 2026-12-22",
+      "provenance": "contribution 2026-12-22",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-22-features-17-split-a-body-from-code-csharp-34",
+        "2026-12-22-features-17-split-a-body-from-code-csharp-34-server-fault"
+      ]
+    },
+    {
       "section": "IFeatureFolder (from `GetSpecificFeature2` on an `FtrFolder`)",
       "interface": "IFeatureFolder",
       "members": [
@@ -5419,6 +5488,26 @@
       ]
     },
     {
+      "section": "IFeature",
+      "interface": "IFeature",
+      "members": [
+        "IFeature.GetID"
+      ],
+      "form": "`GetID()`",
+      "purpose": "The feature's number in its part. A body linked by Insert into New Part follows it. Deleted features' numbers are not reused",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP0 (34.0.0), contribution 2026-12-22",
+      "provenance": "contribution 2026-12-22",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-22-files-09-insert-a-body-into-a-new-linked-part-csharp-34-relink-by-id"
+      ]
+    },
+    {
       "section": "Curve feature data (from `GetDefinition` on a CurveInFile)",
       "interface": null,
       "members": [
@@ -5787,6 +5876,67 @@
         34
       ],
       "evidence": []
+    },
+    {
+      "section": "ISplitBodyFeatureData (from `IFeature.GetDefinition` on a `Split`)",
+      "interface": "ISplitBodyFeatureData",
+      "members": [
+        "ISplitBodyFeatureData.AccessSelections"
+      ],
+      "form": "`AccessSelections(doc, null)`",
+      "purpose": "Open the definition. **Without it the piece count reads 0** on a sound split",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP0 (34.0.0), contribution 2026-12-22",
+      "provenance": "contribution 2026-12-22",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-22-features-17-split-a-body-from-code-csharp-34-empty-split"
+      ]
+    },
+    {
+      "section": "ISplitBodyFeatureData (from `IFeature.GetDefinition` on a `Split`)",
+      "interface": "ISplitBodyFeatureData",
+      "members": [
+        "ISplitBodyFeatureData.GetSplitBodies",
+        "ISplitBodyFeatureData.GetSplitBodiesCount"
+      ],
+      "form": "`GetSplitBodies(out bodies, out paths, out flags)`, `GetSplitBodiesCount()`",
+      "purpose": "The pieces the split has stored. A count of 0 inside `AccessSelections` is a split that fails at the next full rebuild (GOTCHAS §151)",
+      "on": null,
+      "status": "verified",
+      "note": "Verified, SW 2026 SP0 (34.0.0), contribution 2026-12-22",
+      "provenance": "contribution 2026-12-22",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-22-features-17-split-a-body-from-code-csharp-34-empty-split"
+      ]
+    },
+    {
+      "section": "ISplitBodyFeatureData (from `IFeature.GetDefinition` on a `Split`)",
+      "interface": "ISplitBodyFeatureData",
+      "members": [
+        "ISplitBodyFeatureData.SetSplitBodies2"
+      ],
+      "form": "`SetSplitBodies2(paths, flags, origins)`",
+      "purpose": "Change which pieces are marked",
+      "on": null,
+      "status": "fails",
+      "note": "**Did not work**, SW 2026 SP0 (34.0.0), contribution 2026-12-22: no effect on a split with no pieces stored, though `ModifyDefinition` returned `True`; one flag `false` on a two-piece split raised 0x80010105",
+      "provenance": "contribution 2026-12-22",
+      "languages": [],
+      "majors": [
+        34
+      ],
+      "evidence": [
+        "2026-12-22-features-17-split-a-body-from-code-csharp-34-edit-pieces"
+      ]
     },
     {
       "section": "ISketchManager",

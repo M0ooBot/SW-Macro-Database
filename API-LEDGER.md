@@ -112,7 +112,7 @@ entries it links.
 | `CommandInProgress` | Set `True` to suppress rebuilds during a batch. Features made under it came out right after one rebuild | Verified, SW 2026 |
 | `ExitApp` | Close an instance you launched. `app.ExitApp()` ended a SolidWorks the script had started (seen on both versions). A pywin32 point, not a SolidWorks one: through pywin32 late binding, attribute access only fetched the method and SolidWorks stayed open (GOTCHAS §55); that fetch-only case was seen once, on 2026, in a run whose results were not kept | Verified, SW 2026 (34.1.1) and SW 2024 SP5 (32.5.0), gear-train runner 2026-11-14 |
 | `GetDocumentDependencies2` | References of a **closed** file, without opening it | Verified |
-| `ReplaceReferencedDocument` | Repoint a reference after a move | Unverified |
+| `ReplaceReferencedDocument` | Repoint a reference: `(referencingPath, oldPath, newPath)`, with the referencing document closed. Returned `True`, and the part then opened against the new file | Verified, SW 2026 SP0 (34.0.0), contribution 2026-12-22, on closed parts |
 | `GetOpenDocumentByName` | Check whether a file is open before touching it | Unverified |
 | `LoadFile4(path, argString, importData, ByRef err)` | Import a neutral format. **The working route for STEP**, where `OpenDoc6` fails | Verified, SW 2026 SP1.1 |
 | `OpenDoc6` | Opens native files. **Failed every STEP file with 2097152**, whatever the options | Verified not to work on STEP, SW 2026 SP1.1 |
@@ -308,6 +308,7 @@ entries it links.
 | `GetPartBox(useSystemUnits)` | Axis-aligned bounding box, `x1,y1,z1,x2,y2,z2`. **`true` is metres, `false` converts to the document's units** | Verified, SW 2026 SP1.1 |
 | `FeatureByName(name)` | A feature by name in one call: 0.01 s against 2.9 s for a walk of 559 features, and it found a curve inside a feature-tree folder. Reached on the `IModelDoc2` through late binding ([connect/08](entries/connect/08-find-a-feature-by-name.md)) | Verified, SW 2026 SP0.0, Airfoil Converter 2026-09-23 |
 | `CreateFeatureFromBody3(body, true, 1)` | A temporary sheet body (an `IBody2.Copy2` copy) as a feature: `RefSurface`, error 0; `1` = `swCreateFeatureBodyCheck`. User face IDs on the body's faces read back on the feature ([surfacing/05](entries/surfacing/05-replace-an-imported-body-in-place.md)) | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
+| `SaveToFile2(path, 1, out errors, out warnings)` | Insert into New Part for the selected body: writes a new part with one linked `SavedExtBody` and **makes it the active document** ([files/09](entries/files/09-insert-a-body-into-a-new-linked-part.md)) | Verified, SW 2026 SP0 (34.0.0), contribution 2026-12-22 |
 
 ## IEquationMgr (from `IModelDoc2.GetEquationMgr`)
 
@@ -390,6 +391,8 @@ entries it links.
 | `FeatureCut4(True, False, False, 6, 0, depth, 0, …)` | Mid-plane cut (`swEndCondMidPlane` 6) from a sketch on an offset plane: `depth` is the whole width, centred on the sketch plane (16 mm about Z 13 gave Z 5–21) ([features/02](entries/features/02-cut-extrude.md#a-mid-plane-cut-from-an-offset-plane)) | Verified, SW 2024 (32.5.0), 2026-11-16 |
 | `FeatureCut4(False, False, False, 9, 9, …)` skimming an existing hole | An 8 mm circle in a 7.9375 mm bore: returned `None`, nothing cut | Verified not to cut, SW 2024 (32.5.0), 2026-11-15 |
 | `InsertReferencePoint(swRefPointAlongCurve, swRefPointAlongCurvePercentage, 50, 1)` on a selected edge | A `RefPoint` at 50 % of the edge's arc length. **The value is percent**: `0.5` made a point at 0.5 % without complaint (GOTCHAS §132) | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
+| `PreSplitBody2()` | Preview a split by the plane selected at mark 0. Returns every visible solid, cut or not; the halves keep the uncut body's name | Verified, SW 2026 SP0 (34.0.0), contribution 2026-12-22 |
+| `PostSplitBody2(bodies, false, origins, paths, "")` | Make the `Split` from the pieces passed back, as `DispatchWrapper` arrays, with null origins and empty paths. **Raised 0x80010105 once**, on a hidden document with the pieces reversed ([features/17](entries/features/17-split-a-body-from-code.md)) | Verified, SW 2026 SP0 (34.0.0), contribution 2026-12-22 |
 
 ## IFeatureFolder (from `GetSpecificFeature2` on an `FtrFolder`)
 
@@ -442,6 +445,7 @@ entries it links.
 | `SetSuppression2(0, 1, None)` then `SetSuppression2(2, 1, None)` on a gear mate | Suppress and unsuppress in the **shown** configuration only, around a `Transform2` put that phased teeth per configuration; action `2` is `swUnSuppressDependent`. `IsSuppressed2(2, names)` read `[True, True, False]` after an unsuppress in the third | Verified, SW 2024 (32.5.0), 2026-11-16 |
 | `Select2(False, 0)` + `IModelDoc2.EditDelete()` on a part's `MateReference` (`PosGroupFolder`) | Deleted a Toolbox mate reference at error 51; the component's error in the assembly went with it (GOTCHAS §127) | Verified, SW 2024 (32.5.0), 2026-11-16 |
 | `SetBody2(body, applyUserIds)` on a `RefSurface` | Replace an imported surface feature's body in place. Returned `true` on a **non-base** `CreateFeatureFromBody3` feature and on a STEP-imported base feature (the help says both that it replaces a ref-surface body from imported geometry and that a non-base feature returns false). With `true`, features on faces follow faces with the same user face ID; with `false` the swap succeeds, features on the swapped faces error and an edge sketch goes stale (warning 51) ([surfacing/05](entries/surfacing/05-replace-an-imported-body-in-place.md)) | Verified, SW 2026 SP1.1 (34.1.1), 2026-12-01 |
+| `GetID()` | The feature's number in its part. A body linked by Insert into New Part follows it. Deleted features' numbers are not reused | Verified, SW 2026 SP0 (34.0.0), contribution 2026-12-22 |
 
 ## Curve feature data (from `GetDefinition` on a CurveInFile)
 
@@ -492,6 +496,14 @@ the tangency, tangent length and influence getters read 0 whatever was set.
 | `GetTwistAngle` | The twist in **radians**; read 1.5707963267948966 for a quarter turn | Verified, SW 2026 (34.0.0), helical runs 2026-09-15 |
 | `AccessSelections(doc, component)` | Called before changing the definition, component a typed null in a part; returned `True` | Verified, SW 2026 (34.0.0), helical runs 2026-09-15 |
 | `D1ReverseTwistDir` | Read `False` by default; set `True` and committed with `IFeature.ModifyDefinition(data, doc, null)`, which returned `True`, it turned the twist the other way. The only way found to get the other hand (GOTCHAS §45). The tool applies it to a `SweepCut` | Verified, SW 2026 (34.0.0), helical runs 2026-09-15 |
+
+## ISplitBodyFeatureData (from `IFeature.GetDefinition` on a `Split`)
+
+| Member | Purpose | Status |
+|---|---|---|
+| `AccessSelections(doc, null)` | Open the definition. **Without it the piece count reads 0** on a sound split | Verified, SW 2026 SP0 (34.0.0), contribution 2026-12-22 |
+| `GetSplitBodies(out bodies, out paths, out flags)`, `GetSplitBodiesCount()` | The pieces the split has stored. A count of 0 inside `AccessSelections` is a split that fails at the next full rebuild (GOTCHAS §151) | Verified, SW 2026 SP0 (34.0.0), contribution 2026-12-22 |
+| `SetSplitBodies2(paths, flags, origins)` | Change which pieces are marked | **Did not work**, SW 2026 SP0 (34.0.0), contribution 2026-12-22: no effect on a split with no pieces stored, though `ModifyDefinition` returned `True`; one flag `false` on a two-piece split raised 0x80010105 |
 
 ## ISketchManager
 

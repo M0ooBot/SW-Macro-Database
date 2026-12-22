@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-22-features-17-split-a-body-from-code-csharp-34-edit-pieces",
+  "subject": "features-17-split-a-body-from-code",
+  "language": "csharp",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-22",
+  "method": "contribution",
+  "result": "fail",
+  "scope": "partial",
+  "observed": "On a Split feature whose stored piece count was 0, AccessSelections, SetSplitBodies2 and ModifyDefinition returned without error and ModifyDefinition returned true, but GetSplitBodiesCount stayed 0. Resetting TrimTools, passing all 9 previewed pieces instead of 2, and toggling State gave the same result. Ticking the pieces in the property page stored them. On a sound two-piece Split, SetSplitBodies2 or ModifyDefinition with one of the two flags false raised 0x80010105 both times it was tried and left the body unsplit; both flags true restored the two pieces in their original order."
+}

@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-22-features-17-split-a-body-from-code-csharp-34-empty-split",
+  "subject": "features-17-split-a-body-from-code",
+  "language": "csharp",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-22",
+  "method": "contribution",
+  "result": "pass",
+  "scope": "partial",
+  "observed": "A saved part opened with error 0 on every feature. Read inside AccessSelections, GetSplitBodiesCount was 0 on two of its Split features and 3 on two later ones. ForceRebuild3(false) returned false and 10 features read an error: both empty splits, the two that had stored pieces, and features after them. Those two later splits then read a count of 0. A later version of the part, with pieces stored in all four splits, returned true from the same rebuild with no errors. Outside AccessSelections the count read 0 on every split of a part that rebuilt cleanly."
+}

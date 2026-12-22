@@ -239,6 +239,7 @@ The recipe writes the approved standalone part to the specified STEP leaf as AP2
 ## See also
 
 - [files/06 — Export a loaded solid part as binary STL](06-export-loaded-solid-part-to-stl.md)
+- [files/09 — Insert a body into a new linked part](09-insert-a-body-into-a-new-linked-part.md) — one body to a SolidWorks part that stays linked
 - [files/07 — Export a part to STL with SolidWorks' own translator](07-export-a-part-to-stl-natively.md) — the same `SaveAs3` writes STEP from the document but STL from the active one
 - [files/01 — Batch-convert STEP](01-batch-convert-step.md) — STEP in, and the same `SaveAs` with error codes
 - [reading/14 — The journal records API calls](../reading/14-the-journal-records-api-calls.md) — this export shows up there as `Part.Save3`

@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-22-features-17-split-a-body-from-code-csharp-34-server-fault",
+  "subject": "features-17-split-a-body-from-code",
+  "language": "csharp",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-22",
+  "method": "contribution",
+  "result": "fail",
+  "scope": "partial",
+  "observed": "PostSplitBody2 raised COMException 0x80010105 (RPC_E_SERVERFAULT) on a document opened hidden, with the two halves passed in the reverse of the order PreSplitBody2 returned them. The next run used a visible active document in a fresh session, with the returned order, and passed. The two differences were not tested apart."
+}

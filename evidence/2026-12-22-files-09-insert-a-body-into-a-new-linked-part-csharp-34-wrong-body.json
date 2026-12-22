@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-22-files-09-insert-a-body-into-a-new-linked-part-csharp-34-wrong-body",
+  "subject": "files-09-insert-a-body-into-a-new-linked-part",
+  "language": "csharp",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-22",
+  "method": "contribution",
+  "result": "fail",
+  "scope": "partial",
+  "observed": "With the splitting feature missing from the source, the SavedExtBody feature showed an unrelated solid of the source and its GetErrorCode2 was 0; only the features built on it failed. With the splitting feature present under its old id, but other features of the source since edited and rebuilt, the link delivered the other half of the split, again with error 0 and reference status 3, the status a sound link reads. A second part, linked to a body whose features had been deleted, opened with error 0 and its cached solid, then lost the solid and read error 1 on ForceRebuild3(false)."
+}

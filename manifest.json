@@ -1,11 +1,11 @@
 {
   "schema": 2,
   "description": "SolidWorks automation entries. Each answers one question. Check 'status' before trusting an entry: verified means it ran against the named version ('verified_on' says what was run; 'majors' are the SolidWorks revision majors it ran on, 32 = 2024, 34 = 2026); unverified means it is well-formed against the documented API but was never executed. 'recipe' is the entry's C# recipe, the code SW-Agent runs, with a status of its own.",
-  "count": 114,
+  "count": 116,
   "by_status": {
     "partly-verified": 13,
     "unverified": 4,
-    "verified": 97
+    "verified": 99
   },
   "entries": [
     {
@@ -3683,6 +3683,43 @@
       "superseded_by": null
     },
     {
+      "id": "features-17-split-a-body-from-code",
+      "title": "Split a body into pieces with a plane, and read which pieces a split keeps",
+      "path": "entries/features/17-split-a-body-from-code.md",
+      "category": "features",
+      "answers": "How do I make a Split feature from code that divides one body at a plane and keeps both halves?",
+      "keywords": [
+        "Split",
+        "PreSplitBody2",
+        "PostSplitBody2",
+        "SetSplitBodies2",
+        "GetSplitBodiesCount",
+        "split body",
+        "cut part",
+        "multibody",
+        "consume",
+        "0x80010105",
+        "RPC_E_SERVERFAULT"
+      ],
+      "api": [
+        "IFeatureManager.PreSplitBody2",
+        "IFeatureManager.PostSplitBody2",
+        "ISplitBodyFeatureData.AccessSelections",
+        "ISplitBodyFeatureData.GetSplitBodies",
+        "ISplitBodyFeatureData.GetSplitBodiesCount",
+        "ISplitBodyFeatureData.SetSplitBodies2"
+      ],
+      "language": [],
+      "status": "verified",
+      "verified_on": "SolidWorks 2026 SP0 (revision 34.0.0)",
+      "majors": [
+        34
+      ],
+      "evidence": [],
+      "recipe": null,
+      "superseded_by": null
+    },
+    {
       "id": "files-01-batch-convert-step",
       "title": "Batch-convert a tree of STEP files to SolidWorks parts",
       "path": "entries/files/01-batch-convert-step.md",
@@ -4039,6 +4076,40 @@
       "evidence": [
         "2026-12-04-files-07-export-a-part-to-stl-natively-python-34"
       ],
+      "recipe": null,
+      "superseded_by": null
+    },
+    {
+      "id": "files-09-insert-a-body-into-a-new-linked-part",
+      "title": "Insert one body of a part into a new part that stays linked to it",
+      "path": "entries/files/09-insert-a-body-into-a-new-linked-part.md",
+      "category": "files",
+      "answers": "How do I do Insert into New Part from code, and why does the linked part later show the wrong body?",
+      "keywords": [
+        "Insert into New Part",
+        "SaveToFile2",
+        "SavedExtBody",
+        "linked body",
+        "derived part",
+        "external reference",
+        "wrong body",
+        "feature id",
+        "GetID",
+        "relink"
+      ],
+      "api": [
+        "IPartDoc.SaveToFile2",
+        "IFeature.ListExternalFileReferences",
+        "IFeature.GetID",
+        "ISldWorks.ReplaceReferencedDocument"
+      ],
+      "language": [],
+      "status": "verified",
+      "verified_on": "SolidWorks 2026 SP0 (revision 34.0.0)",
+      "majors": [
+        34
+      ],
+      "evidence": [],
       "recipe": null,
       "superseded_by": null
     },
