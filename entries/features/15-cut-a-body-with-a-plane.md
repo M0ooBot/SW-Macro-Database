@@ -94,6 +94,7 @@ without the cut, and the merged cap face.
 ## See also
 
 - [features/14 — Join two solid bodies into one](14-combine-solid-bodies.md)
+- [features/17 — Split a body from code](17-split-a-body-from-code.md) — keeping both halves
 - [features/08 — Offset reference plane](08-offset-reference-plane.md) — the plane, and which way it faces
 - [features/02 — Cut extrude](02-cut-extrude.md) — cutting by a sketch instead
 - [surfacing/07 — Trim a surface from code](../surfacing/07-trim-a-surface-from-code.md) — the sheet-body counterpart, trimming by a plane

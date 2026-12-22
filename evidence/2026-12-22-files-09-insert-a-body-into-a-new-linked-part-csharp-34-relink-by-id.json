@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-22-files-09-insert-a-body-into-a-new-linked-part-csharp-34-relink-by-id",
+  "subject": "files-09-insert-a-body-into-a-new-linked-part",
+  "language": "csharp",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-22",
+  "method": "contribution",
+  "result": "pass",
+  "scope": "full",
+  "observed": "A linked part had lost its body because the source was closed without saving the plane and the split that made it. Copies of the part were pointed at copies of the source with ReplaceReferencedDocument, which returned true each time on closed files. Against a source holding the original split, IFeature.GetID 1522, the part rebuilt with no errors on any of its features. Against a source with an identical plane and split under the same names but ids 1525 and 1526, it did not relink. Against a source where the recreated plane and split got ids 1521 and 1522, it relinked with no errors. The highest id in one source was 1519 and the next new feature got 1525, so ids of deleted features are not reused."
+}

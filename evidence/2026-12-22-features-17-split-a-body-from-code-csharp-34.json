@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-22-features-17-split-a-body-from-code-csharp-34",
+  "subject": "features-17-split-a-body-from-code",
+  "language": "csharp",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-22",
+  "method": "contribution",
+  "result": "pass",
+  "scope": "full",
+  "observed": "In a visible, active part with 15 solid bodies, 4 of them hidden, one reference plane selected at mark 0 crossed one visible solid. PreSplitBody2 returned 12 bodies: the 10 visible solids the plane missed, unchanged, and the two halves, both still under the uncut body's name. PostSplitBody2 with only the two halves, ConsumeCut false, null origins, empty save paths and an empty template made a Split feature with error 0. The part then had 16 solids and every other body kept its bounds. The feature's bodies were numbered [1] and [2]. The same code made the feature in three further parts."
+}

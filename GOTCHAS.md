@@ -2263,3 +2263,34 @@ version control or from a copy saved by the older version, then redo the later
 changes there. When more than one SolidWorks major is installed, check
 `ISldWorks.RevisionNumber` of the attached instance before any save. See also
 the `VersionHistory` and `OpenDoc6` rows of [API-LEDGER.md](API-LEDGER.md).
+
+## 151. A Split can lose its pieces and still read error 0 until a full rebuild
+
+A saved part opened with `GetErrorCode2` 0 on every feature. Two of its `Split`
+features had **no result pieces stored**. The first `ForceRebuild3(false)` returned
+`False` and put 10 features in error. Two later splits had three pieces stored
+before that rebuild and **none after it**: a split that fails loses its picks, so
+one empty split empties the splits that cut its pieces further. SolidWorks 2026
+(34.0.0). What first emptied the two splits was not found.
+
+Before trusting or saving a part with splits, call `ForceRebuild3(false)` on a
+**copy** and read the errors there. To find the empty split, read
+`GetSplitBodiesCount` inside `AccessSelections`: outside it the count is 0 on sound
+splits too. `SetSplitBodies2` could not refill an empty split; the property page
+could. Where a split only removes material, use a cut, which has no pieces to lose.
+See [features/17](entries/features/17-split-a-body-from-code.md).
+
+## 152. A broken Insert into New Part link shows another body, with error 0
+
+A part made with Insert into New Part (`IPartDoc.SaveToFile2`) lost the feature its
+body came from, because the source part was closed without saving. The linked part
+did not report it. Its `SavedExtBody` feature showed **a different solid of the source
+part and read error 0**; only the features built on it failed. Recreating the source
+feature with the same name and shape did not bring the link back, because the link
+follows the feature's id. A second part, whose source features had been deleted,
+opened with error 0 and its old solid, and lost it at the first `ForceRebuild3(false)`.
+SolidWorks 2026 (34.0.0).
+
+Save the source before inserting a body from it. Check a link by the body's bounds
+and volume after a full rebuild, not by the error code. See
+[files/09](entries/files/09-insert-a-body-into-a-new-linked-part.md).

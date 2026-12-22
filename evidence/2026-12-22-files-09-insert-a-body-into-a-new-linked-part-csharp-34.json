@@ -1,0 +1,12 @@
+{
+  "id": "2026-12-22-files-09-insert-a-body-into-a-new-linked-part-csharp-34",
+  "subject": "files-09-insert-a-body-into-a-new-linked-part",
+  "language": "csharp",
+  "swRevision": "34.0.0",
+  "major": 34,
+  "date": "2026-12-22",
+  "method": "contribution",
+  "result": "pass",
+  "scope": "full",
+  "observed": "With one IBody2 selected in the source part, IPartDoc.SaveToFile2(path, 1, out errors, out warnings) returned true with both outs 0, wrote the file and made the new part the active document. The new part held one SavedExtBody feature and one solid with the source body's volume and bounds; the source part was not marked modified. Done for two different bodies. Each new part passed two ForceRebuild3(false) calls, was saved, closed and reopened, and read no errors. On copies, one link followed its body through a full rebuild of the source, a 1 mm move of the splitting plane, a changed fillet upstream, and a save, close and reopen of the source."
+}

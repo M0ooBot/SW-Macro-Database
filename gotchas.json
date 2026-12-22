@@ -2048,6 +2048,35 @@
         "all"
       ],
       "path": "gotchas/150-a-file-saved-by-a-newer-solidworks-fails-opendoc6.md"
+    },
+    {
+      "number": 151,
+      "id": "G151",
+      "title": "A Split can lose its pieces and still read error 0 until a full rebuild",
+      "always": false,
+      "members": [
+        "IFeature.GetErrorCode2",
+        "ISplitBodyFeatureData.GetSplitBodies",
+        "ISplitBodyFeatureData.GetSplitBodiesCount"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/151-a-split-can-lose-its-pieces-and-still-read-error-0.md"
+    },
+    {
+      "number": 152,
+      "id": "G152",
+      "title": "A broken Insert into New Part link shows another body, with error 0",
+      "always": false,
+      "members": [
+        "IPartDoc.SaveToFile2",
+        "IFeature.GetErrorCode2"
+      ],
+      "languages": [
+        "all"
+      ],
+      "path": "gotchas/152-a-broken-body-link-shows-another-body-and-error-0.md"
     }
   ]
 }
